@@ -195,6 +195,7 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
 .rrow .im{position:relative;height:88%;overflow:hidden;will-change:width}
 .rrow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .rrow.cur:hover img{transform:scale(1.04)}
+.rrow .im.ct{box-shadow:0 30px 60px -30px rgba(53,50,57,.45)}
 .rrow .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity 1s}
 .rrow .im video.on{opacity:1}
 .rrow .im iframe{position:absolute;top:50%;left:50%;border:0;pointer-events:none;opacity:0;transition:opacity 1.2s;transform:translate(-50%,-50%)}
@@ -287,7 +288,7 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
   </section>
 
 <section class="block" id="uiux" style="padding-bottom:0"><div class="head reveal"><h2 class="ln split">Works</h2></div></section>
-<section class="reel"><div class="pin"><div class="col"><a class="rrow" href="openpoint.html"><div class="im" data-vid="images/mk-op.mp4"><img src="images/mk-op.jpg" alt="OPENPOINT Redesign"></div></a><a class="rrow" href="tosstalk.html"><div class="im" data-vid="images/mk-tt.mp4"><img src="images/mk-tt.jpg" alt="丟丟 TossTalk"></div></a><a class="rrow" href="tabelog.html"><div class="im" data-vid="images/mk-tb.mp4"><img src="images/mk-tb.jpg" alt="Tabelog 再設計"></div></a><a class="rrow" href="aidentity.html" id="visual"><div class="im" data-vid="images/aid-motion.mp4"><img src="images/aid-motion.jpg" alt="(AI)dentity"></div></a><a class="rrow" href="poster.html"><div class="im"><img src="images/po-full.jpg" alt="生生死死，生生慢"></div></a><a class="rrow" href="viking.html"><div class="im"><img src="images/vk-render.jpg" alt="Viking House"></div></a></div>
+<section class="reel"><div class="pin"><div class="col"><a class="rrow" href="openpoint.html"><div class="im" data-vid="images/mk-op.mp4"><img src="images/mk-op.jpg" alt="OPENPOINT Redesign"></div></a><a class="rrow" href="tosstalk.html"><div class="im" data-vid="images/mk-tt.mp4"><img src="images/mk-tt.jpg" alt="丟丟 TossTalk"></div></a><a class="rrow" href="tabelog.html"><div class="im" data-vid="images/mk-tb.mp4"><img src="images/mk-tb.jpg" alt="Tabelog 再設計"></div></a><a class="rrow" href="aidentity.html" id="visual"><div class="im" data-vid="images/aid-motion.mp4"><img src="images/aid-motion.jpg" alt="(AI)dentity"></div></a><a class="rrow" href="poster.html"><div class="im ct"><img src="images/po-clean.jpg" alt="生生死死，生生慢"></div></a><a class="rrow" href="viking.html"><div class="im"><img src="images/vk-render.jpg" alt="Viking House"></div></a></div>
 <div class="side"><div class="kind"><span>Designing</span><span class="roll"><span class="rl"><span>UI / UX</span><span>Visual Design</span><span>3D Visual</span></span></span></div><div class="ttl" id="bt">OPENPOINT Redesign</div><div class="idx"><i></i><i></i><i></i><i></i><i></i><i></i><b class="blob"></b></div></div></div></section>
   <section class="block" id="about">
     <div class="head reveal"><h2 class="ln split">About</h2></div>
@@ -446,7 +447,7 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     var ci=Math.round(cur);
     rows.forEach(function(r,i){
       r.style.height=hs[i]+'px'; r.style.transform='translate3d(0,'+(tops[i]+shift)+'px,0)';
-      r.querySelector('.im').style.width=(ws[i]*100)+'%';
+      var _im=r.querySelector('.im'); _im.style.width=_im.classList.contains('ct')?(hs[i]*.88*0.736)+'px':(ws[i]*100)+'%';
       r.classList.toggle('cur', i===ci);
       var im=r.querySelector('.im'), vs=im.dataset.vid;
       if(vs){ var vd=im.querySelector('video');
