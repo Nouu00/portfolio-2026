@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>5 · 楊芷翎 Zhi — UI/UX 與視覺設計作品集</title>
+<title>1 · 楊芷翎 Zhi — UI/UX 與視覺設計作品集</title>
 <meta name="description" content="楊芷翎 Zhi — UI/UX 與視覺設計作品集">
 <meta property="og:title" content="楊芷翎 Zhi — UI/UX 與視覺設計作品集">
 <meta property="og:description" content="楊芷翎 Zhi — UI/UX 與視覺設計作品集">
@@ -231,7 +231,6 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
 .switch a:hover{color:var(--ink)}
 .switch a.on{background:var(--ink);color:var(--bg)}
 @media (max-width:760px){.switch a{padding:8px 9px;font-size:12px}}
-#gridc{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 
 .switch{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;gap:4px;padding:5px;border-radius:99px;
   background:rgba(239,239,241,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(33,80,232,.2)}
@@ -469,13 +468,12 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
     ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
     'float fbm(vec2 p){float v=0.,a=.5;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++){v+=a*n(p);p=R*p*2.;a*=.5;}return v;}',
-    'uniform sampler2D tl;',
-    'vec3 fog(vec2 uv,float asp,float t,vec2 m,float sc,vec2 px){vec2 tu2=vec2(uv.x,1.-uv.y);float tr=texture2D(tl,tu2).a;vec2 e2=vec2(.012,.012);float gx=texture2D(tl,tu2+vec2(e2.x,0.)).a-texture2D(tl,tu2-vec2(e2.x,0.)).a;float gy=texture2D(tl,tu2+vec2(0.,e2.y)).a-texture2D(tl,tu2-vec2(0.,e2.y)).a;uv+=vec2(gy,gx)*.06;vec2 p=uv;p.x*=asp;p*=.9;p.y+=sc*.3;',
+    'vec3 fog(vec2 uv,float asp,float t,vec2 m,float sc,vec2 px){vec2 p=uv;p.x*=asp;p*=.9;p.y+=sc*.3;',
     ' float T=t*.045;',
     ' vec2 q=vec2(fbm(p+vec2(0.,T)),fbm(p+vec2(5.2,1.3)-T*.8));',
     ' vec2 w=vec2(fbm(p+3.*q+vec2(1.7,9.2)+T*1.2+m*.4),fbm(p+3.*q+vec2(8.3,2.8)-T));',
     ' float f=fbm(p+2.4*w);',
-    ' float d=smoothstep(.26,.78,f)*(1.-tr*.92);',
+    ' float d=smoothstep(.26,.78,f);',
     ' vec3 bg=vec3(.976,.976,.98);vec3 ink=vec3(.52,.51,.58);',
     ' float st=d*d;',
     ' vec3 c=mix(bg,ink,d*.16+st*.1);',
@@ -579,153 +577,36 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     tx.restore();
   }
   function measure(ch, fs, wt){ tx.font=wt+' '+fs+'px "Inter V", "Noto Sans TC", sans-serif'; return tx.measureText(ch).width; }
-  var trc=document.createElement('canvas'), trx=trc.getContext('2d'), ppx=0, ppy=0;
-  function tsize(){ trc.width=Math.round(innerWidth/6); trc.height=Math.round(innerHeight/6); }
-  tsize(); addEventListener('resize', tsize);
-  function mkT(g){ var tt=g.createTexture(); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D,tt);
-    ['TEXTURE_WRAP_S','TEXTURE_WRAP_T'].forEach(function(k){ g.texParameteri(g.TEXTURE_2D,g[k],g.CLAMP_TO_EDGE); });
-    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
-    g.activeTexture(g.TEXTURE0); return tt; }
-  function upTrail(g, tt){ if(!tt) return; g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D,tt);
-    g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,trc); g.activeTexture(g.TEXTURE0); }
-  var trTex1=mkT(gl), trTex2=G?mkT(g2):null;
-  gl.uniform1i(U('tl'),1); if(G) g2.uniform1i(G('tl'),1);
-  var GLY={
-    'U':['X...X','X...X','X...X','X...X','X...X','X...X','.XXX.'],
-    'I':['XXXXX','..X..','..X..','..X..','..X..','..X..','XXXXX'],
-    '/':['....X','....X','...X.','..X..','.X...','X....','X....'],
-    'X':['X...X','X...X','.X.X.','..X..','.X.X.','X...X','X...X'],
-    'V':['X...X','X...X','X...X','X...X','.X.X.','.X.X.','..X..'],
-    'S':['.XXXX','X....','X....','.XXX.','....X','....X','XXXX.'],
-    'A':['.XXX.','X...X','X...X','XXXXX','X...X','X...X','X...X'],
-    'L':['X....','X....','X....','X....','X....','X....','XXXXX'],
-    'D':['XXXX.','X...X','X...X','X...X','X...X','X...X','XXXX.'],
-    'E':['XXXXX','X....','X....','XXXX.','X....','X....','XXXXX'],
-    'G':['.XXXX','X....','X....','X..XX','X...X','X...X','.XXX.'],
-    'N':['X...X','XX..X','XX..X','X.X.X','X..XX','X..XX','X...X']
-  };
-  var BW=['UI/UX','Visual','Design'], COLS=150, ROWS=36;
-  function sample(w){
-    var c=document.createElement('canvas'); c.width=COLS; c.height=ROWS; var x=c.getContext('2d');
-    var s=ROWS*.98; x.font='400 '+s+'px "Inter V","Helvetica Neue",Arial,sans-serif';
-    var mw=x.measureText(w).width; if(mw>COLS*.96){ s*=COLS*.96/mw; x.font='400 '+s+'px "Inter V","Helvetica Neue",Arial,sans-serif'; mw=x.measureText(w).width; }
-    x.fillStyle='#000'; x.textBaseline='alphabetic'; x.fillText(w,(COLS-mw)/2,ROWS*.76); (window.__TM=window.__TM||{})[w]={s:s,x:(COLS-mw)/2};
-    var d=x.getImageData(0,0,COLS,ROWS).data, pts=[];
-    for(var yy=0;yy<ROWS;yy++) for(var xx=0;xx<COLS;xx++) if(d[(yy*COLS+xx)*4+3]>110) pts.push([xx,yy]);
-    return pts;
-  }
-  var TG=BW.map(sample);
-  var NB=Math.max.apply(null,TG.map(function(t){return t.length;}));
-  function assign(w){ var t=TG[w].slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}); return t; }
-  var blocks=[];
-  function initBlocks(){ var first=assign(bWord||0); NB=Math.max.apply(null,TG.map(function(t){return t.length;})); blocks.length=0;
-    for(var bi=0;bi<NB;bi++){ var q=first[Math.floor(bi*first.length/NB)]; blocks.push({x:q[0],y:q[1],fx:q[0],fy:q[1],tx:q[0],ty:q[1],d:0,hz:Math.random()<.5}); } }
-  initBlocks();
-  if(document.fonts&&document.fonts.load){ document.fonts.load('500 40px "Inter V"').then(function(){ TG=BW.map(sample); initBlocks(); }); }
-  var bWord=0, bT0=performance.now(), HOLD=1800, MOVE=1050;
-  function retarget(){
-    bWord=(bWord+1)%BW.length; var t=assign(bWord);
-    var order=blocks.map(function(b,i){return i;}).sort(function(a,c){return blocks[a].x-blocks[c].x||blocks[a].y-blocks[c].y;});
-    order.forEach(function(bi2,k){ var b=blocks[bi2], q=t[Math.floor(k*t.length/NB)];
-      b.fx=b.x; b.fy=b.y; b.tx=q[0]; b.ty=q[1]; b.d=(q[0]/COLS)*.35+Math.random()*.1; b.hz=Math.random()<.5; });
-    bT0=performance.now();
-  }
-  function ease(x){ return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2; }
-  var gridc=document.createElement('canvas'); gridc.id='gridc'; gridc.setAttribute('aria-hidden','true');
-  document.body.insertBefore(gridc, document.querySelector('.grain'));
-  var gx=gridc.getContext('2d');
-
-  /* 全頁網格 */
-  (function(){
-    var lit={}, gT0=performance.now(), lastG=gT0, mxg=-1e4, myg=-1e4, nextSpark=0;
-    addEventListener('mousemove',function(e){ mxg=e.clientX; myg=e.clientY; });
-    function frame(now){
-      var G=window.__G; if(!G){ requestAnimationFrame(frame); return; }
-      var dpr=Math.min(devicePixelRatio||1,2), Wv=innerWidth, Hv=innerHeight;
-      if(gridc.width!==Math.round(Wv*dpr)||gridc.height!==Math.round(Hv*dpr)){ gridc.width=Math.round(Wv*dpr); gridc.height=Math.round(Hv*dpr); }
-      gx.setTransform(dpr,0,0,dpr,0,0); gx.clearRect(0,0,Wv,Hv);
-      var dt=Math.min((now-lastG)/1000,.1); lastG=now; var el=(now-gT0)/1000;
-      var st=G.cell*(Wv<=760?4:2), ox=G.ox, oy=G.oy;
-      var x0=ox-Math.ceil(ox/st)*st, y0=oy-Math.ceil((oy+st)/st)*st;
-      /* 游標與閃爍格 */
-      var ci=Math.floor((mxg-ox)/st), cj=Math.floor((myg-oy)/st);
-      if(mxg>-1e3){ lit[ci+','+cj]=1; }
-      if(now>nextSpark){ nextSpark=now+500+Math.random()*900;
-        var ri=Math.floor((Math.random()*Wv-ox)/st), rj=Math.floor((Math.random()*Hv-oy)/st); lit[ri+','+rj]=Math.max(lit[ri+','+rj]||0,.8); }
-      var dec=Math.exp(-dt/.7);
-      for(var k in lit){ var v=lit[k]*dec; if(v<.02){ delete lit[k]; continue; } lit[k]=v;
-        var ij=k.split(','), X=ox+(+ij[0])*st, Y=oy+(+ij[1])*st;
-        gx.fillStyle='rgba(33,80,232,'+(v*.028)+')'; gx.fillRect(X,Y,st,st);
-        gx.strokeStyle='rgba(33,80,232,'+(v*.09)+')'; gx.lineWidth=1; gx.strokeRect(Math.round(X)+.5,Math.round(Y)+.5,Math.round(st)-1,Math.round(st)-1); }
-      /* 線條：由中心向外展開 */
-      gx.lineWidth=1;
-      for(var x=x0;x<=Wv;x+=st){ var a=Math.min(Math.max((el-.3-Math.abs(x-Wv/2)/Wv*1.2)/.8,0),1); if(a<=0) continue;
-        var ext=a*Hv/2+(a>=1?Hv:0);
-        var br=.5+.5*Math.sin(el*.9-(x/Wv)*4.2-(Hv/Wv)); gx.strokeStyle='rgba(33,80,232,'+(.07*a*(.35+.65*br))+')'; gx.beginPath(); var xx=Math.round(x)+.5; gx.moveTo(xx,Math.max(0,Hv/2-ext)); gx.lineTo(xx,Math.min(Hv,Hv/2+ext)); gx.stroke(); }
-      for(var y=y0;y<=Hv;y+=st){ var b=Math.min(Math.max((el-.3-Math.abs(y-Hv/2)/Hv*1.2)/.8,0),1); if(b<=0) continue;
-        var ex2=b*Wv/2+(b>=1?Wv:0);
-        var br2=.5+.5*Math.sin(el*.9-(y/Hv)*2.6-1.2); gx.strokeStyle='rgba(33,80,232,'+(.07*b*(.35+.65*br2))+')'; gx.beginPath(); var yy=Math.round(y)+.5; gx.moveTo(Math.max(0,Wv/2-ex2),yy); gx.lineTo(Math.min(Wv,Wv/2+ex2),yy); gx.stroke(); }
-      /* 十字標記 */
-      var ca=Math.min(Math.max((el-1.2)/1,0),1);
-      if(ca>0){ gx.strokeStyle='rgba(33,80,232,'+(.26*ca*(.55+.45*Math.sin(el*.7)))+')'; gx.beginPath();
-        for(var x2=x0;x2<=Wv+st;x2+=st){ var ii=Math.round((x2-ox)/st); if(((ii%6)+6)%6) continue;
-          for(var y2=y0;y2<=Hv+st;y2+=st){ var jj=Math.round((y2-oy)/st); if(((jj%5)+5)%5) continue;
-            var px=Math.round(x2)+.5, py=Math.round(y2)+.5; gx.moveTo(px-4,py); gx.lineTo(px+4,py); gx.moveTo(px,py-4); gx.lineTo(px,py+4); } }
-        gx.stroke(); }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  })();
   var lx=-.6, ly=.7;
   function drawGlass(now){
     if(!G) return;
     var p=Math.min(scrollY/innerHeight,1.2), fade=Math.max(0,1-p*1.4);
     gc.style.opacity = fade>0 ? 1 : 0;
-    if(fade<=0){ window.__G&&(window.__G.fade=0); return; }
+    if(fade<=0) return;
     var W=tc.width, Hh=tc.height;
     tx.clearRect(0,0,W,Hh);
     var fsCss=parseFloat(getComputedStyle(morph).fontSize)*(1+p*.25), fs=fsCss*TS;
     var cy=(innerWidth<=760?.40:.44)*innerHeight - p*160 + my*-24, cx=innerWidth/2 + mx*-40;
-    var mob=innerWidth<=760, Wv=innerWidth, Hv=innerHeight;
-    var cell=Math.min(Wv*(mob?.9:.7)/(COLS*2), Hv*.5/(ROWS*2+2));
-    var gw=COLS*2*cell, gh=ROWS*2*cell, ox=Math.round((Wv-gw)/2), oy=Math.round((mob?.38:.42)*Hv - gh/2) - scrollY*.35; window.__G={cell:cell,ox:ox,oy:oy,gw:gw,gh:gh,fade:fade};
-    var el=now-bT0;
-    if(el>HOLD+MOVE+600) retarget(), el=0;
-    var u=Math.min(Math.max((el-HOLD)/MOVE,0),1);
-    var c2=cell*2, bb=Math.max(2, c2*.26*TS), bdt=Math.min((now-(window.__bl||now))/1000,.1); window.__bl=now; var lf=1-Math.exp(-bdt/.07);
-    var bb=Math.max(2, c2*.7*TS);
-    var oc=window.__oc||(window.__oc=document.createElement('canvas')); if(oc.width!==tx.canvas.width||oc.height!==tx.canvas.height){ oc.width=tx.canvas.width; oc.height=tx.canvas.height; }
-    var ox2=oc.getContext('2d'); ox2.clearRect(0,0,oc.width,oc.height); ox2.fillStyle='#000';
-    function R(a,b2,c,d){ var x0=Math.min(a,c), y0=Math.min(b2,d), x1=Math.max(a,c)+1, y1=Math.max(b2,d)+1;
-      ox2.fillRect((ox+x0*c2-c2*.1)*TS, (oy+y0*c2-c2*.1)*TS, (x1-x0)*c2*TS+c2*TS*.2, (y1-y0)*c2*TS+c2*TS*.2); }
-    var prevW=BW[(bWord+BW.length-1)%BW.length], curW=BW[bWord];
-    var tin=Math.min(Math.max((u-.9)/.1,0),1), tout=1-Math.min(Math.max(u/.06,0),1);
-    if(el<HOLD) { tin=1; tout=0; }
-    var bA=1-Math.max(tin,tout); ox2.globalAlpha=bA;
-    blocks.forEach(function(b){
-      var k=ease(Math.min(Math.max((u-b.d)/(1-.45),0),1));
-      var kx,ky; if(b.hz){ kx=Math.min(k*2,1); ky=Math.max(k*2-1,0); } else { ky=Math.min(k*2,1); kx=Math.max(k*2-1,0); }
-      b.x=b.fx+(b.tx-b.fx)*kx; b.y=b.fy+(b.ty-b.fy)*ky;
-      if(b.lx===undefined){ b.lx=b.x; b.ly=b.y; }
-      b.lx+=(b.x-b.lx)*lf; b.ly+=(b.y-b.ly)*lf;
-      if(k>=1){ b.fx=b.tx; b.fy=b.ty; }
-      if(b.hz){ R(b.lx,b.ly,b.x,b.ly); R(b.x,b.ly,b.x,b.y); }
-      else { R(b.lx,b.ly,b.lx,b.y); R(b.lx,b.y,b.x,b.y); }
+    var base=Math.max(2, fs*.016);
+    var f = morphing ? Math.min(t/morphT,1) : 0;
+    var A=words[idx], B=words[(idx+1)%words.length], g=1-f;
+    var pt=pointer(now, cx, cy, fsCss*3);
+    if(!window.__wts) window.__wts={};
+    [[A,Math.pow(g,.4),f>0?Math.min(8/Math.max(g,.0001)-8,60)*TS*2:0],[B,Math.pow(f,.4),f>0?Math.min(8/Math.max(f,.0001)-8,60)*TS*2:0]].forEach(function(o){
+      var w=o[0]; if(o[1]<=.003) return;
+      var st=window.__wts[w]||(window.__wts[w]=w.split('').map(function(){return {wt:340,sx:1};}));
+      var track=-fs*.03, ws=[], tot=0;
+      w.split('').forEach(function(ch,i){ var wd=measure(ch,fs,Math.round(st[i].wt))*st[i].sx; ws.push(wd); tot+=wd+(i?track:0); });
+      var x=cx*TS-tot/2;
+      w.split('').forEach(function(ch,i){
+        var mid=(x+ws[i]/2)/TS, d=Math.hypot(mid-pt[0], (cy-pt[1])*1.6)/(fsCss*1.15);
+        var k=Math.exp(-d*d*1.6);
+        st[i].wt += ((340+560*k) - st[i].wt)*.12;
+        st[i].sx += ((1+.22*k) - st[i].sx)*.12;
+        glyph(ch, x, cy*TS, fs, Math.round(st[i].wt), o[1], base+o[2], st[i].sx, 0);
+        x += ws[i]+track;
+      });
     });
-    function T(w,a){ var m=window.__TM&&window.__TM[w]; if(!m||a<=0) return; ox2.globalAlpha=a; ox2.font='400 '+(m.s*c2*TS)+'px "Inter V","Helvetica Neue",Arial,sans-serif'; ox2.textBaseline='alphabetic'; ox2.fillText(w,(ox+m.x*c2)*TS,(oy+ROWS*.76*c2)*TS); }
-    if(el<HOLD) T(curW,1); else { T(prevW,tout); T(curW,tin); }
-    ox2.globalAlpha=1;
-    tx.save(); tx.shadowColor='rgba(0,0,0,1)'; tx.shadowBlur=bb; tx.shadowOffsetX=20000; tx.drawImage(oc,-20000,0);
-    tx.restore();
-    var pt=pointer(now, cx, cy, fsCss*3.2);
-    var TW=trc.width, TH=trc.height, ts=TW/innerWidth;
-    trx.globalCompositeOperation='destination-out'; trx.fillStyle='rgba(0,0,0,.012)'; trx.fillRect(0,0,TW,TH);
-    trx.globalCompositeOperation='source-over';
-    var sp=Math.min(Math.hypot(pt[0]-ppx, pt[1]-ppy)/40,1); ppx=pt[0]; ppy=pt[1];
-    var R=Math.max(innerWidth,700)*.2*ts, gr=trx.createRadialGradient(pt[0]*ts,pt[1]*ts,0,pt[0]*ts,pt[1]*ts,R);
-    var a0=.14+sp*.4; gr.addColorStop(0,'rgba(0,0,0,'+a0+')'); gr.addColorStop(1,'rgba(0,0,0,0)');
-    trx.fillStyle=gr; trx.beginPath(); trx.arc(pt[0]*ts,pt[1]*ts,R,0,7); trx.fill();
-    upTrail(g2, trTex2);
     g2.bindTexture(g2.TEXTURE_2D,tex);
     g2.texImage2D(g2.TEXTURE_2D,0,g2.RGBA,g2.RGBA,g2.UNSIGNED_BYTE,tc);
     lx += ((-.6 + mx*2.2) - lx)*.06; ly += ((.7 - my*2) - ly)*.06;
@@ -745,7 +626,6 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     gl.uniform1f(U('sc'), fsc);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     drawGlass(now);
-    upTrail(gl, trTex1);
     requestAnimationFrame(draw);
   })(t0);
 })();
