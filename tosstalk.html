@@ -298,6 +298,12 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   .flow,.flow.f3,.flow4{grid-template-columns:1fr!important;justify-items:center;max-width:none!important}
   .wrap3d,.dev{margin-left:auto!important;margin-right:auto!important}
 }
+.ba{display:flex;gap:clamp(14px,2vw,28px);justify-content:center;align-items:flex-start}
+.ba figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.ba .dev{--w:min(200px,38vw)!important}
+.ba .dev .scr > img{width:100%;height:auto;position:static}
+.ba figcaption{margin-top:14px;font-size:16px;color:var(--ink)}
+.ba figure:last-child figcaption{color:var(--blue)}
 /* ==== 統一字級 ==== */
 .kicker,.meta dt,.stat > span,.card h4,.note,.quote span,.hmw small,.screen h4,.pain span,.badge,.next small,footer,.tags,.vk-cap,.vk-pass figcaption,.flow figcaption,.flow4 figcaption,.big3 .card b small,.sec > h2 i{font-size:var(--fs-s)}
 .meta dd,.body,.card p,.list li,.brow,.finds p,.step .sb,.screen p,.pain em,.task p,.refl p,.vk-h p,.flow figcaption b,.flow4 figcaption b{font-size:var(--fs-b);line-height:1.8}
@@ -354,7 +360,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
     <p class="body rv" style="margin-top:28px">我們以競賽主題看不懂｜理解限制出發，鎖定剛到臺北的外籍人士、新住民與孩子，做出臺北通裡的垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，團隊另外三位成員把辨識模型與功能串接起來，讓它真的能在手機上使用。</p>
     <div class="cards">
       <div class="card rv"><h4>拍一件垃圾</h4><h3>拍一下就知道是什麼</h3><p>辨識在手機上進行，答案查環保局規則表，不是 AI 生成</p></div>
-      <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>準備袋子 → 先處理 → 幾點去哪裡丟</p></div>
+      <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>先準備袋子，處理好，再告訴你幾點去哪裡丟</p></div>
       <div class="card rv"><h4>雙語對照</h4><h3>8 種語言，兩種一起看</h3><p>中文大字下方對照母語小字，家人與看護都看得懂</p></div>
       <div class="card rv"><h4>兒童模式</h4><h3>孩子也能學分類</h3><p>每個字有注音，把垃圾拖進對的桶就拿到星星</p></div>
     </div>
@@ -363,7 +369,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="sec">
   <h2 class="rv"><i>My Part</i>我做了什麼</h2>
-  <ol class="list mine rv"><li><span><b>拆問題：</b>把看不懂中文規則拆成三件事——這是什麼、要怎麼處理、幾點去哪裡丟，決定首頁只問一件事：今天要丟什麼。</span></li><li><span><b>設計流程與介面：</b>畫出首次設定 → 勾選清單 → 逐步處理的主流程，以及雙語對照和兒童模式，元件全部照臺北通 UI Kit，讓它看起來就是臺北通的一部分。</span></li><li><span><b>和工程對接：</b>兩天內把流程拆成可以直接實作的畫面與規則，由三位組員串接辨識模型與功能，最後在決賽現場用實機完整操作。</span></li></ol>
+  <ol class="list mine rv"><li><span>看不懂規則的人，其實只想知道手上這個東西要怎麼丟。所以首頁不放規則，只問今天要丟什麼。</span></li><li><span>畫了從第一次設定、勾選要丟的東西，到一步步處理的流程，也做了雙語對照和兒童模式。元件都照臺北通的 UI Kit，放進臺北通裡才不會突兀。</span></li><li><span>兩天內把流程拆成可以直接實作的畫面與規則，由三位組員串接辨識模型與功能，最後在決賽現場用實機完整操作。</span></li></ol>
 </section>
 
 <section class="quotes">
