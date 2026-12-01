@@ -75,6 +75,7 @@ i,em{font-style:normal}
 .ctitle .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
 .ctitle .w > span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
 .ready .ctitle .w > span{transform:none}
+.outcome{max-width:40em;margin-top:18px;font-size:var(--fs-b,17px);line-height:1.75;color:#3d3e48}.outcome b{display:inline-block;margin-right:10px;color:var(--blue);font-weight:500}
 .tag{max-width:30em;margin-top:34px;font-size:clamp(19px,1.8vw,28px);line-height:1.5;color:var(--ink);letter-spacing:-.01em}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);margin-top:9vh}
 .meta div{border-top:1px solid var(--line);padding-top:14px}
@@ -311,6 +312,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="kicker">UI / UX · 課程專案</div>
   <h1 class="ctitle"><span class="w"><span>OPENPOINT</span></span> <span class="w"><span>Redesign</span></span></h1>
   <p class="tag rv">讓 OPENPOINT 的價值被真正用到——從 854 則負評出發，重整點數、票券與支付的體驗。</p>
+  <p class="outcome rv"><b>成果</b>4 位高頻用戶測試，現金結帳出示條碼、兌換券兌換商品兩項任務皆順利完成；再依測試結果修改付款碼與品牌館。</p>
   <dl class="meta rv">
     <div><dt>執行時間</dt><dd>2026 春季（4 個月）</dd></div>
     <div><dt>團隊</dt><dd>4 人</dd></div>
@@ -378,9 +380,6 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
     <div class="bars">
       <div class="brow"><span>找不到想用的功能</span><span class="tr"><i style="--w:48.5%"></i></span><b>48.5%</b></div>
       <div class="brow"><span>速度慢、容易卡住或當掉</span><span class="tr"><i style="--w:40.2%"></i></span><b>40.2%</b></div>
-      <div class="brow"><span>廣告太多，影響操作</span><span class="tr"><i style="--w:39.2%"></i></span><b>39.2%</b></div>
-      <div class="brow"><span>結帳或付款不順暢</span><span class="tr"><i style="--w:20.6%"></i></span><b>20.6%</b></div>
-      <div class="brow"><span>不同服務整合不佳</span><span class="tr"><i style="--w:19.6%"></i></span><b>19.6%</b></div>
     </div>
     <p class="rv" style="margin-top:36px">另外，<span class="hl">約 6 成使用者會累積點數，實際用掉點數的卻只有約 4 成</span>——點數的使用過程本身就有問題。</p>
     <div class="big3">
@@ -407,12 +406,6 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <small>HOW MIGHT WE</small>
   <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">地</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
 </section>
-<div class="tri">
-  <div class="card rv"><h4>情感</h4><h3>不被打擾、更安心</h3><p>減少結帳與兌換時的打斷，降低排隊時的壓力</p></div>
-  <div class="card rv"><h4>行為</h4><h3>更容易完成操作</h3><p>整合支付、購物、寄取件等常用功能，減少切換</p></div>
-  <div class="card rv"><h4>反思</h4><h3>重新理解 OPENPOINT</h3><p>清楚呈現點數的累積、折抵與兌換關係</p></div>
-</div>
-
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>負評分析＆問卷、實地觀察</h3></div>
   <p class="sb rv">從 854 則負評歸納問題面向，再用 102 份問卷了解使用頻率、常用功能與痛點，並到 7-ELEVEN 觀察使用者出示條碼、使用優惠券與支付的時機。</p>
@@ -451,6 +444,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
       <div class="task rv"><div><h3>任務 3｜付款碼結帳＋兌換</h3><p>付款更流暢，但切換付款方式的區塊不容易被發現</p></div><span class="badge">△ 需優化</span></div>
       <div class="task rv"><div><h3>任務 4｜瀏覽品牌館</h3><p>部分使用者不理解品牌館用途，用品牌分類反而更難找商品</p></div><span class="badge">△ 定位不清</span></div>
     </div>
+    <p class="rv" style="margin-top:28px">任務 3、4 沒有順利完成，我回頭看錄影與放聲思考的紀錄，找出問題出在「付款方式切換不夠明顯」和「品牌館的分類方式不符合使用習慣」，接著修改這兩頁：</p>
   </div>
 </section>
 <section class="screen it">
