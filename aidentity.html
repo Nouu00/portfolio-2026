@@ -250,6 +250,17 @@ footer{opacity:1;color:#6b6b78}
 
 
 :root{--fs-d:clamp(36px,4.2vw,60px);--fs-1:clamp(28px,2.6vw,40px);--fs-2:clamp(22px,1.9vw,28px);--fs-3:19px;--fs-l:18px;--fs-b:16px;--fs-s:14px}
+
+/* ==== 減少動畫 ==== */
+.rv{transform:none!important;filter:none!important;transition:opacity .6s ease!important}
+.ctitle .w > span{transform:none!important;transition:none!important}
+.hmw p .ws{opacity:1!important}
+.float,.cellA,.pframe{animation:none!important}
+.reveal-img{clip-path:none!important}.reveal-img img{transform:none!important}
+[data-par]{transform:none!important}
+.stat b,.stats b{transition:none}
+.dev.scroll .scr img,.dev .scr > img{animation-duration:16s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* ==== 統一字級 ==== */
 .vhero .k,.meta,.meta dt,.stats span,.el .n,.anno,figcaption,.sw div,.fonts div span,.res span,.refl i,.next small,footer,.side small,.spec dt,.frame span{font-size:var(--fs-s)}
 .body17,.el p,.anno b,.anno p,.refl p,.side,.spec dd,.links a,.btn{font-size:var(--fs-b);line-height:1.8}
@@ -408,7 +419,7 @@ footer{opacity:1;color:#6b6b78}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting) return; var t=e.target; t.classList.add('in');
     t.querySelectorAll('.reveal-img').forEach(function(f){f.classList.add('in');});
     t.querySelectorAll('[data-count]').forEach(function(el){ var v=+el.dataset.count, t0=performance.now();
-      (function f(n){ var k=Math.min((n-t0)/1400,1); el.textContent=Math.round(v*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); });
+      el.textContent=v; });
     io.unobserve(t); });},{threshold:.12});
   document.querySelectorAll('.rv,.obs').forEach(function(el){ io.observe(el); });
   var bar=document.querySelector('.bar');
