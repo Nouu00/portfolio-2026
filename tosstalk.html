@@ -256,7 +256,12 @@ footer{display:flex;justify-content:space-between;padding:10vh var(--pad) var(--
   .screen .fig,.screen.r .fig{justify-self:center;max-width:340px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
-:root{--fs-d:clamp(36px,4.2vw,60px);--fs-1:clamp(28px,2.6vw,40px);--fs-2:clamp(22px,1.9vw,28px);--fs-3:19px;--fs-l:18px;--fs-b:16px;--fs-s:14px}
+:root{--fs-d:48px;--fs-1:40px;--fs-2:32px;--fs-3:21px;--fs-l:21px;--fs-b:17px;--fs-s:14px;--cw:1080px}
+@media (max-width:760px){:root{--fs-d:32px;--fs-1:30px;--fs-2:24px;--fs-3:19px;--fs-l:19px;--fs-b:16px}}
+/* ==== 內容置中、左右對齊 ==== */
+main > *:not(.vhero):not(.pixbg):not(.mist):not(.grain):not(script){width:min(calc(100% - 48px),var(--cw))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.next{text-align:left}
 
 /* ==== 減少動畫 ==== */
 .rv{transform:none!important;filter:none!important;transition:opacity .6s ease!important}
