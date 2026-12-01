@@ -188,6 +188,13 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
 .rl{display:flex;flex-direction:column;will-change:transform}
 .rl span{display:block;height:1.15em;line-height:1.15em;white-space:nowrap}
 
+/* 左側內容往內收 */
+:root{--lx:clamp(24px,8vw,150px)}
+.hero-id{left:var(--lx)!important}
+#about{padding-left:var(--lx)!important;padding-right:var(--lx)!important}
+.reel .side{left:var(--lx)!important}
+@media (max-width:760px){:root{--lx:var(--pad)}}
+
 .reel{position:relative}
 .reel .pin{position:sticky;top:0;height:100vh;overflow:hidden}
 .reel .col{position:absolute;right:var(--pad);top:0;height:100%;width:min(58vw,980px)}
@@ -485,7 +492,7 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     'float H(vec2 u){return texture2D(tx,u).a;}',
     'vec3 bgc(vec2 uv){return fog(uv,vp.x/vp.y,t,m,sc,floor(uv*vp*.5)+.5);}',
     'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 tu=vec2(uv.x,1.-uv.y);',
-    ' float h=H(tu); float hs=H(tu-vec2(-.004,.022)); if(h<.44){ float sa=smoothstep(.12,.6,hs)*(1.-smoothstep(.3,.44,h))*.2*fade; if(sa<.002) discard; gl_FragColor=vec4(0.,0.,0.,sa); return; }',
+    ' float h=H(tu); float hs=H(tu-vec2(-.004,.022)); if(h<.44){ float sa=smoothstep(.12,.6,hs)*(1.-smoothstep(.3,.44,h))*.32*fade; if(sa<.002) discard; gl_FragColor=vec4(.03,.06,.22,sa); return; }',
     ' vec2 e=1.2/tr;',
     ' float hx=H(tu+vec2(e.x,0.))-H(tu-vec2(e.x,0.)); float hy=H(tu+vec2(0.,e.y))-H(tu-vec2(0.,e.y));',
     ' float a=smoothstep(.44,.5,h);',
@@ -493,15 +500,17 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
     ' float edge=1.-smoothstep(.5,.8,h);',
     ' vec2 dir=N.xy;',
     ' vec2 off=dir*.06*edge+vec2(.006,-.008);',
-    ' vec3 col=vec3(0.); for(int q=0;q<8;q++){ float an=float(q)*.785+1.; col+=bgc(uv+off*1.5+vec2(cos(an),sin(an))*.0035); } col/=8.;',
-    ' float fr=pow(1.-N.z,1.4); vec2 ld=normalize(lt); float lit=dot(normalize(dir+1e-4),ld);',
-    ' col=mix(col,vec3(.985,.988,1.),.1);',
-    ' col=mix(col,vec3(.62,.65,.78),.18*(1.-smoothstep(.5,.95,h)));',
-    ' col+=vec3(1.)*pow(fr,1.8)*smoothstep(.0,.9,lit)*.45;',
-    ' col=mix(col,vec3(.4,.42,.55),pow(fr,1.3)*smoothstep(-.2,.9,-lit)*.6);',
-    ' col=mix(col,vec3(.55,.58,.72),smoothstep(.15,.5,fr)*.22);',
-    ' col+=vec3(.13,.31,.91)*pow(fr,1.6)*.12;',
-    ' float grn=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453); col+=(grn-.5)*.035;',
+    ' float bev=1.-smoothstep(.5,.92,h);',
+    ' vec2 rf=N.xy*(.018+.07*bev);',
+    ' vec3 col=vec3(bgc(uv-rf*1.0).r, bgc(uv-rf*1.12).g, bgc(uv-rf*1.28).b);',
+    ' float fr=pow(1.-N.z,1.5); vec2 ld=normalize(lt); float lit=dot(normalize(dir+1e-4),ld);',
+    ' col=mix(col,vec3(.80,.84,.97),.16);',
+    ' col*=1.-.42*smoothstep(.08,.6,fr)*smoothstep(-.6,.6,-lit);',
+    ' col=mix(col,vec3(.13,.22,.62),.28*smoothstep(.25,.75,fr)*bev);',
+    ' col+=vec3(1.)*pow(fr,2.)*smoothstep(.1,.95,lit)*1.05;',
+    ' float rim=smoothstep(.5,.54,h)*(1.-smoothstep(.54,.62,h)); col=mix(col,vec3(.14,.15,.24),rim*.55);',
+    ' float sp=pow(max(dot(N,normalize(vec3(ld*.7,1.))),0.),90.); col+=sp*.85;',
+    ' float grn=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453); col+=(grn-.5)*.02;',
     ' float al=a*fade;',
     ' gl_FragColor=vec4(col*al,al);}'
   ].join('\n');
