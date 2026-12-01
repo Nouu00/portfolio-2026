@@ -304,6 +304,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba .dev .scr > img{width:100%;height:auto;position:static}
 .ba figcaption{margin-top:14px;font-size:16px;color:var(--ink)}
 .ba figure:last-child figcaption{color:var(--blue)}
+.ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 /* ==== 統一字級 ==== */
 .kicker,.meta dt,.stat > span,.card h4,.note,.quote span,.hmw small,.screen h4,.pain span,.badge,.next small,footer,.tags,.vk-cap,.vk-pass figcaption,.flow figcaption,.flow4 figcaption,.big3 .card b small,.sec > h2 i{font-size:var(--fs-s)}
 .meta dd,.body,.card p,.list li,.brow,.finds p,.step .sb,.screen p,.pain em,.task p,.refl p,.vk-h p,.flow figcaption b,.flow4 figcaption b{font-size:var(--fs-b);line-height:1.8}
@@ -560,5 +561,36 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 }
 
 </script>
-</body>
+<!--LB--><style>
+.lbx-on{cursor:zoom-in}
+#lbx{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(244,245,248,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden;touch-action:none}
+#lbx.on{display:flex}
+#lbx img{max-width:92vw;max-height:88vh;object-fit:contain;transform-origin:center;transition:transform .2s ease;user-select:none;-webkit-user-drag:none;cursor:grab;box-shadow:0 20px 60px rgba(20,30,60,.18)}
+#lbx img.drag{transition:none;cursor:grabbing}
+#lbx .ctl{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
+#lbx button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,30,60,.15);background:#fff;color:#111;font:400 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
+#lbx .x{position:absolute;right:24px;top:24px}
+</style>
+<div id="lbx" aria-hidden="true"><img alt=""><button class="x" aria-label="關閉">×</button><div class="ctl"><button data-z="-1" aria-label="縮小">−</button><button data-z="0" aria-label="原始大小">1:1</button><button data-z="1" aria-label="放大">+</button></div></div>
+<script>(function(){
+var box=document.getElementById('lbx'),im=box.querySelector('img'),s=1,x=0,y=0,dr=null,moved=false;
+function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+function z(v){s=Math.min(6,Math.max(1,v));if(s===1){x=0;y=0}ap()}
+function open(src,alt){im.src=src;im.alt=alt||'';s=1;x=0;y=0;ap();box.classList.add('on');document.documentElement.style.overflow='hidden'}
+function close(){box.classList.remove('on');document.documentElement.style.overflow=''}
+function ok(el){if(el.closest('a,header,nav,button,.vk-cmp,#lbx,.lapm'))return false;var r=el.getBoundingClientRect();return r.width>80||el.naturalWidth>160}
+document.addEventListener('mouseover',function(e){var t=e.target;if(t.tagName==='IMG'&&ok(t))t.classList.add('lbx-on')});
+document.addEventListener('click',function(e){var t=e.target;if(t.tagName!=='IMG'||!ok(t))return;e.preventDefault();open(t.currentSrc||t.src,t.alt)},true);
+box.addEventListener('click',function(e){if(e.target===box||e.target.classList.contains('x'))close()});
+im.addEventListener('click',function(e){e.stopPropagation();if(moved)return});
+im.addEventListener('dblclick',function(){z(s>1?1:2.5)});
+box.querySelectorAll('[data-z]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=+b.dataset.z;z(d===0?1:s*(d>0?1.4:1/1.4))})});
+box.addEventListener('wheel',function(e){e.preventDefault();z(s*(e.deltaY<0?1.15:1/1.15))},{passive:false});
+im.addEventListener('pointerdown',function(e){if(s<=1)return;dr={px:e.clientX,py:e.clientY,x:x,y:y};moved=false;im.classList.add('drag');im.setPointerCapture(e.pointerId)});
+im.addEventListener('pointermove',function(e){if(!dr)return;x=dr.x+e.clientX-dr.px;y=dr.y+e.clientY-dr.py;moved=true;ap()});
+im.addEventListener('pointerup',function(){dr=null;im.classList.remove('drag')});
+var pd=0;box.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)z(s*d/pd);pd=d}},{passive:true});
+box.addEventListener('touchend',function(){pd=0});
+document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')z(s*1.4);else if(e.key==='-')z(s/1.4)});
+})();</script><!--/LB--></body>
 </html>
