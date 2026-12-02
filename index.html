@@ -217,6 +217,7 @@ footer{display:flex;justify-content:space-between;padding:12vh var(--pad) var(--
 .reel .ttl.sw,.reel .wn.sw,.reel .wd.sw,.reel .wi.sw{opacity:0;filter:blur(12px);transform:translateY(.2em)}
 .reel .wn,.reel .wd,.reel .wi{transition:opacity .45s,filter .45s,transform .7s var(--ease)}
 .reel .wn{margin-top:14px;font-size:clamp(16px,1.2vw,19px);color:var(--mute)}
+.reel .who{margin-top:14px;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--ink)}.reel .who b{font-weight:600;margin-right:.8em}
 .reel .wd{margin-top:22px;max-width:24em;font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:var(--ink)}
 .reel .wi{margin-top:14px;font-size:12px;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
 .head:has(.wsum){flex-wrap:wrap;flex-direction:column;align-items:flex-start}
@@ -293,7 +294,7 @@ animation:gbreath 7s ease-in-out infinite}
 
 <section class="block" id="uiux" style="padding-bottom:0"><div class="head reveal"><h2 class="ln split">Works</h2></div></section>
 <section class="reel"><div class="pin"><div class="col"><a class="rrow" href="openpoint.html"><div class="im" data-vid="images/mk-op.mp4"><img src="images/mk-op.jpg" alt="OPENPOINT Redesign"></div></a><a class="rrow" href="tabelog.html"><div class="im" data-vid="images/mk-tb.mp4"><img src="images/mk-tb.jpg" alt="Tabelog 再設計"></div></a><a class="rrow" href="tosstalk.html"><div class="im" data-vid="images/mk-tt.mp4"><img src="images/mk-tt.jpg" alt="丟丟 TossTalk"></div></a><a class="rrow" href="aidentity.html" id="visual"><div class="im" data-vid="images/aid-motion.mp4"><img src="images/aid-motion.jpg" alt="(AI)dentity"></div></a><a class="rrow" href="poster.html"><div class="im ct"><img src="images/po-clean.jpg" alt="生生死死，生生慢"></div></a><a class="rrow" href="viking.html"><div class="im"><img src="images/vk-render.jpg" alt="Viking House"></div></a></div>
-<div class="side"><div class="kind"><span>Designing</span><span class="roll"><span class="rl"><span>UI / UX</span><span>Visual Design</span><span>3D Visual</span></span></span></div><div class="ttl" id="bt">OPENPOINT Redesign</div><p class="wd" id="wd">讀了 854 則負評後，重新設計點數、票券和付款</p><div class="idx"><i></i><i></i><i></i><i></i><i></i><i></i><b class="blob"></b></div></div></div></section>
+<div class="side"><div class="kind"><span>Designing</span><span class="roll"><span class="rl"><span>UI / UX</span><span>Visual Design</span><span>3D Visual</span></span></span></div><div class="ttl" id="bt">OPENPOINT Redesign</div><p class="wd" id="wd">854 則負評大多在說找不到功能，所以重新整理點數、票券和付款</p><p class="who"><b>我的角色</b><span id="who">研究、介面設計 · 4 人團隊</span></p><div class="idx"><i></i><i></i><i></i><i></i><i></i><i></i><b class="blob"></b></div></div></div></section>
   <section class="block" id="about">
     <div class="head reveal"><h2 class="ln split">About</h2></div>
     <div class="about">
@@ -433,7 +434,7 @@ animation:gbreath 7s ease-in-out infinite}
 
 
 {
-  var INFO={"01": ["點數與支付整合", "OPENPOINT Redesign", "讀了 854 則負評後，重新設計點數、票券和付款", "4 個核心頁面改版 · 課程專案"], "02": ["旅遊訂位流程", "Tabelog 再設計", "從旅客的行程出發，找到順路的餐廳並訂位", "個人提案 · 從營收結構推導"], "03": ["多語系公共服務", "丟丟 TossTalk", "讓看不懂中文的人，也知道垃圾怎麼丟", "8 種語言 · 黑客松決賽入圍"], "04": ["活動主視覺與識別", "(AI)dentity", "用 AI 的框選，定義人與 AI 之間模糊的身份", "64 位學員 · 18 所學校"], "05": ["海報設計", "生生死死，生生慢", "以蘋果與墨跡，呈現生命的脆弱與希望", "主視覺海報"], "06": ["3D 場景", "Viking House", "從建模、材質到打燈，完成一張日落場景", "Blender · Cycles"]};
+  var INFO={"01": ["點數與支付整合", "OPENPOINT Redesign", "854 則負評大多在說找不到功能，所以重新整理點數、票券和付款", "4 個核心頁面改版 · 課程專案", "研究、介面設計 · 4 人團隊"], "02": ["旅遊訂位流程", "Tabelog 再設計", "排好行程後很難找到順路的餐廳，所以從行程出發幫忙找店和訂位", "個人提案 · 從營收結構推導", "研究到介面 · 個人完成"], "03": ["多語系公共服務", "丟丟 TossTalk", "垃圾分類規則很難懂，所以做成拍一下就知道怎麼丟", "8 種語言 · 黑客松決賽入圍", "介面、流程設計 · 4 人團隊"], "04": ["活動主視覺與識別", "(AI)dentity", "用 AI 的框選，定義人與 AI 之間模糊的身份", "64 位學員 · 18 所學校", "主視覺、動態、網站 · 5 人團隊"], "05": ["海報設計", "生生死死，生生慢", "以蘋果與墨跡，呈現生命的脆弱與希望", "主視覺海報", "個人完成"], "06": ["3D 場景", "Viking House", "從建模、材質到打燈，完成一張日落場景", "Blender · Cycles", "個人完成"]};
   var DATA=[["01", "OPENPOINT Redesign", "UI / UX"], ["02", "Tabelog 再設計", "UI / UX"], ["03", "丟丟 TossTalk", "UI / UX"], ["04", "(AI)dentity", "Visual Design"], ["05", "生生死死，生生慢", "Visual Design"], ["06", "Viking House", "3D Visual"]], CATS=[]; DATA.forEach(function(d){ if(CATS.indexOf(d[2])<0) CATS.push(d[2]); });
   var reel=document.querySelector('.reel'), rows=[].slice.call(reel.querySelectorAll('.rrow')), N=rows.length, col=reel.querySelector('.col');
   var bt=document.getElementById('bt'), rl=reel.querySelector('.rl'), dots=[].slice.call(reel.querySelectorAll('.idx i'));
@@ -475,7 +476,7 @@ animation:gbreath 7s ease-in-out infinite}
       rl.style.transform='translateY('+(-CATS.indexOf(DATA[ci][2])*1.15)+'em)';
       dots.forEach(function(d,i){ d.classList.toggle('on', i===ci); });
       var wd=document.getElementById('wd');
-      function put(){ var J=INFO[DATA[shown][0]]; bt.textContent=J[1]; wd.textContent=J[2]; }
+      function put(){ var J=INFO[DATA[shown][0]]; bt.textContent=J[1]; wd.textContent=J[2]; var wh=document.getElementById('who'); if(wh) wh.textContent=J[4]; }
       if(first){ put(); }
       else { [bt,wd].forEach(function(e){e.classList.add('sw');}); setTimeout(function(){ put(); [bt,wd].forEach(function(e){e.classList.remove('sw');}); },320); }
     }
