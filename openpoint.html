@@ -308,6 +308,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba figure:last-child figcaption{color:var(--blue)}
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
+.cards .card p{color:#3d3e48}
 .screen:has(.ba){grid-template-columns:minmax(0,1fr)!important;justify-items:center;row-gap:40px}
 .screen:has(.ba) .fig{order:0!important;max-width:none!important;justify-self:center!important;width:auto;overflow:visible;clip-path:none}
 .screen:has(.ba) > div:not(.fig){width:100%;max-width:720px}
@@ -344,8 +345,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="chero" id="top">
   <div class="kicker">UI / UX · 課程專案</div>
   <h1 class="ctitle"><span class="w"><span>OPENPOINT</span></span> <span class="w"><span>Redesign</span></span></h1>
-  <p class="tag rv">我們整理了 854 則一到三星的負評，想找出大家用起來卡住的地方，再重新設計點數票券和付款的流程。</p>
-  <p class="outcome rv"><b>成果</b>首頁可以直接叫出條碼，結帳時比較不會被廣告打斷。品牌館獨立成新的分頁，希望子品牌的優惠更容易被看到。付款碼可以直接看到餘額也能在現場切換，排隊時比較不會有壓力。票券從兌換到結帳可以一次完成，讓大家累積的點數比較有機會用掉。</p>
+  <p class="tag rv">讓每一次消費都能更輕鬆兌換價值</p>
+  <p class="outcome rv"><b>成果</b>首頁的資訊重新分層，常用功能和會員資訊集中在一起，原本無差別的廣告改成個人化推薦，希望大家更願意往下看。品牌館把子品牌的商品和活動集中起來，增加子品牌的瀏覽和曝光。票券的兌換和購買入口統一，結帳時也能直接使用，讓累積的點數更容易被用掉。</p>
   <dl class="meta rv">
     <div><dt>執行時間</dt><dd>2026 春季（4 個月）</dd></div>
     <div><dt>團隊</dt><dd>4 人</dd></div>
@@ -368,47 +369,48 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Overview</i>專案概述</h2>
   <div>
-    <p class="lead rv">OPENPOINT 從紅利點數，一路長成串起<span class="hl">點數、會員、支付與 7-ELEVEN、康是美、博客來等子品牌</span>的平台。功能越加越多之後很多人反而不太清楚它是做什麼的，近一年累積了 <span class="hl">854 則 1–3 星負評</span>。</p>
-    <p class="body rv" style="margin-top:28px">因為公司還是需要品牌曝光，所以我們沒有把廣告拿掉，而是試著重新安排資訊的位置，改了首頁品牌館付款碼和票券這四個頁面。</p>
+    <p class="body rv">OPENPOINT 是統一集團的會員 APP，目標是建立點數的循環並帶動跨通路的消費。但為了品牌曝光，功能和促銷資訊越加越多，APP 慢慢變成什麼都有的大雜燴，近一年累積了 854 則一到三星的負評。</p>
+    <p class="body rv" style="margin-top:20px">負評的問題大多是功能找不到、廣告太多和服務沒有整合好。所以這次希望在保留品牌曝光的前提下重新整理資訊架構，讓點數兌換、票券和付款可以更順地接在一起。</p>
     <div class="cards">
-      <div class="card rv"><h4>首頁</h4><h3>條碼集中、常用功能放大</h3><p>打開就能出示條碼、折抵點數</p></div>
-      <div class="card rv"><h4>品牌館</h4><h3>品牌內容獨立成新 Tab</h3><p>功能與行銷分開，兩邊都被看見</p></div>
-      <div class="card rv"><h4>付款碼</h4><h3>不用點開就看到餘額</h3><p>結帳時直接切換付款、兌換票券</p></div>
-      <div class="card rv"><h4>票券</h4><h3>入口前移＋個人化推薦</h3><p>更快找到、用到想要的券</p></div>
+      <div class="card rv"><h4>首頁</h4><h3>首頁資訊層級重構</h3><p>常用功能和會員資訊集中，廣告改成個人化推薦</p></div>
+      <div class="card rv"><h4>品牌館</h4><h3>建立品牌館專區</h3><p>集中子品牌的商品和活動，增加瀏覽和曝光</p></div>
+      <div class="card rv"><h4>票券</h4><h3>票券兌換體驗重整</h3><p>兌換和購買入口統一，結帳時也能直接使用</p></div>
+      <div class="card rv"><h4>付款碼</h4><h3>付款方式直接切換</h3><p>在付款碼頁就能看到餘額和切換付款方式</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <h2 class="rv"><i>My Part</i>我做了什麼</h2>
-  <ol class="list mine rv"><li><span>參與負評分析和問卷還有實地觀察，也和組員一起訪談 6 位高頻用戶做卡片分類，整理出新的五大架構。</span></li><li><span>從找不到功能和廣告打斷還有點數看不懂這三個問題整理出 HMW，和組員討論後決定把任務操作和行銷內容分開。</span></li><li><span>設計改版後的四個頁面，在 Figma 做成可以操作的 prototype，找 4 位使用者做可用性測試後再依結果調整。</span></li></ol>
+  <ol class="list mine rv"><li><span>參與負評分析和問卷，也和組員一起訪談 6 位高頻用戶做卡片分類，整理出新的五大架構。</span></li><li><span>從資訊架構、點數與票券和支付這三個問題整理出 HMW，和組員討論後決定在保留曝光的前提下把任務操作和行銷內容分開。</span></li><li><span>設計改版後的四個頁面，在 Figma 做成可以操作的 prototype，找 4 位使用者做可用性測試後再依結果調整。</span></li></ol>
 </section>
 
 <section class="sec">
   <h2 class="rv"><i>Findings</i>研究發現</h2>
   <div class="body">
-    <p class="lead rv">問卷裡大約 6 成的人會累積點數，但真的有用掉點數的只有大約 4 成，所以我們覺得用點數的過程可能本身就有問題。</p>
+    <p class="body rv">問卷裡最多人遇到的問題是找不到想要的功能（48.5%），再來是 APP 速度慢（40.2%）和廣告太多影響操作（39.2%）。</p>
     <p class="rv" style="margin-top:36px">接著深訪 6 位高頻用戶（用 3 年以上、每週 3–5 次、使用情境 4 種以上），發現問題大多集中在下面這三個地方。</p>
     <div class="finds">
-      <div class="rv"><h3>導覽混亂、廣告打斷操作</h3><p>名詞定義重複、常用功能區域狹小，首頁的搜尋只能搜商品、搜不到功能。</p></div>
-      <div class="rv"><h3>點數機制不透明</h3><p>不清楚消費怎麼換成點數、折抵條碼藏得深，也沒有到期提醒。</p></div>
-      <div class="rv"><h3>付款和禮券分在不同地方</h3><p>看不到各支付方式餘額，切換要退出重來，禮券種類多，不知道從哪裡開啟使用。</p></div>
+      <div class="rv"><h3>資訊架構混亂</h3><p>導覽很亂而且廣告會干擾操作，功能名詞也重複或不好懂，品牌商品和功能混在首頁，很難快速找到想用的服務。</p></div>
+      <div class="rv"><h3>點數兌換和票券</h3><p>票券入口太深而且分類複雜，不知道從哪裡使用，推薦的內容偏熱門商品，不是自己常換的東西。</p></div>
+      <div class="rv"><h3>支付流程</h3><p>支付方式很多但看不到各自的餘額，要切換還得退出重來，和票券也沒有整合在一起。</p></div>
     </div>
   </div>
 </section>
 
 <section class="quotes">
   <p class="quote rv">想用 APP 結帳時，要先關掉廣告才能進行操作，後面有人在排隊時真的很有壓力。<span>USER 01</span></p>
-  <p class="quote rv">點數常常放著放著就過期了，而且快過期前系統也沒有提醒。<span>USER 02</span></p>
+  <p class="quote rv">首頁的資訊都不是我喜歡的，希望可以讓系統推薦我最常兌換的東西。<span>USER 02</span></p>
+  <p class="quote rv">支付方式太多，每次都要切來切去，也沒辦法在外部看到每種支付方式還剩多少錢。<span>USER 03</span></p>
 </section>
 
 <section class="hmw">
   <small>HOW MIGHT WE</small>
-  <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">地</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
+  <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">、</span><span class="ws">票</span><span class="ws">券</span><span class="ws">使</span><span class="ws">用</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">地</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">01</span><h3>負評分析＆問卷、實地觀察</h3></div>
-  <p class="sb rv">從 854 則負評歸納問題面向，再用 102 份問卷了解使用頻率、常用功能與痛點，並到 7-ELEVEN 觀察使用者出示條碼、使用優惠券與支付的時機。</p>
+  <div class="sh rv"><span class="no">01</span><h3>負評分析＆問卷</h3></div>
+  <p class="sb rv">從 854 則負評歸納出問題的方向，再用 102 份問卷了解大家的超商消費習慣、OPENPOINT 的使用情況和遇到的問題。</p>
 </section>
 <section class="step">
   <div class="sh rv"><span class="no">02</span><h3>深度訪談＆卡片分類</h3></div>
@@ -419,19 +421,19 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </section>
 <section class="screen">
   <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-home.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-home.mp4" poster="images/op-v-home.jpg" autoplay muted loop playsinline aria-label="首頁叫出會員條碼操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>首頁</h4><h3>條碼放到最好按的地方</h3><p>Banner 移到上方，希望保留曝光但不打斷操作，點數集點卡票券和條碼都集中在會員區，點一下就能叫出條碼。</p><div class="pain"><span>解決的痛點</span><em>首頁資訊混亂、廣告干擾操作、折抵條碼藏太深</em></div></div>
+  <div class="rv"><h4>首頁</h4><h3>首頁資訊層級重構</h3><p>Banner 移到上方保留曝光，點數集點卡票券和條碼集中在會員區。常用功能放大並整合原本服務頁的功能，原本無差別的廣告改成個人化推薦，希望大家更願意往下看，也讓廣告的曝光更有效。</p><div class="pain"><span>解決的痛點</span><em>首頁資訊混亂、廣告干擾操作、折抵條碼藏太深</em></div></div>
 </section>
 <section class="screen r">
   <div class="fig dv"><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館"></div></div></div>
-  <div class="rv"><h4>品牌館</h4><h3>獨立專區</h3><p>品牌商品、活動與內容集中到新的 Tab，和功能型內容分開。</p><div class="pain"><span>解決的痛點</span><em>品牌資訊零碎，混在首頁干擾操作</em></div></div>
+  <div class="rv"><h4>品牌館</h4><h3>建立品牌館專區</h3><p>把原本散在首頁的品牌商品和活動集中到新的分頁，讓大家可以完整地逛一個品牌，希望增加子品牌的瀏覽和曝光，也多一個用點數的機會。</p><div class="pain"><span>解決的痛點</span><em>品牌資訊零碎，混在首頁干擾操作</em></div></div>
 </section>
 <section class="screen">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-pay.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-pay.mp4" poster="images/op-v-pay.jpg" autoplay muted loop playsinline aria-label="付款碼結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>付款碼</h4><h3>結帳時直接換付款方式</h3><p>不用點開就能看到各支付方式的餘額，在結帳頁直接切換付款方式，並可用點數折抵。</p><div class="pain"><span>解決的痛點</span><em>看不到餘額，切換要退出重來</em></div></div>
+  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-ticket.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-redeem.mp4" poster="images/op-v-redeem.jpg" autoplay muted loop playsinline aria-label="點數兌換到結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
+  <div class="rv"><h4>票券</h4><h3>票券兌換體驗重整</h3><p>依照過去的兌換紀錄推薦商品，兌換和購買的入口統一在同一頁，我的票券也放到首頁比較好找，結帳時可以直接在付款碼頁使用票券。</p><div class="pain"><span>解決的痛點</span><em>票券入口太深，兌換與購買入口分散，推薦內容缺乏個人化</em></div></div>
 </section>
 <section class="screen r">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-ticket.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-redeem.mp4" poster="images/op-v-redeem.jpg" autoplay muted loop playsinline aria-label="點數兌換到結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>票券</h4><h3>從兌換到結帳一次完成</h3><p>收藏商品直接用點數兌換，勾選即將過期的票券，接著出示付款碼完成結帳，我的票券入口前移，集點進度一眼看到。</p><div class="pain"><span>解決的痛點</span><em>入口太深、兌換與付款分散</em></div></div>
+  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-pay.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-pay.mp4" poster="images/op-v-pay.jpg" autoplay muted loop playsinline aria-label="付款碼結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
+  <div class="rv"><h4>付款碼</h4><h3>付款方式直接切換</h3><p>不用點開就能看到各支付方式的餘額，在結帳頁直接切換付款方式，並可用點數折抵。</p><div class="pain"><span>解決的痛點</span><em>看不到餘額，切換要退出重來</em></div></div>
 </section>
 
 <section class="step">
