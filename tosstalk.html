@@ -357,13 +357,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Overview</i>專案概述</h2>
   <div>
-    <p class="lead rv">臺北的垃圾規則寫得很清楚，但<span class="hl">前提是要看得懂中文</span>。規則只有中文而且名詞有點抽象（像是立體類和平面類），看不懂的人可能就會丟錯被罰，或是乾脆不敢丟。</p>
-    <p class="body rv" style="margin-top:28px">我們從競賽主題看不懂｜理解限制出發，想幫剛到臺北的外籍人士和新住民還有小孩，做了臺北通裡的垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，另外三位組員把辨識模型和功能串起來，讓它可以真的在手機上使用。</p>
+    <p class="lead rv">臺北的垃圾規則寫得很清楚，但<span class="hl">前提是要看得懂中文</span>。規則只有中文而且名詞有點抽象（像是立體類和平面類），對看不懂中文的人來說不太容易知道要怎麼分類。</p>
+    <p class="body rv" style="margin-top:28px">我們從競賽主題看不懂｜理解限制出發，想幫剛到臺北的外籍人士和新住民，做了臺北通裡的垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，另外三位組員把辨識模型和功能串起來，讓它可以真的在手機上使用。</p>
     <div class="cards">
       <div class="card rv"><h4>拍一件垃圾</h4><h3>拍一下就知道是什麼</h3><p>辨識在手機上進行，答案查環保局規則表，不是 AI 生成</p></div>
       <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>依序提醒準備袋子和處理方式，再顯示幾點去哪裡丟</p></div>
       <div class="card rv"><h4>雙語對照</h4><h3>8 種語言，兩種一起看</h3><p>中文大字下方對照母語小字，家人與看護都看得懂</p></div>
-      <div class="card rv"><h4>兒童模式</h4><h3>孩子也能學分類</h3><p>每個字有注音，把垃圾拖進對的桶就拿到星星</p></div>
+      <div class="card rv"><h4>兒童模式</h4><h3>在家陪孩子學分類</h3><p>每個字有注音，把垃圾拖進對的桶就拿到星星</p></div>
     </div>
   </div>
 </section>
@@ -374,7 +374,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </section>
 
 <section class="quotes">
-  <p class="quote rv">阿蘭是越南新住民媽媽，手上有一杯喝完的手搖杯。今天週日，她也不知道今天收不收。<span>PERSONA</span></p>
+  <p class="quote rv">阿蘭是剛搬到臺北的越南新住民媽媽，家裡有一杯喝完的手搖杯和一些垃圾，她想今晚拿去倒垃圾車，但不確定今天垃圾車有沒有收，也不知道杯子要怎麼分。<span>PERSONA</span></p>
 </section>
 
 <section class="hmw">
@@ -384,13 +384,21 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>今晚要丟垃圾的主流程</h3></div>
-  <p class="sb rv">下面是實際操作的錄影，我們把查規則和算時間還有找地點拆成幾個畫面，跟著往下走就能完成。</p>
+  <p class="sb rv">下面是實際操作的錄影，我們把查規則和算時間還有找垃圾車拆成三個步驟，跟著往下走就能完成。</p>
 </section>
-<div class="flow f3">
-  <figure class="rv"><div class="phone"><video src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" autoplay muted loop playsinline aria-label="首次設定操作"></video></div><figcaption><b><i>1</i>首次設定</b>定位一次，選好我的垃圾車，之後打開就能用</figcaption></figure>
-  <figure class="rv"><div class="phone"><video src="images/tt-v-list.mp4" poster="images/tt-v-list.jpg" autoplay muted loop playsinline aria-label="勾選品項並產生清單操作"></video></div><figcaption><b><i>2</i>勾選，產生清單</b>首頁只問今天要丟什麼，勾好後依序排出準備、處理、出門丟</figcaption></figure>
-  <figure class="rv"><div class="phone"><video src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" autoplay muted loop playsinline aria-label="品項步驟與溝通卡操作"></video></div><figcaption><b><i>3</i>一步一步做</b>每個品項三個步驟，到了垃圾車旁，把溝通卡給隊員看</figcaption></figure>
-</div>
+<section class="screen">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" muted loop playsinline aria-label="首次設定操作"></video></div></div>
+  <div class="rv"><h4>步驟 1</h4><h3>首次設定</h3><p>第一次打開時定位一次，選好家附近的垃圾車，之後打開就能直接用。</p></div>
+</section>
+<section class="screen r">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-list.mp4" poster="images/tt-v-list.jpg" muted loop playsinline aria-label="勾選品項並產生清單操作"></video></div></div>
+  <div class="rv"><h4>步驟 2</h4><h3>勾選要丟的東西</h3><p>首頁只問今天要丟什麼，勾好之後會依序排出準備、處理和出門丟的清單。</p></div>
+</section>
+<section class="screen">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" muted loop playsinline aria-label="品項步驟與溝通卡操作"></video></div></div>
+  <div class="rv"><h4>步驟 3</h4><h3>一步一步處理</h3><p>每個品項分成三個步驟，到了垃圾車旁邊可以把溝通卡給清潔隊員看。</p></div>
+</section>
+<script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.6});document.querySelectorAll('video.vio').forEach(function(v){o.observe(v)})})();</script>
 
 <section class="step">
   <div class="sh rv"><span class="no">02</span><h3>介面設計</h3></div>
