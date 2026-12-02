@@ -598,6 +598,9 @@ animation:gbreath 7s ease-in-out infinite}
     tx.restore();
   }
   function measure(ch, fs, wt){ tx.font=wt+' '+fs+'px "Inter V", "Noto Sans TC", sans-serif'; return tx.measureText(ch).width; }
+  var cpx=-999, cpy=-999, tcx=-999, tcy=-999, cps=0, tcs=0;
+  addEventListener('pointermove', function(e){ if(e.pointerType==='touch') return; tcx=e.clientX; tcy=e.clientY; tcs=1; if(cpx<-900){cpx=tcx;cpy=tcy;} });
+  document.addEventListener('pointerleave', function(){ tcs=0; });
   var lx=-.6, ly=.7;
   function drawGlass(now){
     if(!G) return;
@@ -628,6 +631,10 @@ animation:gbreath 7s ease-in-out infinite}
         x += ws[i]+track;
       });
     });
+    cpx += (tcx-cpx)*.2; cpy += (tcy-cpy)*.2; cps += (tcs-cps)*.08;
+    if(cps>.01){ var R=26*TS*(.4+.6*cps), gx=cpx*TS, gy=cpy*TS;
+      var rg=tx.createRadialGradient(gx,gy,0,gx,gy,R); rg.addColorStop(0,'rgba(0,0,0,1)'); rg.addColorStop(.6,'rgba(0,0,0,1)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+      tx.fillStyle=rg; tx.beginPath(); tx.arc(gx,gy,R,0,7); tx.fill(); var R2=R*2.6, hg=tx.createRadialGradient(gx,gy,R*.6,gx,gy,R2); hg.addColorStop(0,'rgba(0,0,0,.4)'); hg.addColorStop(1,'rgba(0,0,0,0)'); tx.fillStyle=hg; tx.beginPath(); tx.arc(gx,gy,R2,0,7); tx.fill(); }
     g2.bindTexture(g2.TEXTURE_2D,tex);
     g2.texImage2D(g2.TEXTURE_2D,0,g2.RGBA,g2.RGBA,g2.UNSIGNED_BYTE,tc);
     lx += ((-.6 + mx*2.2) - lx)*.06; ly += ((.7 - my*2) - ly)*.06;
@@ -696,60 +703,5 @@ document.querySelectorAll('main p, main li, main dd, main figcaption, section p,
  var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
  last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
 (function(){var vioObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.muted=true;e.target.play().catch(function(){})}else e.target.pause()})},{threshold:.25});document.querySelectorAll('video.vio').forEach(function(v){v.muted=true;vioObs.observe(v)})})();
-</script><!--/LB--><!--LQ--><canvas id="liquid" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;transition:opacity .6s"></canvas>
-<script>(function(){
-const c=document.getElementById('liquid');const g=document.getElementById('glass');if(g&&g.parentNode)g.parentNode.insertBefore(c,g);
-const gl=c.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:true});if(!gl){c.remove();return}
-const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float MS;uniform float MOB;
-float k(vec2 d,float r){float v=r*r/dot(d,d);return v*v;}
-float field(vec2 q){
-  float f=0.;float a=min(R.x,R.y);
-  for(int i=0;i<6;i++){float fi=float(i);
-    vec2 c=vec2(.76+.15*sin(T*.21+fi*1.9)+.04*sin(T*.67+fi),.46+.2*cos(T*.17+fi*2.4));
-    if(MOB>.5)c=vec2(.55+.3*sin(T*.21+fi*1.9),.3+.12*cos(T*.17+fi*2.4));
-    if(i==5)c=vec2(.12+.04*sin(T*.3),.3+.06*cos(T*.27));
-    c*=R; float r=a*(.026+.01*sin(fi*3.1+T*.5));
-    f+=k(q-c,r);}
-  f+=k(q-M,a*.026*MS);
-  return f;}
-void main(){
-  vec2 q=gl_FragCoord.xy; q.y=R.y-q.y;
-  float f=field(q);
-  if(f<.5){gl_FragColor=vec4(0.);return;}
-  float e=1.;
-  vec2 gr=vec2(field(q+vec2(e,0.))-field(q-vec2(e,0.)),field(q+vec2(0.,e))-field(q-vec2(0.,e)));
-  float edge=smoothstep(.85,1.15,f);
-  float s=clamp((f-1.)/2.5,0.,1.); float nz=sqrt(s);
-  vec2 nxy=-normalize(gr+1e-6)*sqrt(1.-nz*nz);
-  vec3 n=vec3(nxy,nz);
-  float rim=1.-nz;
-  float spec=pow(max(dot(n,normalize(vec3(-.5,-.6,.65))),0.),24.);
-  float sh=max(dot(nxy,vec2(.6,.75)),0.)*rim;
-  vec3 col=vec3(.98,.98,.99);
-  col=mix(col,vec3(.55,.57,.62),sh*.7);
-  col=mix(col,vec3(.82,.86,1.),rim*(1.-sh)*.35);
-  col+=spec;
-  float al=edge*clamp(.06+rim*rim*.6+sh*.25+spec*.9,0.,1.);
-  gl_FragColor=vec4(min(col,1.),al);
-}`;
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
-const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-const U=n=>gl.getUniformLocation(pr,n);const uR=U('R'),uT=U('T'),uM=U('M'),uS=U('MS'),uMob=U('MOB');
-gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-let dpr=Math.min(devicePixelRatio,1.5),mx=-999,my=-999,tx=-999,ty=-999,ms=0,mt=0,vis=1;
-function rs(){c.width=innerWidth*dpr;c.height=innerHeight*dpr;gl.viewport(0,0,c.width,c.height)}
-rs();addEventListener('resize',rs);
-addEventListener('pointermove',e=>{tx=e.clientX*dpr;ty=e.clientY*dpr;mt=1;if(mx<-900){mx=tx;my=ty}});
-document.addEventListener('pointerleave',()=>mt=0);
-addEventListener('scroll',()=>{const v=scrollY<innerHeight*.9?1:0;if(v!==vis){vis=v;c.style.opacity=v}},{passive:true});
-const t0=performance.now();
-(function f(){requestAnimationFrame(f);if(!vis)return;
-mx+=(tx-mx)*.14;my+=(ty-my)*.14;ms+=(mt-ms)*.06;
-gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-gl.uniform2f(uR,c.width,c.height);gl.uniform1f(uT,(performance.now()-t0)/1000);gl.uniform2f(uM,mx,my);gl.uniform1f(uS,ms);gl.uniform1f(uMob,innerWidth<760?1:0);
-gl.drawArrays(gl.TRIANGLE_STRIP,0,4)})();
-})();</script><!--/LQ--></body>
+</script><!--/LB--></body>
 </html>
