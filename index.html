@@ -702,35 +702,36 @@ const c=document.getElementById('liquid');const g=document.getElementById('glass
 const gl=c.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:true});if(!gl){c.remove();return}
 const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform float MS;uniform float MOB;
+float k(vec2 d,float r){float v=r*r/dot(d,d);return v*v;}
 float field(vec2 q){
   float f=0.;float a=min(R.x,R.y);
-  for(int i=0;i<5;i++){float fi=float(i);
-    vec2 c=vec2(.78+.13*sin(T*.23+fi*1.9)+.04*sin(T*.71+fi),.46+.17*cos(T*.19+fi*2.4));
-    if(MOB>.5)c=vec2(.62+.25*sin(T*.23+fi*1.9),.3+.1*cos(T*.19+fi*2.4));
-    if(i==4)c=vec2(.1+.04*sin(T*.3),.3+.05*cos(T*.27));
-    c*=R; float r=a*(.05+.022*sin(fi*3.1+T*.5));
-    vec2 d=q-c; f+=r*r/dot(d,d);}
-  vec2 d=q-M; float rm=a*.06*MS; f+=rm*rm/(dot(d,d)+1.);
+  for(int i=0;i<6;i++){float fi=float(i);
+    vec2 c=vec2(.76+.15*sin(T*.21+fi*1.9)+.04*sin(T*.67+fi),.46+.2*cos(T*.17+fi*2.4));
+    if(MOB>.5)c=vec2(.55+.3*sin(T*.21+fi*1.9),.3+.12*cos(T*.17+fi*2.4));
+    if(i==5)c=vec2(.12+.04*sin(T*.3),.3+.06*cos(T*.27));
+    c*=R; float r=a*(.026+.01*sin(fi*3.1+T*.5));
+    f+=k(q-c,r);}
+  f+=k(q-M,a*.026*MS);
   return f;}
-vec3 env(vec3 n){
-  float y=n.y*.5+.5;
-  vec3 col=mix(vec3(.2,.22,.3),vec3(.95,.96,.98),smoothstep(.2,.72,y));
-  col=mix(col,vec3(.13,.31,.91),smoothstep(.42,.0,abs(y-.44))*.55);
-  col+=vec3(1.)*pow(max(dot(n,normalize(vec3(-.4,.7,.6))),0.),40.)*1.3;
-  col+=vec3(1.,.86,.9)*pow(max(dot(n,normalize(vec3(.7,-.2,.7))),0.),12.)*.3;
-  return col;}
 void main(){
   vec2 q=gl_FragCoord.xy; q.y=R.y-q.y;
   float f=field(q);
-  if(f<.6){gl_FragColor=vec4(0.);return;}
-  float e=1.5;
-  vec2 gr=vec2(field(q+vec2(e,0.))-field(q-vec2(e,0.)),field(q+vec2(0.,e))-field(q-vec2(0.,e)))/(2.*e);
-  float edge=smoothstep(.96,1.04,f);
-  float h=clamp((f-1.)*.9,0.,1.);
-  vec3 n=normalize(vec3(-gr*min(R.x,R.y)*.06,.35+h)); n.y=-n.y;
-  vec3 col=env(reflect(vec3(0.,0.,-1.),n));
-  col=mix(col,vec3(.82,.86,1.),pow(1.-max(n.z,0.),3.)*.4);
-  gl_FragColor=vec4(col,edge*.96);
+  if(f<.5){gl_FragColor=vec4(0.);return;}
+  float e=1.;
+  vec2 gr=vec2(field(q+vec2(e,0.))-field(q-vec2(e,0.)),field(q+vec2(0.,e))-field(q-vec2(0.,e)));
+  float edge=smoothstep(.85,1.15,f);
+  float s=clamp((f-1.)/2.5,0.,1.); float nz=sqrt(s);
+  vec2 nxy=-normalize(gr+1e-6)*sqrt(1.-nz*nz);
+  vec3 n=vec3(nxy,nz);
+  float rim=1.-nz;
+  float spec=pow(max(dot(n,normalize(vec3(-.5,-.6,.65))),0.),24.);
+  float sh=max(dot(nxy,vec2(.6,.75)),0.)*rim;
+  vec3 col=vec3(.98,.98,.99);
+  col=mix(col,vec3(.55,.57,.62),sh*.7);
+  col=mix(col,vec3(.82,.86,1.),rim*(1.-sh)*.35);
+  col+=spec;
+  float al=edge*clamp(.06+rim*rim*.6+sh*.25+spec*.9,0.,1.);
+  gl_FragColor=vec4(min(col,1.),al);
 }`;
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
