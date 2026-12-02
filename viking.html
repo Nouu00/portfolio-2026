@@ -309,6 +309,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.flow4 figcaption,.flow figcaption{font-size:var(--fs-b)!important;line-height:1.7}
+.vk-h p{font-size:var(--fs-b)!important;line-height:1.85}
 .chero{padding-top:14vh!important}
 .chero .outcome{max-width:none}
 .ophero{height:min(66vh,52vw)}
@@ -324,7 +326,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 /* ==== 統一字級 ==== */
 .kicker,.meta dt,.stat > span,.card h4,.note,.quote span,.hmw small,.screen h4,.pain span,.badge,.next small,footer,.tags,.vk-cap,.vk-pass figcaption,.flow figcaption,.flow4 figcaption,.big3 .card b small,.sec > h2 i{font-size:var(--fs-s)}
 .meta dd,.body,.card p,.list li,.brow,.finds p,.step .sb,.screen p,.pain em,.task p,.refl p,.vk-h p,.flow figcaption b,.flow4 figcaption b{font-size:var(--fs-b);line-height:1.8}
-.tag,.lead,.quote,.total{font-size:var(--fs-l);line-height:1.7}
+.tag,.quote,.total{font-size:var(--fs-l);line-height:1.7}
+.lead{font-size:var(--fs-b);line-height:1.8;letter-spacing:0}
 .card h3,.sub,.finds h3,.screen h3,.task h3,.refl h3{font-size:var(--fs-3);line-height:1.4}
 .sec > h2,.step h3,.vk-h h2{font-size:var(--fs-2);line-height:1.3}
 .stat b,.big3 .card b,.res .card b,.hmw p,.step .no{font-size:var(--fs-1);line-height:1.15}
@@ -501,11 +504,14 @@ c.addEventListener('pointermove',mv);c.addEventListener('touchmove',mv,{passive:
 #lbx .ctl{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
 #lbx button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,30,60,.15);background:#fff;color:#111;font:400 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
 #lbx .x{position:absolute;right:24px;top:24px}
+#lbx .pct{width:auto;min-width:64px;padding:0 12px;border-radius:22px;font-size:15px;font-variant-numeric:tabular-nums}
+p,li,dd,figcaption,h3{text-wrap:pretty}
+.nob{white-space:nowrap}
 </style>
-<div id="lbx" aria-hidden="true"><img alt=""><button class="x" aria-label="關閉">×</button><div class="ctl"><button data-z="-1" aria-label="縮小">−</button><button data-z="0" aria-label="原始大小">1:1</button><button data-z="1" aria-label="放大">+</button></div></div>
+<div id="lbx" aria-hidden="true"><img alt=""><button class="x" aria-label="關閉">×</button><div class="ctl"><button data-z="-1" aria-label="縮小">−</button><button data-z="0" class="pct" aria-label="縮放比例，點一下回到原始大小">100%</button><button data-z="1" aria-label="放大">+</button></div></div>
 <script>(function(){
 var box=document.getElementById('lbx'),im=box.querySelector('img'),s=1,x=0,y=0,dr=null,moved=false;
-function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+var pc=box.querySelector('.pct');function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';pc.textContent=Math.round(s*100)+'%'}
 function z(v){s=Math.min(6,Math.max(1,v));if(s===1){x=0;y=0}ap()}
 function open(src,alt){im.src=src;im.alt=alt||'';s=1;x=0;y=0;ap();box.classList.add('on');document.documentElement.style.overflow='hidden'}
 function close(){box.classList.remove('on');document.documentElement.style.overflow=''}
@@ -523,5 +529,14 @@ im.addEventListener('pointerup',function(){dr=null;im.classList.remove('drag')})
 var pd=0;box.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)z(s*d/pd);pd=d}},{passive:true});
 box.addEventListener('touchend',function(){pd=0});
 document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')z(s*1.4);else if(e.key==='-')z(s/1.4)});
-})();</script><!--/LB--></body>
+})();
+(function(){var cjk=/[㐀-鿿＀-￯　-〿]/;
+document.querySelectorAll('main p, main li, main dd, main figcaption, section p, section li, footer p, .outcome, .finds p, .refl p').forEach(function(el){
+ if(el.dataset.nob||el.querySelector('.ws,.w,.nob'))return;el.dataset.nob=1;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
+ if(!last)return;var t=last.nodeValue.replace(/\s+$/,'');if(t.length<5||!cjk.test(t.slice(-3)))return;
+ var k=/[。，、！？）」：]$/.test(t)?4:3;var a=t.slice(0,-k),b=t.slice(-k);if(/\s/.test(b))return;
+ var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
+ last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
+</script><!--/LB--></body>
 </html>

@@ -309,6 +309,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.flow4 figcaption,.flow figcaption{font-size:var(--fs-b)!important;line-height:1.7}
+.vk-h p{font-size:var(--fs-b)!important;line-height:1.85}
 .chero{padding-top:14vh!important}
 .chero .outcome{max-width:none}
 .ophero{height:min(66vh,52vw)}
@@ -324,7 +326,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 /* ==== 統一字級 ==== */
 .kicker,.meta dt,.stat > span,.card h4,.note,.quote span,.hmw small,.screen h4,.pain span,.badge,.next small,footer,.tags,.vk-cap,.vk-pass figcaption,.flow figcaption,.flow4 figcaption,.big3 .card b small,.sec > h2 i{font-size:var(--fs-s)}
 .meta dd,.body,.card p,.list li,.brow,.finds p,.step .sb,.screen p,.pain em,.task p,.refl p,.vk-h p,.flow figcaption b,.flow4 figcaption b{font-size:var(--fs-b);line-height:1.8}
-.tag,.lead,.quote,.total{font-size:var(--fs-l);line-height:1.7}
+.tag,.quote,.total{font-size:var(--fs-l);line-height:1.7}
+.lead{font-size:var(--fs-b);line-height:1.8;letter-spacing:0}
 .card h3,.sub,.finds h3,.screen h3,.task h3,.refl h3{font-size:var(--fs-3);line-height:1.4}
 .sec > h2,.step h3,.vk-h h2{font-size:var(--fs-2);line-height:1.3}
 .stat b,.big3 .card b,.res .card b,.hmw p,.step .no{font-size:var(--fs-1);line-height:1.15}
@@ -352,7 +355,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="kicker">UI / UX · 黑客松</div>
   <h1 class="ctitle"><span class="w"><span>丟丟</span></span> <span class="w"><span>TossTalk</span></span></h1>
   <p class="tag rv">希望看不懂中文的人拍一下就能知道垃圾要怎麼丟</p>
-  <p class="outcome rv"><b>成果</b>我們在兩天內做出可以在臺北通實機操作的微服務，支援 8 種語言和兒童模式，最後入圍決賽。</p>
+  <p class="outcome rv"><b>成果</b>我們在兩天內做出可以在臺北通實機操作的微服務，支援 8 種語言，最後入圍決賽。</p>
   <dl class="meta rv">
     <div><dt>執行時間</dt><dd>2026.11.7–11.8</dd></div>
     <div><dt>團隊</dt><dd>4 人</dd></div>
@@ -373,20 +376,20 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Overview</i>專案概述</h2>
   <div>
-    <p class="lead rv">臺北的垃圾規則寫得很清楚，但<span class="hl">前提是要看得懂中文</span>。規則只有中文而且名詞有點抽象（像是立體類和平面類），對看不懂中文的人來說不太容易知道要怎麼分類。</p>
+    <p class="lead rv">臺北的垃圾分類規則分得很細，名詞也有點抽象（像是立體類和平面類），就算看得懂中文也<span class="hl">不一定知道手上的東西要怎麼丟</span>。對剛搬到臺北又不太會中文的外籍人士和新住民來說，就更難弄懂了。</p>
     <p class="body rv" style="margin-top:28px">我們從競賽主題看不懂｜理解限制出發，想幫剛到臺北的外籍人士和新住民，做了臺北通裡的垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，另外三位組員把辨識模型和功能串起來，讓它可以真的在手機上使用。</p>
     <div class="cards">
       <div class="card rv"><h4>拍一件垃圾</h4><h3>拍一下就知道是什麼</h3><p>辨識在手機上進行，答案查環保局規則表，不是 AI 生成</p></div>
       <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>依序提醒準備袋子和處理方式，再顯示幾點去哪裡丟</p></div>
       <div class="card rv"><h4>雙語對照</h4><h3>8 種語言，兩種一起看</h3><p>中文大字下方對照母語小字，家人與看護都看得懂</p></div>
-      <div class="card rv"><h4>兒童模式</h4><h3>在家陪孩子學分類</h3><p>每個字有注音，把垃圾拖進對的桶就拿到星星</p></div>
+      <div class="card rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>點選常用的句子給清潔隊員看</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <h2 class="rv"><i>My Part</i>我做了什麼</h2>
-  <ol class="list mine rv"><li><span>對剛搬到台北的人來說，要了解丟垃圾的規則有些難度，但他們可能只在意手上這杯飲料要丟到哪裡，所以希望設計出一個打開就能直接問要怎麼丟、何時丟的介面。</span></li><li><span>我畫了從第一次設定到勾選要丟的東西再一步步處理的流程，也做了雙語對照和兒童模式。元件是參考臺北通的 UI Kit，希望放進臺北通裡的時候不會太突兀。</span></li><li><span>兩天內要把流程拆成可以實作的畫面和規則，再由三位組員串接辨識模型和功能，最後在決賽現場用實機完整操作了一次。</span></li></ol>
+  <ol class="list mine rv"><li><span>對剛搬到台北的人來說，要了解丟垃圾的規則有些難度，但他們可能只在意手上這杯飲料要丟到哪裡，所以希望設計出一個打開就能直接問要怎麼丟、何時丟的介面。</span></li><li><span>我畫了從第一次設定到勾選要丟的東西再一步步處理的流程，也做了雙語對照和現場溝通卡。元件是參考臺北通的 UI Kit，希望放進臺北通裡的時候不會太突兀。</span></li><li><span>兩天內要把流程拆成可以實作的畫面和規則，再由三位組員串接辨識模型和功能，最後在決賽現場用實機完整操作了一次。</span></li></ol>
 </section>
 
 <section class="quotes">
@@ -400,7 +403,6 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>今晚要丟垃圾的主流程</h3></div>
-  <p class="sb rv">下面是實際操作的錄影，我們把查規則和算時間還有找垃圾車拆成三個步驟，跟著往下走就能完成。</p>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" muted loop playsinline aria-label="首次設定操作"></video></div></div>
@@ -412,7 +414,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" muted loop playsinline aria-label="品項步驟與溝通卡操作"></video></div></div>
-  <div class="rv"><h4>步驟 3</h4><h3>一步一步處理</h3><p>每個品項分成三個步驟，到了垃圾車旁邊可以把溝通卡給清潔隊員看。</p></div>
+  <div class="rv"><h4>步驟 3</h4><h3>照著步驟處理垃圾</h3><p>每樣東西會列出丟之前要先做的處理，像是手搖杯要先倒掉飲料、撕膜抽吸管再沖一下，最後顯示垃圾車的時間和地點。</p></div>
 </section>
 <script>(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.play().catch(function(){});else e.target.pause()})},{threshold:.6});document.querySelectorAll('video.vio').forEach(function(v){o.observe(v)})})();</script>
 
@@ -420,19 +422,23 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="sh rv"><span class="no">02</span><h3>介面設計</h3></div>
 </section>
 <section class="screen">
-  <div class="fig ph"><div class="phone"><img src="images/tt-vi.jpg" alt="中文大字，母語小字"></div></div>
-  <div class="rv"><h4>雙語對照</h4><h3>中文大字，母語小字</h3><p>在品名、步驟、分類等關鍵字下方，用小字顯示第二種語言，不改變版面。</p><div class="pain"><span>設計重點</span><em>看護用越南文、家人看中文對照，雙向都能用</em></div></div>
+  <div class="fig ph"><div class="phone"><img src="images/tt-item.jpg" alt="拍一下就知道怎麼丟"></div></div>
+  <div class="rv"><h4>拍照辨識</h4><h3>拍一下就知道怎麼丟</h3><p>按下拍一件垃圾後，手機上的模型會辨識拍到的是什麼，再對照環保局的規則表顯示要丟哪一類、丟之前要怎麼處理，最後由使用者確認結果。</p><div class="pain"><span>設計重點</span><em>辨識在手機上進行，答案來自官方規則表而不是 AI 生成</em></div></div>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><img src="images/tt-kids.jpg" alt="同一套規則，孩子也看得懂"></div></div>
-  <div class="rv"><h4>兒童模式</h4><h3>同一套規則，孩子也看得懂</h3><p>每個字都有注音，掃一掃或用選的，把垃圾拖進對的桶，做對了就拿到星星、蓋房子。</p><div class="pain"><span>設計重點</span><em>題目由同一份規則表產生，大人與孩子學到的規則一致</em></div></div>
+  <div class="fig ph"><div class="phone"><img src="images/tt-vi.jpg" alt="中文大字，母語小字"></div></div>
+  <div class="rv"><h4>雙語對照</h4><h3>中文大字，母語小字</h3><p>在品名、步驟和分類這些關鍵字下方用小字顯示第二種語言，不改變原本的版面。</p><div class="pain"><span>設計重點</span><em>自己看母語，拿給清潔隊員看中文，兩邊都看得懂</em></div></div>
+</section>
+<section class="screen">
+  <div class="fig ph"><div class="phone"><img src="images/tt-talk.jpg" alt="不會說中文也能問"></div></div>
+  <div class="rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>到了垃圾車旁邊，可以點選手上的東西或常用的句子，直接把畫面給清潔隊員看。</p><div class="pain"><span>設計重點</span><em>不用開口也能確認要怎麼丟</em></div></div>
 </section>
 
 <section class="sec">
   <h2 class="rv"><i>System</i>設計規範</h2>
   <div class="body">
     <p class="rv">參考《城市通入門指引》和臺北通 Figma 的 Town Pass UI Kit 來設計，希望丟丟看起來就像是臺北通的一部分。</p>
-    <p class="rv" style="margin-top:14px">觸控目標至少 48 px，照顧長輩與孩子的操作。</p>
+    <p class="rv" style="margin-top:14px">觸控目標至少 48 px，讓長輩也比較好操作。</p>
   </div>
 </section>
 
@@ -443,7 +449,6 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
       <div class="card"><b>8</b><p>種語言，含雙語對照</p></div>
       <div class="card"><b>84</b><p>條核對過的規則上線</p></div>
       <div class="card"><b>0</b><p>雲端 AI 費用，斷網也能用</p></div>
-      <div class="card"><b>2</b><p>種模式，一般和兒童</p></div>
     </div>
   </div>
 </section>
@@ -544,11 +549,14 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 #lbx .ctl{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
 #lbx button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,30,60,.15);background:#fff;color:#111;font:400 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
 #lbx .x{position:absolute;right:24px;top:24px}
+#lbx .pct{width:auto;min-width:64px;padding:0 12px;border-radius:22px;font-size:15px;font-variant-numeric:tabular-nums}
+p,li,dd,figcaption,h3{text-wrap:pretty}
+.nob{white-space:nowrap}
 </style>
-<div id="lbx" aria-hidden="true"><img alt=""><button class="x" aria-label="關閉">×</button><div class="ctl"><button data-z="-1" aria-label="縮小">−</button><button data-z="0" aria-label="原始大小">1:1</button><button data-z="1" aria-label="放大">+</button></div></div>
+<div id="lbx" aria-hidden="true"><img alt=""><button class="x" aria-label="關閉">×</button><div class="ctl"><button data-z="-1" aria-label="縮小">−</button><button data-z="0" class="pct" aria-label="縮放比例，點一下回到原始大小">100%</button><button data-z="1" aria-label="放大">+</button></div></div>
 <script>(function(){
 var box=document.getElementById('lbx'),im=box.querySelector('img'),s=1,x=0,y=0,dr=null,moved=false;
-function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+var pc=box.querySelector('.pct');function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';pc.textContent=Math.round(s*100)+'%'}
 function z(v){s=Math.min(6,Math.max(1,v));if(s===1){x=0;y=0}ap()}
 function open(src,alt){im.src=src;im.alt=alt||'';s=1;x=0;y=0;ap();box.classList.add('on');document.documentElement.style.overflow='hidden'}
 function close(){box.classList.remove('on');document.documentElement.style.overflow=''}
@@ -566,5 +574,14 @@ im.addEventListener('pointerup',function(){dr=null;im.classList.remove('drag')})
 var pd=0;box.addEventListener('touchmove',function(e){if(e.touches.length===2){var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)z(s*d/pd);pd=d}},{passive:true});
 box.addEventListener('touchend',function(){pd=0});
 document.addEventListener('keydown',function(e){if(!box.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')z(s*1.4);else if(e.key==='-')z(s/1.4)});
-})();</script><!--/LB--></body>
+})();
+(function(){var cjk=/[㐀-鿿＀-￯　-〿]/;
+document.querySelectorAll('main p, main li, main dd, main figcaption, section p, section li, footer p, .outcome, .finds p, .refl p').forEach(function(el){
+ if(el.dataset.nob||el.querySelector('.ws,.w,.nob'))return;el.dataset.nob=1;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
+ if(!last)return;var t=last.nodeValue.replace(/\s+$/,'');if(t.length<5||!cjk.test(t.slice(-3)))return;
+ var k=/[。，、！？）」：]$/.test(t)?4:3;var a=t.slice(0,-k),b=t.slice(-k);if(/\s/.test(b))return;
+ var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
+ last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
+</script><!--/LB--></body>
 </html>
