@@ -131,6 +131,7 @@ i,em{font-style:normal}
 .hmw p .ws.on{opacity:1}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);padding:4vh var(--pad) 0}
 .step{padding:16vh var(--pad) 0}
+.step .sh.nn{display:block}
 .step .sh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,80px);align-items:end}
 .step .no{font-weight:400;font-size:clamp(44px,4.6vw,80px);line-height:.9;color:var(--blue);letter-spacing:-.04em}
 .step h3{font-size:clamp(28px,2.8vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.15}
@@ -408,11 +409,11 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </section>
 
 <section class="step">
-  <div class="sh rv"><span class="no">01</span><h3>負評和問卷都在說找不到功能</h3></div>
+  <div class="sh nn rv"><h3>負評和問卷都在說找不到功能</h3></div>
   <p class="sb rv">一開始我和組員先把 854 則負評一則則分類，歸納出問題的方向，再發 102 份問卷了解大家的超商消費習慣、OPENPOINT 的使用情況和遇到的問題。</p>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">02</span><h3>照用戶的習慣重新分類</h3></div>
+  <div class="sh nn rv"><h3>照用戶的習慣重新分類</h3></div>
   <p class="sb rv">接著我們訪談 6 位高頻用戶，請他們畫出心中理想的首頁並做卡片分類，再依結果把架構整理成<span class="hl">首頁／品牌館／付款碼／點數兌換／會員中心</span>五大分類，比較少人用的服務頁就併進首頁的常用功能。</p>
 </section>
 
@@ -441,8 +442,12 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">、</span><span class="ws">票</span><span class="ws">券</span><span class="ws">使</span><span class="ws">用</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">地</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">03</span><h3>把操作和廣告分開</h3></div>
+  <div class="sh nn rv"><h3>把操作和廣告分開</h3></div>
   <p class="sb rv">我們決定在保留品牌曝光的前提下，把任務操作和行銷內容分開。我負責設計改版後的首頁、品牌館、票券和付款碼四個頁面，並在 Figma 做成可以操作的 prototype。</p>
+</section>
+<section class="step">
+  <div class="sh rv"><span class="no">01</span><h3>首頁太亂，找不到要用的功能</h3></div>
+  <p class="sb rv">對應第一個問題。常用功能和會員條碼放到首頁上面，品牌的商品和活動另外放到品牌館。</p>
 </section>
 <section class="screen">
   <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-home.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-home.mp4" poster="images/op-v-home.jpg" autoplay muted loop playsinline aria-label="首頁叫出會員條碼操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
@@ -452,9 +457,17 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館"></div></div><figcaption>新增的品牌館</figcaption></figure></div></div>
   <div class="rv"><h4>品牌館</h4><h3>建立品牌館專區</h3><p>把原本散在首頁的品牌商品和活動集中到新的分頁，讓大家可以完整地逛一個品牌，希望增加子品牌的瀏覽和曝光，也多一個用點數的機會。</p><div class="pain"><span>解決的痛點</span><em>品牌資訊零碎，混在首頁干擾操作</em></div></div>
 </section>
+<section class="step">
+  <div class="sh rv"><span class="no">02</span><h3>票券藏太深，不知道去哪裡用</h3></div>
+  <p class="sb rv">對應第二個問題。票券放到首頁，兌換和購買也放在同一頁。</p>
+</section>
 <section class="screen">
   <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-ticket.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-redeem.mp4" poster="images/op-v-redeem.jpg" autoplay muted loop playsinline aria-label="點數兌換到結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
   <div class="rv"><h4>票券</h4><h3>票券兌換體驗重整</h3><p>依照過去的兌換紀錄推薦商品，兌換和購買的入口統一在同一頁，我的票券也放到首頁比較好找，結帳時可以直接在付款碼頁使用票券。</p><div class="pain"><span>解決的痛點</span><em>票券入口太深，兌換與購買入口分散，推薦內容缺乏個人化</em></div></div>
+</section>
+<section class="step">
+  <div class="sh rv"><span class="no">03</span><h3>付款要切來切去，也看不到餘額</h3></div>
+  <p class="sb rv">對應第三個問題。付款方式和餘額直接列出來，結帳時就能切換。</p>
 </section>
 <section class="screen r">
   <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-pay.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-pay.mp4" poster="images/op-v-pay.jpg" autoplay muted loop playsinline aria-label="付款碼結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
@@ -462,7 +475,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </section>
 
 <section class="step">
-  <div class="sh rv"><span class="no">04</span><h3>測試後再改付款碼和品牌館</h3></div>
+  <div class="sh nn rv"><h3>測試後再改付款碼和品牌館</h3></div>
   <div class="sb">
     <p class="rv">做好 prototype 後，我們找了 4 位高頻用戶（20–31 歲）用放聲思考的方式完成四個核心任務，最後再填滿意度量表。</p>
     <div class="tasks">
