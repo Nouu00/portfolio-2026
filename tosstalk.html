@@ -289,6 +289,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .screen .fig,.screen .fig.dv{max-width:none;justify-self:center;display:flex;justify-content:center;clip-path:none}
 .fig img{transform:none!important;filter:none!important}
 .flow figure{display:flex;flex-direction:column;align-items:center}
+@media (max-width:1180px){.flow:not(.f3){grid-template-columns:repeat(2,var(--phw))!important}}
+@media (max-width:600px){.flow:not(.f3){grid-template-columns:var(--phw)!important}}
 .flow figcaption{width:min(var(--phw),100%)}
 .ophero{display:flex;justify-content:center}
 @media (max-width:760px){
@@ -305,6 +307,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba figcaption{margin-top:14px;font-size:16px;color:var(--ink)}
 .ba figure:last-child figcaption{color:var(--blue)}
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
+.ba .dev{--w:var(--phw)!important}
+.screen:has(.ba){grid-template-columns:minmax(0,1fr)!important;justify-items:center;row-gap:40px}
+.screen:has(.ba) .fig{order:0!important;max-width:none!important;justify-self:center!important;width:auto;overflow:visible;clip-path:none}
+.screen:has(.ba) > div:not(.fig){width:100%;max-width:720px}
+.flow,.flow.f3{grid-template-columns:repeat(auto-fit,var(--phw))!important;justify-content:center;max-width:1240px!important}
+.flow figure{display:flex;flex-direction:column;align-items:center}
+@media (max-width:640px){.ba{flex-direction:column;align-items:center;gap:36px}}
 /* ==== 統一字級 ==== */
 .kicker,.meta dt,.stat > span,.card h4,.note,.quote span,.hmw small,.screen h4,.pain span,.badge,.next small,footer,.tags,.vk-cap,.vk-pass figcaption,.flow figcaption,.flow4 figcaption,.big3 .card b small,.sec > h2 i{font-size:var(--fs-s)}
 .meta dd,.body,.card p,.list li,.brow,.finds p,.step .sb,.screen p,.pain em,.task p,.refl p,.vk-h p,.flow figcaption b,.flow4 figcaption b{font-size:var(--fs-b);line-height:1.8}
