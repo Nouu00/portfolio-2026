@@ -309,6 +309,21 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.fly{width:100%;height:auto;display:block;margin-top:36px;font-family:inherit}.fly .ln{fill:none;stroke:#b8bdcc;stroke-width:1.6}.fly .hl{fill:none;stroke:#2150e8;stroke-width:3}.fly .ds{fill:none;stroke:#b8bdcc;stroke-width:1.4;stroke-dasharray:4 6}.fly .zone{fill:rgba(33,80,232,.035)}.fly .zt{font-size:15px;fill:#8a90a6;text-anchor:middle;letter-spacing:.1em}.fly .nd rect{fill:#fff;stroke:rgba(20,30,60,.12)}.fly .nd text{font-size:15px;fill:#22232b;text-anchor:middle}.fly .nd.k rect{fill:#16171c;stroke:none}.fly .nd.k text{fill:#fff}.fly .nd.h rect{fill:#2150e8;stroke:none}.fly .nd.h text{fill:#fff}
+.flywrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.flywrap .fly{min-width:680px}}
+.src{margin-top:22px;font-size:var(--fs-b);line-height:1.8;color:#3d3e48}
+.src a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.src{list-style:none;padding:0}.src li{margin-top:4px}
+.flyfull{max-width:var(--cw);margin:6vh auto 0;padding:0 var(--pad)}
+.flyfull .fly{margin-top:0}
+.bwin{margin-top:28px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -30px rgba(20,30,60,.35),0 0 0 1px rgba(20,30,60,.08)}
+.bwin .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#eef0f4}
+.bwin .bar i{width:10px;height:10px;border-radius:50%;background:#d3d6de}
+.bwin video{display:block;width:100%;aspect-ratio:1440/712;object-fit:cover}
+.refs h3{font-size:var(--fs-3);font-weight:500;margin-top:56px}
+.refs h3:first-child{margin-top:8px}
+.refs p{margin-top:10px}
 .flow4 figcaption,.flow figcaption{font-size:var(--fs-b)!important;line-height:1.7}
 .vk-h p{font-size:var(--fs-b)!important;line-height:1.85}
 .chero{padding-top:14vh!important}
@@ -368,13 +383,22 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="stats">
   <div class="stat"><b><span data-count="4000">0</span><small>萬人</small></b><span>2025 年訪日旅客，創歷史新高</span></div>
   <div class="stat"><b><span data-count="3884">0</span><small>億日圓</small></b><span>2026 Q1 台灣旅客在日消費，居各國之首</span></div>
-  <div class="stat"><b><span data-count="88">0</span><small>萬家</small></b><span>Tabelog 收錄的餐廳</span></div>
+  <div class="stat"><b><span data-count="80">0</span><small>萬家以上</small></b><span>Tabelog 收錄的餐廳</span></div>
   <div class="stat"><b><span data-count="97">0</span><small>%</small></b><span>旅客會在日本品嚐日本料理</span></div>
   <div class="stat"><b><span data-count="47">0</span><small>%</small></b><span>與家人親族同行</span></div>
 </section>
 
 <section class="sec">
-  <h2 class="rv"><i>Background</i>商業目標與切入點</h2>
+  <h2 class="rv"><i>Background</i>專案背景</h2>
+  <div>
+    <p class="body rv">之前做的研究大多是和組員一起分工完成的，所以這次想自己從頭走一遍，練習自己找資料、整理和推導的能力，就挑了一個題目做成個人專案。剛好我一直很想去日本吃東西，所以選了 Tabelog 來做。</p>
+    <p class="body rv" style="margin-top:20px">Tabelog（食べログ）是日本最大的餐廳評價和訂位網站之一，收錄了 80 萬家以上的餐廳和 7,500 萬則以上的評論，日本人很常用它來找餐廳。2024 年開始也推出了多語言的訂位服務，讓外國旅客可以直接在線上訂位。</p>
+    <ol class="src rv"><li>資料來源 <a href="https://apps.apple.com/jp/app/id763377066" target="_blank" rel="noopener">食べログ App Store 介紹頁</a>、<a href="https://www.businesswire.com/news/home/20240626189960/en" target="_blank" rel="noopener">Kakaku.com 多語言訂位服務新聞稿（2024）</a></li></ol>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="rv"><i>Business</i>商業目標與切入點</h2>
   <div>
     <p class="lead rv">Tabelog 的錢主要是餐廳付的，來自<span class="hl">付費刊登與線上訂位手續費</span>。</p>
     <ol class="list rv" style="margin-top:28px">
@@ -383,9 +407,14 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
       <li>2025/3 期營收約 335 億日圓、年增 20.2%，官方寫明成長原因是付費簽約店家數＋線上訂位人數增加</li>
     </ol>
     <p class="total rv"><span>→</span> 所以切入點是讓旅客更方便找到想吃的餐廳，進而帶動更多線上訂位</p>
-    <figure class="rv" style="margin:28px 0 0"><img src="images/tb-flywheel.jpg" alt="Tabelog 成長飛輪" style="width:100%;border-radius:4px"></figure>
+    <ol class="src rv">
+      <li>資料來源 <a href="https://honichi.com/news/2025/05/30/kakakucom/" target="_blank" rel="noopener">訪日ラボ：カカクコム 2025 年 3 月期決算</a>、<a href="https://tabelog.com/tw/help" target="_blank" rel="noopener">Tabelog 常見問題（系統使用費）</a></li>
+      <li>訪日人數與消費 <a href="https://www.mlit.go.jp/kankocho/content/001977928.pdf" target="_blank" rel="noopener">觀光廳：2025 年訪日外國人數（JNTO）</a>、<a href="https://www.mlit.go.jp/kankocho/content/001996087.pdf" target="_blank" rel="noopener">觀光廳：2026 年 1–3 月入境消費動向調查</a></li>
+    </ol>
   </div>
 </section>
+<div class="flyfull"><div class="flywrap rv"><svg class="fly" viewBox="0 40 1000 560" role="img" aria-label="Tabelog 成長飛輪"><defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#2150e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="300" cy="280" r="130" class="zone"/><circle cx="700" cy="280" r="130" class="zone"/><text x="300" y="286" class="zt">店家端</text><text x="700" y="286" class="zt">旅客端</text><path class="ln" d="M490.2,218.2 A200,200 0 0 0 341.6,84.4" marker-end="url(#a)"/><path class="ln" d="M225.1,94.6 A200,200 0 0 0 114.6,205.1" marker-end="url(#a)"/><path class="ln" d="M114.6,354.9 A200,200 0 0 0 231.6,467.9" marker-end="url(#a)"/><path class="ln" d="M368.4,467.9 A200,200 0 0 0 374.9,465.4" marker-end="url(#a)"/><path class="ln" d="M492.3,335.1 A200,200 0 0 0 494.1,328.4" marker-end="url(#a)"/><path class="ln" d="M505.9,328.4 A200,200 0 0 0 618.7,462.7" marker-end="url(#a)"/><path class="hl" d="M800.0,453.2 A200,200 0 0 0 885.4,354.9" marker-end="url(#ah)"/><path class="ln" d="M885.4,205.1 A200,200 0 0 0 774.9,94.6" marker-end="url(#a)"/><path class="ln" d="M625.1,94.6 A200,200 0 0 0 505.9,231.6" marker-end="url(#a)"/><path class="ds" d="M448.6,435.8 C 458.6,600 960.0,600 930.0,304.0" marker-end="url(#a)"/><g class="nd k"><rect x="439.5" y="260.0" width="121" height="40" rx="20"/><text x="500.0" y="285.5">用戶量增加</text></g><g class="nd n"><rect x="214.0" y="60.0" width="172" height="40" rx="20"/><text x="300.0" y="85.5">店家上架意願提高</text></g><g class="nd n"><rect x="31.0" y="260.0" width="138" height="40" rx="20"/><text x="100.0" y="285.5">店家數量增加</text></g><g class="nd n"><rect x="231.0" y="460.0" width="138" height="40" rx="20"/><text x="300.0" y="485.5">店家願意投廣</text></g><g class="nd n"><rect x="362.6" y="393.8" width="172" height="40" rx="20"/><text x="448.6" y="419.3">店家願意開放訂位</text></g><g class="nd h"><rect x="597.0" y="460.0" width="206" height="40" rx="20"/><text x="700.0" y="485.5">更方便找到想吃的餐廳</text></g><g class="nd h"><rect x="822.5" y="260.0" width="155" height="40" rx="20"/><text x="900.0" y="285.5">更多的線上訂位</text></g><g class="nd n"><rect x="631.0" y="60.0" width="138" height="40" rx="20"/><text x="700.0" y="85.5">更真實的評價</text></g></svg></div></div>
+
 
 <section class="sec">
   <h2 class="rv"><i>Insight</i>研究洞察</h2>
@@ -398,6 +427,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
       <div class="brow"><span>從社群找資訊</span><span class="tr"><i style="--w:44.5%"></i></span><b>44.5%</b></div>
       <div class="brow"><span>去過日本 6 次以上</span><span class="tr"><i style="--w:42%"></i></span><b>42%</b></div>
     </div>
+    <ol class="src rv"><li>資料來源 <a href="https://travel.udn.com/travel/story/9650/9536512" target="_blank" rel="noopener">聯合新聞網：台人赴日旅遊趨勢（整理自觀光廳與 JNTO 統計）</a></li></ol>
     <h3 class="sub rv">旅客找餐廳的訴求</h3>
     <ol class="list rv">
       <li>不想踩雷，出國吃錯的成本比在家高，需要可以相信的判斷依據</li>
@@ -425,63 +455,60 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="sec">
   <h2 class="rv"><i>Reference</i>參考競品</h2>
-  <div class="body">
-    <ol class="list rv" style="margin-top:0">
-      <li>Wanderlog 的行程匯入和地圖排程，我參考來做建立行程</li>
-      <li>Wanderlog 會顯示景點之間的移動時間，我拿來做移動時間篩選</li>
-      <li>Dell 官網的產品並排比較，我拿來比較候選餐廳</li>
-    </ol>
-    <figure class="rv" style="margin:32px 0 0"><img src="images/tb-refs.jpg" alt="參考競品截圖" style="width:100%;border-radius:4px"></figure>
+  <div class="body refs">
+    <h3 class="rv">Wanderlog</h3>
+    <p class="rv">Wanderlog 會把行程的景點排在地圖上，景點之間也會顯示移動時間和距離。我參考它來做建立行程，還有用移動時間篩選順路的餐廳。</p>
+    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-wanderlog.mp4" poster="images/tb-ref-wanderlog.jpg" muted loop playsinline aria-label="Wanderlog 行程與移動時間操作錄影"></video></div>
+    <h3 class="rv">Dell 官網</h3>
+    <p class="rv">Dell 官網可以勾選幾台想比較的筆電，再把規格並排在同一頁比較。我參考它來做候選餐廳的並排比較。</p>
+    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-dell.mp4" poster="images/tb-ref-dell.jpg" muted loop playsinline aria-label="Dell 官網產品比較操作錄影"></video></div>
+    <ol class="src rv"><li>錄影來源 <a href="https://wanderlog.com/list/itinerary/2/2-day-tokyo-itinerary" target="_blank" rel="noopener">Wanderlog</a>、<a href="https://www.dell.com/en-us/shop/dell-laptops/scr/laptops" target="_blank" rel="noopener">Dell 官網</a>（2026 年 12 月）</li></ol>
   </div>
 </section>
 
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>從行程到訂位的主流程</h3></div>
-  <p class="sb rv">先建立行程，可以貼文字或匯入 Google Maps 清單，也可以自己排。接著在用餐時段找順路的餐廳並用移動時間篩掉太遠的，和旅伴比較留言後就能直接訂位。</p>
 </section>
-<div class="flow">
-  <figure class="rv"><div class="phone"><img src="images/tb-create.jpg" alt="建立行程"></div><figcaption><b><i>1</i>建立行程</b>選城市、日期，填同行的人與條件，再選帶入行程的方式</figcaption></figure>
-  <figure class="rv"><div class="phone"><img src="images/tb-paste.jpg" alt="貼上文字匯入"></div><figcaption><b><i>2</i>貼上文字匯入</b>自動拆成每天的景點，每天底下可加一餐</figcaption></figure>
-  <figure class="rv"><div class="phone"><img src="images/tb-route.jpg" alt="找順路餐廳"></div><figcaption><b><i>3</i>找順路餐廳</b>依前後景點與用餐時段推薦，勾選加入候選</figcaption></figure>
-  <figure class="rv"><div class="phone"><img src="images/tb-compare.jpg" alt="並排比較"></div><figcaption><b><i>4</i>並排比較</b>左右滑動，最多比較 5 間，決定後直接預約</figcaption></figure>
-</div>
+<section class="screen">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-plan.mp4" poster="images/tb-v-plan.jpg" muted loop playsinline aria-label="建立行程操作"></video></div></div>
+  <div class="rv"><h4>步驟 1</h4><h3>建立行程</h3><p>先選城市和日期，填好同行的人和條件，再貼上文字或匯入 Google Maps 清單，系統會自動拆成每天的景點，每天底下可以加一餐。</p></div>
+</section>
+<section class="screen r">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-route.mp4" poster="images/tb-v-route.jpg" muted loop playsinline aria-label="找順路的餐廳"></video></div></div>
+  <div class="rv"><h4>步驟 2</h4><h3>找順路的餐廳</h3><p>在用餐時段裡依照前後的景點推薦餐廳，也可以用步行或電車幾分鐘內來篩掉太遠的店，勾選後加入候選。</p></div>
+</section>
+<section class="screen">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-decide.mp4" poster="images/tb-v-decide.jpg" muted loop playsinline aria-label="和旅伴比較討論"></video></div></div>
+  <div class="rv"><h4>步驟 3</h4><h3>和旅伴一起決定</h3><p>候選的餐廳可以左右滑動並排比較，旅伴也能在清單裡投票和留言，決定好就直接訂位並放回行程裡。</p></div>
+</section>
+<section class="screen r">
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-go.mp4" poster="images/tb-v-go.jpg" muted loop playsinline aria-label="出發到吃完"></video></div></div>
+  <div class="rv"><h4>步驟 4</h4><h3>出發到吃完</h3><p>快到用餐時間會推播提醒出發，到了店家會顯示給店員看的日文訊息，吃完評價後再推薦順路的下一站。</p></div>
+</section>
 
 <section class="step">
   <div class="sh rv"><span class="no">02</span><h3>介面設計</h3></div>
 </section>
 <section class="screen">
-  <div class="fig ph"><div class="phone"><img src="images/tb-trip.jpg" alt="入口改到底部行程"></div></div>
-  <div class="rv"><h4>行程 Tab</h4><h3>入口改到底部行程</h3><p>首頁底部新增行程Tab，旅行中、規劃中、已結束的行程都在這裡，並標示每餐的預約狀態。</p></div>
-</section>
-<section class="screen r">
   <div class="fig ph"><div class="phone"><img src="images/tb-move.jpg" alt="用移動時間篩掉不順路的店"></div></div>
-  <div class="rv"><h4>移動時間篩選</h4><h3>用移動時間篩掉不順路的店</h3><p>可切換步行、電車、計程車，選 5／10／15 分鐘內，並可勾選順路前往下一站。</p></div>
-</section>
-<section class="screen">
-  <div class="fig ph"><div class="phone"><img src="images/tb-comment.jpg" alt="候選清單可共編、可討論"></div></div>
-  <div class="rv"><h4>和旅伴留言</h4><h3>候選清單可共編、可討論</h3><p>旅伴可以投我想去、寫共同筆記，並直接在候選餐廳下方留言、@ 標記。</p></div>
+  <div class="rv"><h4>移動時間篩選</h4><h3>用移動時間篩掉不順路的店</h3><p>可以切換步行、電車或計程車，選 5／10／15 分鐘內，也能勾選順路前往下一站。</p></div>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><img src="images/tb-decided.jpg" alt="決定的店直接放回行程"></div></div>
-  <div class="rv"><h4>行程日視圖</h4><h3>決定的店直接放回行程</h3><p>已預約的午餐、還在投票的晚餐和步行時間排在同一天裡，其他候選收成備案。</p></div>
+  <div class="fig ph"><div class="phone"><img src="images/tb-comment.jpg" alt="候選清單可以一起編輯和討論"></div></div>
+  <div class="rv"><h4>和旅伴留言</h4><h3>候選清單可以一起編輯和討論</h3><p>旅伴可以投我想去、寫共同筆記，也能直接在候選餐廳下面留言和 @ 標記。</p></div>
 </section>
 <section class="screen">
-  <div class="fig ph"><div class="phone"><img src="images/tb-notify.jpg" alt="用推播提醒出發"></div></div>
-  <div class="rv"><h4>時間快到</h4><h3>用推播提醒出發</h3><p>預約前推播人數、兒童椅與建議出發時間，可直接開始導航或通知店家延後。</p></div>
-</section>
-<section class="screen r">
   <div class="fig ph"><div class="phone"><img src="images/tb-arrive.jpg" alt="給店員看的日文訊息"></div></div>
-  <div class="rv"><h4>到達店家</h4><h3>給店員看的日文訊息</h3><p>抵達後顯示預約內容，並自動產生給店員看的日文句子，例如需要一張兒童椅。</p></div>
-</section>
-<section class="screen">
-  <div class="fig ph"><div class="phone"><img src="images/tb-after.jpg" alt="評價後帶回下一餐"></div></div>
-  <div class="rv"><h4>吃完後</h4><h3>評價後帶回下一餐</h3><p>用星等與標籤快速評價，接著推薦順路的下一站，一鍵加入行程。</p></div>
+  <div class="rv"><h4>到達店家</h4><h3>給店員看的日文訊息</h3><p>到了店家會顯示預約內容，並自動產生給店員看的日文句子，例如需要一張兒童椅。</p></div>
 </section>
 
 <section class="sec">
-  <h2 class="rv"><i>Next</i>限制與下一步</h2>
-  <div>
-    <p class="body rv">這個提案目前只有用網路上的二手資料和競品分析去推，還沒有找真的使用者驗證過。之後希望可以訪談幾位常去日本自由行而且會和家人一起去的旅客，確認從行程出發找餐廳是不是大家真的需要的，再用 prototype 測試比較和共編功能是不是真的比較省事。</p>
+  <h2 class="rv"><i>Next</i>成果與下一步</h2>
+  <div class="body">
+    <h3 class="sub rv" style="margin-top:0">成果</h3>
+    <p class="rv">從 Tabelog 的營收結構推出切入點，把找餐廳這件事接回旅客自己的行程，設計了從建立行程、找順路的餐廳、和旅伴一起決定，到出發提醒和吃完評價的完整流程，希望讓旅客更容易訂到想吃的店，也帶動更多線上訂位。</p>
+    <h3 class="sub rv">下一步</h3>
+    <p class="rv">這個提案目前只有用網路上的二手資料和競品分析去推，還沒有找真的使用者驗證過。之後希望可以訪談幾位常去日本自由行而且會和家人一起去的旅客，確認從行程出發找餐廳是不是大家真的需要的，再用 prototype 測試比較和共編功能是不是真的比較省事。</p>
   </div>
 </section>
 
