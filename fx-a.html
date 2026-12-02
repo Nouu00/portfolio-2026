@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 軟方塊 — 楊芷翎 視覺提案</title><script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f3f4f7;color:#16171c;font-family:"Inter","Noto Sans TC","PingFang TC",system-ui,sans-serif}
+#stage{position:fixed;inset:0}
+.hero{position:fixed;left:clamp(24px,8vw,150px);bottom:clamp(90px,16vh,170px);z-index:5;pointer-events:none}
+.hero h1{font-size:clamp(34px,4.6vw,72px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.hero p{margin-top:.6em;font-size:clamp(17px,1.6vw,24px);line-height:1.6;color:#3d3e48;font-weight:400}
+.tabs{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -12px rgba(20,30,60,.25)}
+.tabs a{padding:10px 16px;border-radius:999px;color:#16171c;text-decoration:none;font-size:15px;white-space:nowrap}
+.tabs a.on{background:#16171c;color:#fff}
+@media (max-width:640px){.tabs a{padding:9px 11px;font-size:13px}}
+
+</style></head><body>
+<div id="stage"></div>
+<div class="hero"><h1>嗨，我是楊芷翎</h1><p>喜歡做視覺，也喜歡研究的過程，<br>希望把複雜的問題做成看得懂、用得順的設計。</p></div>
+<nav class="tabs"><a href="fx-a.html" class=on>A 軟方塊</a><a href="fx-b.html">B 液態金屬</a><a href="fx-c.html">C 粒子名字</a><a href="fx-d.html">D 流動漸層</a></nav>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/RoomEnvironment.js';
+const stage=document.getElementById('stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(R.domElement);
+const S=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.1,100);
+const N=7,gap=1.08;
+const geo=new RoundedBoxGeometry(1,1,1,6,0.22);
+const white=new THREE.MeshPhysicalMaterial({color:0xf5f2f4,roughness:.38,clearcoat:1,clearcoatRoughness:.25,sheen:1,sheenColor:new THREE.Color(0xffc9d4),sheenRoughness:.5});
+const blue=new THREE.MeshPhysicalMaterial({color:0x2150e8,roughness:.3,clearcoat:1,clearcoatRoughness:.2});
+const grp=new THREE.Group();S.add(grp);
+const cubes=[];
+const accent=new Set(['6,0','5,0','6,1','0,6','3,3']);
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const m=new THREE.Mesh(geo,accent.has(i+','+j)?blue:white);
+  m.position.set((i-(N-1)/2)*gap,0,(j-(N-1)/2)*gap);m.castShadow=m.receiveShadow=true;
+  m.userData={i,j,h:0,v:0};grp.add(m);cubes.push(m);
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.12}));floor.rotation.x=-Math.PI/2;floor.position.y=-.55;floor.receiveShadow=true;S.add(floor);
+const dl=new THREE.DirectionalLight(0xffffff,2.2);dl.position.set(4,9,5);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);dl.shadow.radius=8;
+Object.assign(dl.shadow.camera,{left:-8,right:8,top:8,bottom:-8});S.add(dl);
+S.add(new THREE.HemisphereLight(0xffffff,0xffd6e0,.6));
+const rim=new THREE.PointLight(0x7f9cff,18,20);rim.position.set(-5,3,-4);S.add(rim);
+function layout(){
+  const w=innerWidth,h=innerHeight;cam.aspect=w/h;cam.updateProjectionMatrix();R.setSize(w,h);
+  const mob=w<760;
+  cam.position.set(11,10.5,11);cam.lookAt(0,0,0);
+  grp.position.set(0,mob?1.6:0,mob?-1.2:0);
+  cam.zoom=mob?.5:.86;cam.clearViewOffset();if(!mob)cam.setViewOffset(w,h,-w*.27,h*.06,w,h);cam.updateProjectionMatrix();
+}
+layout();addEventListener('resize',layout);
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9),hit=new THREE.Vector3(99,0,99),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+addEventListener('pointermove',e=>{mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1)});
+addEventListener('pointerleave',()=>mp.set(9,9));
+let pressed=0;addEventListener('pointerdown',()=>pressed=1);addEventListener('pointerup',()=>pressed=0);
+const clock=new THREE.Clock();
+function tick(){
+  const t=clock.getElapsedTime();
+  ray.setFromCamera(mp,cam);
+  const local=new THREE.Vector3();
+  if(ray.ray.intersectPlane(plane,local)){hit.copy(local).sub(grp.position)}else hit.set(99,0,99);
+  for(const m of cubes){
+    const d=Math.hypot(m.position.x-hit.x,m.position.z-hit.z);
+    const wave=Math.sin(t*1.2+m.userData.i*.55+m.userData.j*.35)*.18;
+    const push=Math.exp(-d*d*.35)*(pressed?-0.9:1.4);
+    const target=wave+push;
+    const u=m.userData;u.v+=(target-u.h)*.08;u.v*=.82;u.h+=u.v;
+    m.position.y=u.h;
+    const sq=1+Math.min(Math.abs(u.v)*1.2,.12);m.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));
+  }
+  grp.rotation.y=Math.sin(t*.15)*.12;
+  R.render(S,cam);requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body></html>

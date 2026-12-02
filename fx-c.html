@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C 粒子名字 — 楊芷翎 視覺提案</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#f3f4f7;color:#16171c;font-family:"Inter","Noto Sans TC","PingFang TC",system-ui,sans-serif}
+#stage{position:fixed;inset:0}
+.hero{position:fixed;left:clamp(24px,8vw,150px);bottom:clamp(90px,16vh,170px);z-index:5;pointer-events:none}
+.hero h1{font-size:clamp(34px,4.6vw,72px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.hero p{margin-top:.6em;font-size:clamp(17px,1.6vw,24px);line-height:1.6;color:#3d3e48;font-weight:400}
+.tabs{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px -12px rgba(20,30,60,.25)}
+.tabs a{padding:10px 16px;border-radius:999px;color:#16171c;text-decoration:none;font-size:15px;white-space:nowrap}
+.tabs a.on{background:#16171c;color:#fff}
+@media (max-width:640px){.tabs a{padding:9px 11px;font-size:13px}}
+
+</style></head><body>
+<div id="stage"></div>
+<div class="hero"><h1>嗨，我是楊芷翎</h1><p>喜歡做視覺，也喜歡研究的過程，<br>希望把複雜的問題做成看得懂、用得順的設計。</p></div>
+<nav class="tabs"><a href="fx-a.html">A 軟方塊</a><a href="fx-b.html">B 液態金屬</a><a href="fx-c.html" class=on>C 粒子名字</a><a href="fx-d.html">D 流動漸層</a></nav>
+<script>
+const c=document.createElement('canvas');document.getElementById('stage').appendChild(c);const x=c.getContext('2d');
+let W,H,dpr,P=[],mx=-1e4,my=-1e4;
+function build(){
+  dpr=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);
+  const mob=W<760;const fs=mob?Math.min(W*.3,150):Math.min(W*.2,H*.42);
+  const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');
+  g.fillStyle='#000';g.font=`700 ${fs}px "Noto Sans TC","PingFang TC",sans-serif`;g.textBaseline='middle';g.textAlign='center';
+  const cx=mob?W/2:W*.64,cy=mob?H*.28:H*.36;
+  g.fillText('楊芷翎',cx,cy);
+  const d=g.getImageData(0,0,W,H).data;const step=mob?4:5;const old=P;P=[];
+  for(let y=0;y<H;y+=step)for(let xx=0;xx<W;xx+=step){if(d[(y*W+xx)*4+3]>128){
+    const q=old[P.length]||{x:Math.random()*W,y:Math.random()*H,vx:0,vy:0};
+    P.push({x:q.x,y:q.y,vx:q.vx,vy:q.vy,tx:xx,ty:y,s:step*.62,b:Math.random()<.07})}}
+}
+build();addEventListener('resize',build);
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-1e4});
+addEventListener('pointerdown',e=>{for(const p of P){const dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy)+1;const f=Math.min(2600/d,40);p.vx+=dx/d*f;p.vy+=dy/d*f}});
+(function f(){x.clearRect(0,0,W,H);
+for(const p of P){const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
+  if(d2<14000){const d=Math.sqrt(d2)+.1,k=(1-d/118)*6;p.vx+=dx/d*k;p.vy+=dy/d*k}
+  p.vx+=(p.tx-p.x)*.045;p.vy+=(p.ty-p.y)*.045;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+  const sp=Math.min(Math.hypot(p.vx,p.vy)/6,1);
+  x.fillStyle=p.b||sp>.35?'#2150e8':'#16171c';const s=p.s*(1-sp*.35);x.fillRect(p.x-s/2,p.y-s/2,s,s)}
+requestAnimationFrame(f)})();
+</script>
+</body></html>
