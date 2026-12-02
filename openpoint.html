@@ -309,6 +309,12 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.chero{padding-top:14vh!important}
+.chero .outcome{max-width:none}
+.ophero{height:min(66vh,52vw)}
+.stats{padding-top:6vh!important;padding-bottom:0!important}
+.stats + .sec{padding-top:10vh}
+.res-op .finds div p{color:#3d3e48}
 .screen:has(.ba){grid-template-columns:minmax(0,1fr)!important;justify-items:center;row-gap:40px}
 .screen:has(.ba) .fig{order:0!important;max-width:none!important;justify-self:center!important;width:auto;overflow:visible;clip-path:none}
 .screen:has(.ba) > div:not(.fig){width:100%;max-width:720px}
@@ -388,7 +394,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Findings</i>研究發現</h2>
   <div class="body">
-    <p class="body rv">問卷裡最多人遇到的問題是找不到想要的功能（48.5%），再來是 APP 速度慢（40.2%）和廣告太多影響操作（39.2%）。</p>
+    <p class="body rv">問卷裡最多人遇到的是找不到想要的功能，再來是 APP 速度慢和廣告太多影響操作。</p>
+    <div class="bars rv"><div class="brow"><span>找不到想要的功能</span><span class="tr"><i style="--w:48.5%"></i></span><b>48.5%</b></div><div class="brow"><span>APP 速度慢或容易卡住</span><span class="tr"><i style="--w:40.2%"></i></span><b>40.2%</b></div><div class="brow"><span>廣告太多影響操作</span><span class="tr"><i style="--w:39.2%"></i></span><b>39.2%</b></div><div class="brow"><span>不同服務整合不佳</span><span class="tr"><i style="--w:20.6%"></i></span><b>20.6%</b></div><div class="brow"><span>點功能會跳到 APP 外</span><span class="tr"><i style="--w:19.6%"></i></span><b>19.6%</b></div><div class="brow"><span>結帳或付款不順</span><span class="tr"><i style="--w:13.4%"></i></span><b>13.4%</b></div><div class="brow"><span>登入或驗證不順</span><span class="tr"><i style="--w:12.4%"></i></span><b>12.4%</b></div><div class="brow"><span>點數兌換困難</span><span class="tr"><i style="--w:10.3%"></i></span><b>10.3%</b></div></div>
     <p class="rv" style="margin-top:36px">接著深訪 6 位高頻用戶（用 3 年以上、每週 3–5 次、使用情境 4 種以上），發現問題大多集中在下面這三個地方。</p>
     <div class="finds">
       <div class="rv"><h3>資訊架構混亂</h3><p>導覽很亂而且廣告會干擾操作，功能名詞也重複或不好懂，品牌商品和功能混在首頁，很難快速找到想用的服務。</p></div>
@@ -424,7 +431,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="rv"><h4>首頁</h4><h3>首頁資訊層級重構</h3><p>Banner 移到上方保留曝光，點數集點卡票券和條碼集中在會員區。常用功能放大並整合原本服務頁的功能，原本無差別的廣告改成個人化推薦，希望大家更願意往下看，也讓廣告的曝光更有效。</p><div class="pain"><span>解決的痛點</span><em>首頁資訊混亂、廣告干擾操作、折抵條碼藏太深</em></div></div>
 </section>
 <section class="screen r">
-  <div class="fig dv"><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館"></div></div></div>
+  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館"></div></div><figcaption>新增的品牌館</figcaption></figure></div></div>
   <div class="rv"><h4>品牌館</h4><h3>建立品牌館專區</h3><p>把原本散在首頁的品牌商品和活動集中到新的分頁，讓大家可以完整地逛一個品牌，希望增加子品牌的瀏覽和曝光，也多一個用點數的機會。</p><div class="pain"><span>解決的痛點</span><em>品牌資訊零碎，混在首頁干擾操作</em></div></div>
 </section>
 <section class="screen">
@@ -456,6 +463,20 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="screen r it">
   <div class="fig"><div class="ba fix"><figure><div class="dev"><div class="scr"><img src="images/op2-brand-old.png" alt="品牌館測試前"></div></div><figcaption>測試前</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館測試後"></div></div><figcaption>測試後</figcaption></figure></div></div>
   <div class="rv"><h4>迭代</h4><h3>品牌館</h3><p>使用者更傾向用商品需求來瀏覽，而不是先認識品牌。</p><div class="pain"><span>調整</span><em>新增以商品種類為主的分類，幫助瀏覽與探索</em></div></div>
+</section>
+
+<section class="sec res-op">
+  <h2 class="rv"><i>Result</i>改版成果</h2>
+  <div class="body">
+    <p class="rv">調整之後再請使用者走過核心任務，除了品牌館之外的三個核心流程都改善了原本的問題，也都能順利完成。</p>
+    <div class="finds">
+      <div class="rv"><h3>收藏商品直接兌換</h3><p>首頁多了可以兌換的收藏商品入口，使用者能更快找到想換的商品並完成兌換。</p></div>
+      <div class="rv"><h3>會員條碼更好找</h3><p>原本在右上角不太顯眼的條碼整合到會員專區後，使用者能很快找到並完成點數折抵。</p></div>
+      <div class="rv"><h3>票券入口集中在首頁</h3><p>原本容易被忽略的票券入口移到首頁後，使用者能很快找到並完成兌換。</p></div>
+      <div class="rv"><h3>付款時一起用票券</h3><p>票券整合到付款碼頁之後，結帳時可以直接完成兌換，流程比較順也讓票券更常被看到。</p></div>
+    </div>
+    <p class="rv" style="margin-top:28px">這次改版想做的是把 OPENPOINT 的各種服務整合起來，讓商業上的需求和使用者的需求可以在同一套體驗裡都被照顧到。</p>
+  </div>
 </section>
 
 <section class="sec">
