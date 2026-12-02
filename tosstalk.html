@@ -309,6 +309,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.ev{margin-top:20px}
+.ev-row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.ev-num b{display:block;font-size:clamp(30px,3vw,44px);font-weight:400;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.ev-num span{display:block;margin:4px 0 14px;font-size:var(--fs-b);color:#3d3e48}
+.ev-txt h3{font-size:var(--fs-3);font-weight:500;line-height:1.5}
+.ev-txt p{margin-top:8px;font-size:var(--fs-b);line-height:1.8;color:#3d3e48}
+@media (max-width:700px){.ev-row{grid-template-columns:1fr;gap:12px}}
 .quote span.qs{display:block;margin-top:14px;font-size:15px;letter-spacing:0}
 .quote span.qs a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .fly{width:100%;height:auto;display:block;margin-top:36px;font-family:inherit}.fly .ln{fill:none;stroke:#b8bdcc;stroke-width:1.6}.fly .hl{fill:none;stroke:#2150e8;stroke-width:3}.fly .ds{fill:none;stroke:#b8bdcc;stroke-width:1.4;stroke-dasharray:4 6}.fly .zone{fill:rgba(33,80,232,.035)}.fly .zt{font-size:15px;fill:#8a90a6;text-anchor:middle;letter-spacing:.1em}.fly .nd rect{fill:#fff;stroke:rgba(20,30,60,.12)}.fly .nd text{font-size:15px;fill:#22232b;text-anchor:middle}.fly .nd.k rect{fill:#16171c;stroke:none}.fly .nd.k text{fill:#fff}.fly .nd.h rect{fill:#2150e8;stroke:none}.fly .nd.h text{fill:#fff}
@@ -427,11 +434,11 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="rv"><h4>拍照辨識</h4><h3>拍一下就知道怎麼丟</h3><p>按下拍一件垃圾後，手機上的模型會辨識拍到的是什麼，再對照環保局的規則表顯示要丟哪一類、丟之前要怎麼處理，最後由使用者確認結果。</p><div class="pain"><span>設計重點</span><em>辨識在手機上進行，答案來自官方規則表而不是 AI 生成</em></div></div>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-list.mp4" poster="images/tt-v-list.jpg" muted loop playsinline aria-label="勾選品項並產生清單操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-list.mp4" poster="images/tt-v-list.jpg" autoplay muted loop playsinline aria-label="勾選品項並產生清單操作"></video></div></div>
   <div class="rv"><h4>勾選要丟的東西</h4><h3>今天要丟什麼</h3><p>首頁只問今天要丟什麼，勾好之後會依序排出準備、處理和出門丟的清單。</p></div>
 </section>
 <section class="screen">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" muted loop playsinline aria-label="品項步驟操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" autoplay muted loop playsinline aria-label="品項步驟操作"></video></div></div>
   <div class="rv"><h4>照著步驟處理</h4><h3>丟之前要先做什麼</h3><p>每樣東西會列出丟之前要先做的處理，像是手搖杯要先倒掉飲料、撕膜抽吸管再沖一下。</p></div>
 </section>
 <section class="step">
@@ -439,7 +446,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p class="sb rv">臺北要自己等垃圾車，剛搬來的人常常不知道幾點、在哪裡丟，所以把時間和地點直接放進流程裡。</p>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" muted loop playsinline aria-label="首次設定操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" autoplay muted loop playsinline aria-label="首次設定操作"></video></div></div>
   <div class="rv"><h4>首次設定</h4><h3>選好家附近的垃圾車</h3><p>第一次打開時定位一次，選好家附近的垃圾車，之後首頁就會顯示下一班車的時間和地點，還有剩多久。</p></div>
 </section>
 <section class="step">
@@ -604,5 +611,6 @@ document.querySelectorAll('main p, main li, main dd, main figcaption, section p,
  var k=/[。，、！？）」：]$/.test(t)?4:3;var a=t.slice(0,-k),b=t.slice(-k);if(/\s/.test(b))return;
  var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
  last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
+(function(){var vioObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.muted=true;e.target.play().catch(function(){})}else e.target.pause()})},{threshold:.25});document.querySelectorAll('video.vio').forEach(function(v){v.muted=true;vioObs.observe(v)})})();
 </script><!--/LB--></body>
 </html>

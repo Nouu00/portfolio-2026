@@ -309,6 +309,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.ev{margin-top:20px}
+.ev-row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.ev-num b{display:block;font-size:clamp(30px,3vw,44px);font-weight:400;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.ev-num span{display:block;margin:4px 0 14px;font-size:var(--fs-b);color:#3d3e48}
+.ev-txt h3{font-size:var(--fs-3);font-weight:500;line-height:1.5}
+.ev-txt p{margin-top:8px;font-size:var(--fs-b);line-height:1.8;color:#3d3e48}
+@media (max-width:700px){.ev-row{grid-template-columns:1fr;gap:12px}}
 .quote span.qs{display:block;margin-top:14px;font-size:15px;letter-spacing:0}
 .quote span.qs a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .fly{width:100%;height:auto;display:block;margin-top:36px;font-family:inherit}.fly .ln{fill:none;stroke:#b8bdcc;stroke-width:1.6}.fly .hl{fill:none;stroke:#2150e8;stroke-width:3}.fly .ds{fill:none;stroke:#b8bdcc;stroke-width:1.4;stroke-dasharray:4 6}.fly .zone{fill:rgba(33,80,232,.035)}.fly .zt{font-size:15px;fill:#8a90a6;text-anchor:middle;letter-spacing:.1em}.fly .nd rect{fill:#fff;stroke:rgba(20,30,60,.12)}.fly .nd text{font-size:15px;fill:#22232b;text-anchor:middle}.fly .nd.k rect{fill:#16171c;stroke:none}.fly .nd.k text{fill:#fff}.fly .nd.h rect{fill:#2150e8;stroke:none}.fly .nd.h text{fill:#fff}
@@ -415,27 +422,19 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
     </ol>
   </div>
 </section>
-<div class="flyfull"><div class="flywrap rv"><svg class="fly" viewBox="0 40 1000 560" role="img" aria-label="Tabelog 成長飛輪"><defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#2150e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="300" cy="280" r="130" class="zone"/><circle cx="700" cy="280" r="130" class="zone"/><text x="300" y="286" class="zt">店家端</text><text x="700" y="286" class="zt">旅客端</text><path class="ln" d="M490.2,218.2 A200,200 0 0 0 341.6,84.4" marker-end="url(#a)"/><path class="ln" d="M225.1,94.6 A200,200 0 0 0 114.6,205.1" marker-end="url(#a)"/><path class="ln" d="M114.6,354.9 A200,200 0 0 0 231.6,467.9" marker-end="url(#a)"/><path class="ln" d="M368.4,467.9 A200,200 0 0 0 374.9,465.4" marker-end="url(#a)"/><path class="ln" d="M492.3,335.1 A200,200 0 0 0 494.1,328.4" marker-end="url(#a)"/><path class="ln" d="M505.9,328.4 A200,200 0 0 0 618.7,462.7" marker-end="url(#a)"/><path class="hl" d="M800.0,453.2 A200,200 0 0 0 885.4,354.9" marker-end="url(#ah)"/><path class="ln" d="M885.4,205.1 A200,200 0 0 0 774.9,94.6" marker-end="url(#a)"/><path class="ln" d="M625.1,94.6 A200,200 0 0 0 505.9,231.6" marker-end="url(#a)"/><path class="ds" d="M448.6,435.8 C 458.6,600 960.0,600 930.0,304.0" marker-end="url(#a)"/><g class="nd k"><rect x="439.5" y="260.0" width="121" height="40" rx="20"/><text x="500.0" y="285.5">用戶量增加</text></g><g class="nd n"><rect x="214.0" y="60.0" width="172" height="40" rx="20"/><text x="300.0" y="85.5">店家上架意願提高</text></g><g class="nd n"><rect x="31.0" y="260.0" width="138" height="40" rx="20"/><text x="100.0" y="285.5">店家數量增加</text></g><g class="nd n"><rect x="231.0" y="460.0" width="138" height="40" rx="20"/><text x="300.0" y="485.5">店家願意投廣</text></g><g class="nd n"><rect x="362.6" y="393.8" width="172" height="40" rx="20"/><text x="448.6" y="419.3">店家願意開放訂位</text></g><g class="nd h"><rect x="597.0" y="460.0" width="206" height="40" rx="20"/><text x="700.0" y="485.5">更方便找到想吃的餐廳</text></g><g class="nd h"><rect x="822.5" y="260.0" width="155" height="40" rx="20"/><text x="900.0" y="285.5">更多的線上訂位</text></g><g class="nd n"><rect x="631.0" y="60.0" width="138" height="40" rx="20"/><text x="700.0" y="85.5">更真實的評價</text></g></svg></div></div>
+<div class="flyfull"><div class="flywrap rv"><svg class="fly" viewBox="11 40 1126 620" role="img" aria-label="Tabelog 成長飛輪"><defs><marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#9aa0b4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#2150e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><circle cx="330" cy="300" r="155" class="zone"/><circle cx="810" cy="300" r="155" class="zone"/><text x="330" y="306" class="zt">店家端</text><text x="810" y="306" class="zt">旅客端</text><path class="ln" d="M567.2,263.4 A240,240 0 0 0 429.6,81.7" marker-end="url(#a)"/><path class="ln" d="M230.4,81.7 A240,240 0 0 0 92.8,263.4" marker-end="url(#a)"/><path class="ln" d="M92.8,336.6 A240,240 0 0 0 172.2,480.8" marker-end="url(#a)"/><path class="ln" d="M334.7,540.0 A240,240 0 0 0 377.6,535.2" marker-end="url(#a)"/><path class="ln" d="M534.8,425.2 A240,240 0 0 0 567.2,336.6" marker-end="url(#a)"/><path class="ln" d="M572.8,336.6 A240,240 0 0 0 695.2,510.7" marker-end="url(#a)"/><path class="hl" d="M924.8,510.7 A240,240 0 0 0 1047.2,336.6" marker-end="url(#ah)"/><path class="ln" d="M1047.2,263.4 A240,240 0 0 0 893.9,75.2" marker-end="url(#a)"/><path class="ln" d="M726.1,75.2 A240,240 0 0 0 572.8,263.4" marker-end="url(#a)"/><path class="ds" d="M467.7,518.6 C 487.7,640 1120.0,640 1086.0,324.0" marker-end="url(#a)"/><g class="nd k"><rect x="509.5" y="280.0" width="121" height="40" rx="20"/><text x="570.0" y="305.5">用戶量增加</text></g><g class="nd n"><rect x="244.0" y="40.0" width="172" height="40" rx="20"/><text x="330.0" y="65.5">店家上架意願提高</text></g><g class="nd n"><rect x="21.0" y="280.0" width="138" height="40" rx="20"/><text x="90.0" y="305.5">店家數量增加</text></g><g class="nd n"><rect x="178.9" y="505.5" width="138" height="40" rx="20"/><text x="247.9" y="531.0">店家願意投廣</text></g><g class="nd n"><rect x="381.7" y="476.6" width="172" height="40" rx="20"/><text x="467.7" y="502.1">店家願意開放訂位</text></g><g class="nd h"><rect x="707.0" y="520.0" width="206" height="40" rx="20"/><text x="810.0" y="545.5">更方便找到想吃的餐廳</text></g><g class="nd h"><rect x="972.5" y="280.0" width="155" height="40" rx="20"/><text x="1050.0" y="305.5">更多的線上訂位</text></g><g class="nd n"><rect x="741.0" y="40.0" width="138" height="40" rx="20"/><text x="810.0" y="65.5">更真實的評價</text></g></svg></div></div>
 
 
 <section class="sec">
   <h2 class="rv"><i>Insight</i>研究洞察</h2>
   <div class="body">
-    <h3 class="sub rv" style="margin-top:0">旅客輪廓</h3>
-    <div class="bars">
-      <div class="brow"><span>自由行</span><span class="tr"><i style="--w:77.4%"></i></span><b>77.4%</b></div>
-      <div class="brow"><span>與家人親族同行</span><span class="tr"><i style="--w:47.3%"></i></span><b>47.3%</b></div>
-      <div class="brow"><span>從 YouTube 找資訊</span><span class="tr"><i style="--w:46.7%"></i></span><b>46.7%</b></div>
-      <div class="brow"><span>從社群找資訊</span><span class="tr"><i style="--w:44.5%"></i></span><b>44.5%</b></div>
-      <div class="brow"><span>去過日本 6 次以上</span><span class="tr"><i style="--w:42%"></i></span><b>42%</b></div>
+    <h3 class="sub rv" style="margin-top:0">從數據看到的三個問題</h3>
+    <div class="ev">
+      <div class="ev-row rv"><div class="ev-num"><b>77.4%</b><span>自由行</span><b>42%</b><span>去過日本 6 次以上</span></div><div class="ev-txt"><h3>行程是自己排的，餐廳要配合景點</h3><p>大部分人是自由行，很多人也去過好幾次，行程多半是自己排的。所以常常是先排好景點才找餐廳，還要自己確認順不順路、有沒有營業。</p></div></div>
+      <div class="ev-row rv"><div class="ev-num"><b>47.3%</b><span>與家人親族同行</span></div><div class="ev-txt"><h3>和家人去，要顧到每個人的需求</h3><p>和家人一起去的人很多，兒童椅、推車空間和飲食限制這些資訊常常要自己翻評論才找得到。</p></div></div>
+      <div class="ev-row rv"><div class="ev-num"><b>46.7%</b><span>從 YouTube 找資訊</span><b>44.5%</b><span>從社群找資訊</span></div><div class="ev-txt"><h3>看到就收藏，最後不知道挑哪間</h3><p>資訊大多從影片和社群來，看到喜歡的就先收藏，收藏了很多間之後要一間一間切換頁面比較，很難決定要吃哪間。</p></div></div>
     </div>
     <ol class="src rv"><li>資料來源 <a href="https://travel.udn.com/travel/story/9650/9536512" target="_blank" rel="noopener">聯合新聞網：台人赴日旅遊趨勢（整理自觀光廳與 JNTO 統計）</a></li></ol>
-    <h3 class="sub rv">我從資料裡看到的三個問題</h3>
-    <ol class="list rv">
-      <li>旅客通常會先排好景點才找餐廳，還要自己確認順不順路、有沒有營業</li>
-      <li>和家人一起去的人最多，兒童椅、推車空間和飲食限制這些資訊常常要自己翻評論才找得到</li>
-      <li>收藏了很多間之後要一間一間切換頁面比較，很難決定要吃哪間</li>
-    </ol>
   </div>
 </section>
 
@@ -459,10 +458,10 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="body refs">
     <h3 class="rv">Wanderlog</h3>
     <p class="rv">Wanderlog 會把行程的景點排在地圖上，景點之間也會顯示移動時間和距離。我參考它來做建立行程，還有用移動時間篩選順路的餐廳。</p>
-    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-wanderlog.mp4" poster="images/tb-ref-wanderlog.jpg" muted loop playsinline aria-label="Wanderlog 行程與移動時間操作錄影"></video></div>
+    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-wanderlog.mp4" poster="images/tb-ref-wanderlog.jpg" autoplay muted loop playsinline aria-label="Wanderlog 行程與移動時間操作錄影"></video></div>
     <h3 class="rv">Dell 官網</h3>
     <p class="rv">Dell 官網可以勾選幾台想比較的筆電，再把規格並排在同一頁比較。我參考它來做候選餐廳的並排比較。</p>
-    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-dell.mp4" poster="images/tb-ref-dell.jpg" muted loop playsinline aria-label="Dell 官網產品比較操作錄影"></video></div>
+    <div class="bwin rv"><div class="bar"><i></i><i></i><i></i></div><video class="vio" src="images/tb-ref-dell.mp4" poster="images/tb-ref-dell.jpg" autoplay muted loop playsinline aria-label="Dell 官網產品比較操作錄影"></video></div>
     <ol class="src rv"><li>錄影來源 <a href="https://wanderlog.com/list/itinerary/2/2-day-tokyo-itinerary" target="_blank" rel="noopener">Wanderlog</a>、<a href="https://www.dell.com/en-us/shop/dell-laptops/scr/laptops" target="_blank" rel="noopener">Dell 官網</a>（2026 年 12 月）</li></ol>
   </div>
 </section>
@@ -472,11 +471,11 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p class="sb rv">對應第一個問題。先把排好的行程帶進來，再依照每一餐前後的景點推薦餐廳，不用自己一間間確認順不順路。</p>
 </section>
 <section class="screen">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-plan.mp4" poster="images/tb-v-plan.jpg" muted loop playsinline aria-label="建立行程操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-plan.mp4" poster="images/tb-v-plan.jpg" autoplay muted loop playsinline aria-label="建立行程操作"></video></div></div>
   <div class="rv"><h4>建立行程</h4><h3>先把行程帶進來</h3><p>選好城市、日期和同行的人，再貼上排好的行程文字或匯入 Google Maps 清單，系統會自動拆成每天的景點，每天底下可以加一餐。</p></div>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-route.mp4" poster="images/tb-v-route.jpg" muted loop playsinline aria-label="找順路的餐廳操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-route.mp4" poster="images/tb-v-route.jpg" autoplay muted loop playsinline aria-label="找順路的餐廳操作"></video></div></div>
   <div class="rv"><h4>找順路的餐廳</h4><h3>依前後景點推薦</h3><p>在用餐時段裡依照前後的景點和營業時間推薦餐廳，勾選想去的就加入候選。</p></div>
 </section>
 <section class="screen">
@@ -488,7 +487,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p class="sb rv">對應第二和第三個問題。收藏的候選可以並排比較，兒童椅這類同行需求也標出是店家確認還是評論提到的，旅伴可以一起投票和留言。</p>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-decide.mp4" poster="images/tb-v-decide.jpg" muted loop playsinline aria-label="比較並決定餐廳操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-decide.mp4" poster="images/tb-v-decide.jpg" autoplay muted loop playsinline aria-label="比較並決定餐廳操作"></video></div></div>
   <div class="rv"><h4>並排比較</h4><h3>候選餐廳放在一起比</h3><p>左右滑動就能並排看評分、價位、營業時間和交通，兒童椅等資訊分成店家確認、評論提及和需要詢問，決定好就放回行程裡。</p></div>
 </section>
 <section class="screen">
@@ -500,7 +499,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p class="sb rv">訂好之後的提醒和到店也接在同一個行程裡，同行的需求不用再重新說一次。</p>
 </section>
 <section class="screen r">
-  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-go.mp4" poster="images/tb-v-go.jpg" muted loop playsinline aria-label="出發到吃完操作"></video></div></div>
+  <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-go.mp4" poster="images/tb-v-go.jpg" autoplay muted loop playsinline aria-label="出發到吃完操作"></video></div></div>
   <div class="rv"><h4>出發到吃完</h4><h3>提醒、到店和評價</h3><p>快到用餐時間會推播提醒出發，到了店家會顯示給店員看的日文訊息，吃完評價後再推薦順路的下一站。</p></div>
 </section>
 <section class="screen">
@@ -656,5 +655,6 @@ document.querySelectorAll('main p, main li, main dd, main figcaption, section p,
  var k=/[。，、！？）」：]$/.test(t)?4:3;var a=t.slice(0,-k),b=t.slice(-k);if(/\s/.test(b))return;
  var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
  last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
+(function(){var vioObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.muted=true;e.target.play().catch(function(){})}else e.target.pause()})},{threshold:.25});document.querySelectorAll('video.vio').forEach(function(v){v.muted=true;vioObs.observe(v)})})();
 </script><!--/LB--></body>
 </html>

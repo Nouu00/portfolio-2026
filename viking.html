@@ -309,6 +309,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .ba.fix .dev .scr > img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
 .ba .dev{--w:var(--phw)!important}
 .cards .card p{color:#3d3e48}
+.ev{margin-top:20px}
+.ev-row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.ev-num b{display:block;font-size:clamp(30px,3vw,44px);font-weight:400;color:var(--blue);letter-spacing:-.02em;line-height:1.1}
+.ev-num span{display:block;margin:4px 0 14px;font-size:var(--fs-b);color:#3d3e48}
+.ev-txt h3{font-size:var(--fs-3);font-weight:500;line-height:1.5}
+.ev-txt p{margin-top:8px;font-size:var(--fs-b);line-height:1.8;color:#3d3e48}
+@media (max-width:700px){.ev-row{grid-template-columns:1fr;gap:12px}}
 .quote span.qs{display:block;margin-top:14px;font-size:15px;letter-spacing:0}
 .quote span.qs a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .fly{width:100%;height:auto;display:block;margin-top:36px;font-family:inherit}.fly .ln{fill:none;stroke:#b8bdcc;stroke-width:1.6}.fly .hl{fill:none;stroke:#2150e8;stroke-width:3}.fly .ds{fill:none;stroke:#b8bdcc;stroke-width:1.4;stroke-dasharray:4 6}.fly .zone{fill:rgba(33,80,232,.035)}.fly .zt{font-size:15px;fill:#8a90a6;text-anchor:middle;letter-spacing:.1em}.fly .nd rect{fill:#fff;stroke:rgba(20,30,60,.12)}.fly .nd text{font-size:15px;fill:#22232b;text-anchor:middle}.fly .nd.k rect{fill:#16171c;stroke:none}.fly .nd.k text{fill:#fff}.fly .nd.h rect{fill:#2150e8;stroke:none}.fly .nd.h text{fill:#fff}
@@ -556,5 +563,6 @@ document.querySelectorAll('main p, main li, main dd, main figcaption, section p,
  var k=/[。，、！？）」：]$/.test(t)?4:3;var a=t.slice(0,-k),b=t.slice(-k);if(/\s/.test(b))return;
  var sp=document.createElement('span');sp.className='nob';sp.textContent=b;
  last.nodeValue=a;last.parentNode.insertBefore(sp,last.nextSibling);});})();
+(function(){var vioObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.muted=true;e.target.play().catch(function(){})}else e.target.pause()})},{threshold:.25});document.querySelectorAll('video.vio').forEach(function(v){v.muted=true;vioObs.observe(v)})})();
 </script><!--/LB--></body>
 </html>
