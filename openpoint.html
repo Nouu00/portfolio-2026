@@ -376,11 +376,168 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </header>
 <main>
 
+<style>
+.opw{padding:12vh var(--pad) 0;max-width:1180px;margin:0 auto}
+.opw > h2{font-size:var(--fs-2);font-weight:500;letter-spacing:-.03em;line-height:1.25}
+.opw > h2 i{display:block;font-size:var(--fs-s);color:var(--blue);font-weight:500;letter-spacing:.04em;margin-bottom:10px}
+.opw .opk{display:block;font-size:var(--fs-s);color:var(--blue);font-weight:500;margin:56px 0 10px}
+.opw h3.oph{font-size:var(--fs-3);font-weight:500;line-height:1.5;letter-spacing:-.01em}
+.opw p.opp{margin-top:12px;font-size:var(--fs-b);line-height:1.8;color:var(--ink)}
+.opsrc{margin-top:14px;font-size:var(--fs-s);color:var(--ink)}
+.opsrc b{color:var(--blue);font-weight:500;margin-right:8px}
+
+/* 背景 */
+.opbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:stretch}
+.opchips{display:flex;flex-wrap:wrap;gap:12px;align-content:center}
+.opchips .pill{border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:10px 20px;font-size:19px}
+.opnums{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opnums div{border-top:2px solid var(--ink);padding-top:14px}
+.opnums b{display:block;font-size:clamp(34px,3.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.opnums .lb{font-size:var(--fs-b)}
+.opchain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:28px}
+.opchain div{flex:1 1 180px;background:#fff;border:1px solid var(--line);padding:16px 18px;font-size:var(--fs-b);line-height:1.6;position:relative}
+.opchain div + div{margin-left:26px}
+.opchain div + div:before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--blue);font-size:18px}
+.opchain div.end{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 負評卡 */
+.oprev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.oprev div{background:#fff;border:1px solid var(--line);padding:20px}
+.oprev b{display:block;font-size:var(--fs-b);font-weight:600;margin-bottom:10px}
+.oprev q{display:block;font-size:16px;line-height:1.75;quotes:"「" "」"}
+.opconc{margin-top:22px;padding:18px 22px;border-left:3px solid var(--blue);background:rgba(33,80,232,.05);font-size:var(--fs-b);line-height:1.7}
+
+/* 方法 */
+.opmeth{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.opmeth div{background:#fff;border:1px solid var(--line);padding:22px}
+.opmeth b{display:block;font-size:clamp(30px,2.8vw,42px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.opmeth b small{font-size:.45em;margin-left:6px}
+.opmeth h4{font-size:var(--fs-b);font-weight:600;margin:10px 0 8px}
+.opmeth ul{list-style:none;padding:0;margin:0}
+.opmeth li{font-size:16px;line-height:1.8}
+.opmeth li:before{content:"・";color:var(--blue)}
+
+/* 訪談洞察 */
+.opins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.opins > div{background:#fff;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column}
+.opins .n{color:var(--blue);font-size:var(--fs-s);font-weight:600}
+.opins h4{font-size:var(--fs-3);font-weight:500;margin:6px 0 12px}
+.opins ol{margin:0;padding-left:1.2em}
+.opins li{font-size:16px;line-height:1.75;margin-bottom:6px}
+.opins q{display:block;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:16px;line-height:1.7;quotes:"「" "」"}
+
+/* 歸納表 */
+.opmx{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;font-size:16px;line-height:1.6}
+.opmx th,.opmx td{border:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+.opmx thead th{background:var(--ink);color:#fff;font-weight:500;font-size:var(--fs-b)}
+.opmx tbody th{font-weight:600;font-size:var(--fs-b);width:20%}
+.opmx .lb{display:block;color:var(--blue);font-size:var(--fs-s);font-weight:600;margin-bottom:4px}
+.opmx td.no{color:var(--ink);opacity:.35}
+
+/* 策略 */
+.opst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.opst div{border-top:3px solid var(--blue);background:#fff;padding:20px 22px}
+.opst .lb{color:var(--blue);font-weight:600;font-size:var(--fs-s)}
+.opst h4{font-size:var(--fs-3);font-weight:500;line-height:1.45;margin:6px 0 10px}
+.opst p{font-size:16px;line-height:1.75}
+
+/* 資訊架構 */
+.opia{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.opia > div{min-width:0;background:#fff;border:1px solid var(--line);padding:20px}
+.opia h4{font-size:var(--fs-b);font-weight:600;margin-bottom:14px}
+.opia .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.opia .col b{display:block;background:var(--ink);color:#fff;font-weight:500;font-size:15px;padding:7px 6px;text-align:center}
+.opia .col b.new{background:var(--blue)}
+.opia .col i{display:block;font-size:13.5px;line-height:1.35;padding:6px 6px;border:1px solid var(--line);border-top:0}
+.opia .col i.isub{padding-left:14px}
+.opia .col i.new{color:var(--blue);font-weight:600}
+.opia .col i.bad{background:rgba(232,60,60,.08)}
+.opia .legend{margin-top:14px;font-size:15px;line-height:1.7}
+.opia .legend em{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+.opsteps{display:flex;flex-wrap:wrap;gap:0;margin-top:20px}
+.opsteps div{flex:1 1 150px;padding:14px 16px;background:#fff;border:1px solid var(--line);position:relative;font-size:16px;line-height:1.6}
+.opsteps div + div{margin-left:26px}
+.opsteps div + div:before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--blue)}
+.opsteps .lb{display:block;color:var(--blue);font-weight:600;font-size:var(--fs-s);margin-bottom:4px}
+.opsteps div.warn{border-color:rgba(232,60,60,.5)}
+.opsteps div.warn em{display:block;margin-top:6px;color:#c23a3a;font-size:15px}
+
+/* 使用流程 */
+.opjr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:jr}
+.opjr > div{background:#fff;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column}
+.opjr .n{color:var(--blue);font-weight:600;font-size:var(--fs-s)}
+.opjr h4{font-size:var(--fs-3);font-weight:500;margin:6px 0 8px}
+.opjr p{font-size:16px;line-height:1.75}
+.opjr ol{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.opjr li{position:relative;padding:8px 12px 8px 34px;font-size:15.5px;line-height:1.55;background:rgba(33,80,232,.05);margin-bottom:22px;counter-increment:st}
+.opjr li:before{content:counter(st);position:absolute;left:10px;top:8px;color:var(--blue);font-weight:700}
+.opjr li:not(:last-child):after{content:"↓";position:absolute;left:50%;bottom:-20px;color:var(--blue);font-size:14px}
+.opjr ol{counter-reset:st}
+.opjr .pg{margin-top:auto;font-size:15px;color:var(--blue);font-weight:600}
+
+/* 設計亮點 */
+.opprob{margin-top:72px;padding-top:28px;border-top:2px solid var(--ink)}
+.opprob .tag{display:inline-block;background:var(--blue);color:#fff;font-size:var(--fs-s);font-weight:600;padding:4px 10px;margin-bottom:12px}
+.opprob > h3{font-size:clamp(22px,2vw,30px);font-weight:500;line-height:1.45;letter-spacing:-.02em}
+.opsol{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px}
+.opsol div{padding:16px 18px;background:rgba(33,80,232,.05);border-left:3px solid var(--blue);font-size:16px;line-height:1.7}
+.opsol b{display:block;font-size:var(--fs-b);font-weight:600;margin-bottom:4px}
+.opscr{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(20px,4vw,64px);margin-top:36px}
+.opscr figure{margin:0;width:var(--phw);text-align:center}
+.opscr figcaption{margin-top:12px;font-size:var(--fs-b);font-weight:600}
+.opscr figcaption.af{color:var(--blue)}
+.opscr .dev{--w:100%}
+
+/* 測試 */
+.opgoal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.opgoal div{background:#fff;border:1px solid var(--line);padding:20px}
+.opgoal h4{font-size:var(--fs-b);font-weight:600;line-height:1.5;margin-bottom:8px}
+.opgoal p{font-size:16px;line-height:1.75}
+.opwho{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;font-size:var(--fs-b)}
+.opwho .pill{border:1px solid var(--blue);color:var(--blue);padding:6px 14px;border-radius:999px;font-size:16px}
+.opres{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;font-size:16px;line-height:1.6}
+.opres th,.opres td{border:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+.opres thead th{background:var(--ink);color:#fff;font-weight:500;font-size:var(--fs-b)}
+.opres td:first-child{font-weight:600;width:22%}
+.opres td.st{width:12%;font-weight:600;white-space:nowrap}
+.opres td.ok{color:var(--blue)}
+.opres td.fix{color:#c23a3a}
+.opit{display:grid;grid-template-columns:1fr;gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.opit .opscr{margin-top:0}
+.opit h3{font-size:var(--fs-3);font-weight:500;line-height:1.45}
+.opit dl{margin:18px 0 0}
+.opit dt{color:var(--blue);font-weight:600;font-size:var(--fs-s);margin-top:16px}
+.opit dd{margin:4px 0 0;font-size:var(--fs-b);line-height:1.75}
+
+/* 成效 */
+.opimp{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;font-size:var(--fs-b);line-height:1.6}
+.opimp th,.opimp td{border:1px solid var(--line);padding:16px 18px;text-align:left;vertical-align:middle}
+.opimp thead th{background:var(--ink);color:#fff;font-weight:500}
+.opimp td:first-child{width:42%}
+.opimp td b{color:var(--blue);font-weight:600}
+.opimp td.ar{width:40px;text-align:center;color:var(--blue);border-left:0;border-right:0;padding:0}
+.opend{margin-top:40px;font-size:clamp(20px,1.8vw,26px);line-height:1.6;font-weight:500;letter-spacing:-.01em}
+
+@media (max-width:900px){
+ .opbg,.opmeth,.opia{grid-template-columns:1fr}
+ .oprev{grid-template-columns:1fr 1fr}
+ .opins,.opst,.opjr,.opgoal{grid-template-columns:1fr}
+ .opit{grid-template-columns:1fr}
+ .opchain div + div,.opsteps div + div{margin-left:0;margin-top:26px}
+ .opchain div + div:before,.opsteps div + div:before{content:"↓";left:50%;top:-22px;transform:none}
+ .opchain,.opsteps{flex-direction:column}
+ .opmx,.opres,.opimp{display:block;overflow-x:auto;max-width:100%}
+ .opmx th,.opmx td,.opres th,.opres td{min-width:140px}
+ .opia .tabs{overflow-x:auto}
+}
+@media (max-width:560px){.oprev{grid-template-columns:1fr}.opia .tabs{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}}
+</style>
+
 <section class="chero" id="top">
   <div class="kicker">UI / UX · 課程專案</div>
   <h1 class="ctitle"><span class="w"><span>OPENPOINT</span></span> <span class="w"><span>Redesign</span></span></h1>
-  <p class="tag rv">讓每一次消費都能更輕鬆兌換價值</p>
-  <p class="outcome rv"><b>成果</b>我們重新整理了首頁、品牌館、票券和付款碼四個頁面，讓使用者能更快找到常用的功能並在結帳時一起使用票券和點數。品牌館和個人化推薦也保留了品牌的曝光，希望能讓點數更常被使用並帶動跨通路的消費。</p>
+  <p class="tag rv">讓每一次消費，都能更輕鬆兌換價值！</p>
+  <p class="outcome rv"><b>成果</b>重整資訊架構，並整合點數、票券與支付流程，讓使用者更快完成兌換與結帳，提升點數兌換率與票券使用率，同時保留品牌曝光效益。</p>
   <dl class="meta rv">
     <div><dt>執行時間</dt><dd>2026 春季（4 個月）</dd></div>
     <div><dt>團隊</dt><dd>4 人</dd></div>
@@ -396,118 +553,214 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="stat"><b><span data-count="854">0</span><small>則</small></b><span>負評分析</span></div>
   <div class="stat"><b><span data-count="102">0</span><small>份</small></b><span>線上問卷</span></div>
   <div class="stat"><b><span data-count="6">0</span><small>位</small></b><span>深度訪談</span></div>
-  <div class="stat"><b><span data-count="4">0</span><small>位</small></b><span>可用性測試</span></div>
-  <div class="stat"><b><span data-count="4">0</span><small>個</small></b><span>改版核心頁</span></div>
+  <div class="stat"><b><span data-count="4">0</span><small>位</small></b><span>易用性測試</span></div>
 </section>
 
-<section class="sec">
-  <h2 class="rv"><i>Overview</i>專案概述</h2>
-  <div>
-    <p class="body rv">OPENPOINT 是統一集團的會員 APP，目標是建立點數的循環並帶動跨通路的消費。但為了品牌曝光而加入越來越多功能和促銷資訊，APP 慢慢變成什麼都有的大雜燴，近一年累積了 854 則一到三星的負評。</p>
-    <p class="body rv" style="margin-top:20px">負評裡的問題大多是功能找不到、廣告太多和服務沒有整合好。所以我們希望在保留品牌曝光的前提下重新整理資訊架構，讓點數兌換、票券和付款可以更順地接在一起。</p>
+<!-- 01 專案背景 -->
+<section class="opw">
+  <h2 class="rv"><i>01 Background</i>專案背景</h2>
+  <p class="opp rv">OPENPOINT 為統一集團的會員生態系，目標是建立點數循環，並帶動跨通路消費。</p>
+  <div class="opbg">
+    <div class="opchips rv"><span class="pill">電商 APP？</span><span class="pill">點數 APP？</span><span class="pill">會員 APP？</span><span class="pill">支付 APP？</span></div>
+    <div class="opnums rv"><div><b>4.1 分</b><span class="lb">商店綜合評分</span></div><div><b>1,200 萬次</b><span class="lb">累積下載數量</span></div></div>
   </div>
-</section>
-
-<section class="step">
-  <div class="sh nn rv"><h3>負評和問卷中最多人提到的是找不到功能</h3></div>
-  <p class="sb rv">一開始我和組員先把 854 則負評一則則分類並歸納出問題的方向，再發 102 份問卷了解大家的超商消費習慣、OPENPOINT 的使用情況和遇到的問題。</p>
-</section>
-<section class="step">
-  <div class="sh nn rv"><h3>依照用戶的使用習慣重新分類功能</h3></div>
-  <p class="sb rv">接著我們訪談 6 位高頻用戶並請他們畫出心中理想的首頁和做卡片分類，再依結果把架構整理成<span class="hl">首頁／品牌館／付款碼／點數兌換／會員中心</span>五大分類，比較少人用的服務頁就併進首頁的常用功能。</p>
-</section>
-
-<section class="sec">
-  <h2 class="rv"><i>Findings</i>研究發現</h2>
-  <div class="body">
-    <p class="body rv">問卷裡最多人遇到的是找不到想要的功能，再來是 APP 速度慢和廣告太多影響操作。</p>
-    <div class="bars rv"><div class="brow"><span>找不到想要的功能</span><span class="tr"><i style="--w:48.5%"></i></span><b>48.5%</b></div><div class="brow"><span>APP 速度慢或容易卡住</span><span class="tr"><i style="--w:40.2%"></i></span><b>40.2%</b></div><div class="brow"><span>廣告太多影響操作</span><span class="tr"><i style="--w:39.2%"></i></span><b>39.2%</b></div><div class="brow"><span>不同服務整合不佳</span><span class="tr"><i style="--w:20.6%"></i></span><b>20.6%</b></div><div class="brow"><span>點功能會跳到 APP 外</span><span class="tr"><i style="--w:19.6%"></i></span><b>19.6%</b></div><div class="brow"><span>結帳或付款不順</span><span class="tr"><i style="--w:13.4%"></i></span><b>13.4%</b></div><div class="brow"><span>登入或驗證不順</span><span class="tr"><i style="--w:12.4%"></i></span><b>12.4%</b></div><div class="brow"><span>點數兌換困難</span><span class="tr"><i style="--w:10.3%"></i></span><b>10.3%</b></div></div>
-    <p class="rv" style="margin-top:36px">訪談的 6 位都是用了 3 年以上、每週用 3–5 次、會在 4 種以上情境使用的高頻用戶，他們的問題大多集中在下面這三個地方。</p>
-    <div class="finds">
-      <div class="rv"><h3>資訊架構混亂</h3><p>受訪者覺得導覽很亂而且廣告會干擾操作。有些功能的名稱重複或不好懂，品牌商品和功能又混在首頁，所以很難快速找到想用的服務。</p></div>
-      <div class="rv"><h3>點數兌換和票券</h3><p>票券的入口藏得很深而且分類複雜，所以受訪者常常不知道要從哪裡使用。推薦的內容也大多是熱門商品，不是他們自己常換的東西。</p></div>
-      <div class="rv"><h3>支付流程</h3><p>支付方式很多但看不到每一種還剩多少錢，要切換還得退出重來，而且也沒有和票券整合在一起。</p></div>
-    </div>
+  <div class="opchain rv">
+    <div>功能規劃多從行銷推廣與品牌整合出發</div>
+    <div>大量促銷資訊被整合進平台</div>
+    <div>「門市到線上、線上到門市」納入同一個 APP</div>
+    <div class="end">最終使 APP 逐漸演變為功能大雜燴</div>
   </div>
+
+  <span class="opk rv">問題現況</span>
+  <h3 class="oph rv">負面評論多集中於資訊架構混亂、服務整合不佳、充斥大量廣告</h3>
+  <div class="oprev">
+    <div class="rv"><b>介面雜亂無章、功能難找</b><q>分區太複雜、畫面分割太碎，想要的功能看花眼找不到</q></div>
+    <div class="rv"><b>充斥大量廣告</b><q>每次結帳前都強制插入整頁廣告，特別是人多的時候</q></div>
+    <div class="rv"><b>支付功能未有效整合</b><q>要安裝好幾個 APP，才能完整付款</q></div>
+    <div class="rv"><b>周邊服務功能失常</b><q>i 地圖內的門市都顯示還有庫存，結果連續跑了至少十家門市</q></div>
+  </div>
+  <p class="opsrc rv"><b>資料來源</b>近 365 天 App Store 與 Google Play 共 854 則 1–3 顆星評論</p>
+  <p class="opconc rv">OPENPOINT 功能持續擴張，卻未同步整合體驗，增加使用者完成任務的負擔。</p>
 </section>
 
-<section class="quotes">
-  <p class="quote rv">想用 APP 結帳時，要先關掉廣告才能進行操作，後面有人在排隊時真的很有壓力。<span>USER 01</span></p>
-  <p class="quote rv">首頁的資訊都不是我喜歡的，希望可以讓系統推薦我最常兌換的東西。<span>USER 02</span></p>
-  <p class="quote rv">支付方式太多，每次都要切來切去，也沒辦法在外部看到每種支付方式還剩多少錢。<span>USER 03</span></p>
+<!-- 02 研究洞察 -->
+<section class="opw">
+  <h2 class="rv"><i>02 Research</i>研究洞察</h2>
+  <p class="opp rv">透過問卷初步了解使用者的超商消費背景與 OPENPOINT 使用概況，再深度訪談熟悉多項功能的高頻使用者。</p>
+  <div class="opmeth">
+    <div class="rv"><b>102<small>份有效問卷</small></b><h4>問卷調查</h4><ul><li>超商消費背景調查</li><li>OPENPOINT 的使用經驗</li><li>品牌印象與設計建議</li></ul></div>
+    <div class="rv"><b>6<small>位高頻使用者</small></b><h4>深度訪談</h4><ul><li>使用 3 年以上，每週使用 3–5 次以上</li><li>使用情境涵蓋 4 種以上</li><li>18–45 歲，三個年齡層各 2 位</li></ul></div>
+  </div>
+
+  <span class="opk rv">問卷結果</span>
+  <h3 class="oph rv">主要痛點集中於找不到功能、操作等待與廣告干擾三大面向</h3>
+  <div class="bars rv"><div class="brow"><span>找不到想要的功能</span><span class="tr"><i style="--w:48.5%"></i></span><b>48.5%</b></div><div class="brow"><span>APP 速度慢、容易卡住或當掉</span><span class="tr"><i style="--w:40.2%"></i></span><b>40.2%</b></div><div class="brow"><span>廣告太多，影響操作</span><span class="tr"><i style="--w:39.2%"></i></span><b>39.2%</b></div><div class="brow"><span>不同服務整合不佳</span><span class="tr"><i style="--w:20.6%"></i></span><b>20.6%</b></div><div class="brow"><span>跳轉到 APP 以外的頁面</span><span class="tr"><i style="--w:19.6%"></i></span><b>19.6%</b></div><div class="brow"><span>結帳或付款功能不順暢</span><span class="tr"><i style="--w:13.4%"></i></span><b>13.4%</b></div><div class="brow"><span>登入或驗證流程不順</span><span class="tr"><i style="--w:12.4%"></i></span><b>12.4%</b></div><div class="brow"><span>點數兌換困難</span><span class="tr"><i style="--w:10.3%"></i></span><b>10.3%</b></div></div>
+  <p class="opsrc rv"><b>備註</b>問卷多在個人社群與學生平台發放，填答者多為學生、年輕族群</p>
+
+  <span class="opk rv">訪談洞察</span>
+  <h3 class="oph rv">問題集中於資訊架構混亂、點數兌換與票券使用＆支付方式缺乏整合</h3>
+  <div class="opins">
+    <div class="rv"><span class="n">整體使用體驗</span><h4>資訊架構混亂</h4><ol><li>APP 導覽混亂、廣告干擾操作，且功能名詞定義重複或不好理解</li><li>品牌商品資訊與功能型資訊混合呈現，使用者無法完整接收品牌訊息</li></ol><q>想用 APP 結帳時，要先關掉廣告才能進行操作，後面有人在排隊時真的很有壓力。</q></div>
+    <div class="rv"><span class="n">點數兌換與票券使用</span><h4>票券入口過深</h4><ol><li>票券入口層級過深且分類複雜，不清楚從哪裡購買與使用</li><li>推薦內容偏熱門導向，缺乏個人化，降低兌換意願</li></ol><q>首頁的資訊都不是我喜歡的，希望可以讓系統推薦我最常兌換的東西。</q></div>
+    <div class="rv"><span class="n">行動支付流程</span><h4>支付缺乏整合</h4><ol><li>支付方式眾多，卻無法在點開前預覽各支付方式的餘額</li><li>系統預設上一次的支付方式，切換必須退出重新操作</li></ol><q>支付方式太多，每次都要切來切去，也沒辦法在外部看到每種支付方式還剩多少錢。</q></div>
+  </div>
+
+  <span class="opk rv">三大問題的來源</span>
+  <h3 class="oph rv">負評、問卷與訪談交叉比對，歸納出三大問題</h3>
+  <table class="opmx rv">
+    <thead><tr><th>問題</th><th>負評（854 則）</th><th>問卷（102 份）</th><th>訪談（6 位）</th></tr></thead>
+    <tbody>
+      <tr><th><span class="lb">01</span>資訊架構混亂</th><td>介面雜亂無章、功能難找<br>充斥大量廣告</td><td>找不到想要的功能 48.5%<br>廣告太多，影響操作 39.2%</td><td>導覽混亂、名詞重複<br>品牌資訊與功能混合</td></tr>
+      <tr><th><span class="lb">02</span>點數兌換與票券使用</th><td class="no">—</td><td>點數兌換困難 10.3%</td><td>票券入口層級過深<br>推薦缺乏個人化</td></tr>
+      <tr><th><span class="lb">03</span>行動支付流程</th><td>支付功能未有效整合</td><td>不同服務整合不佳 20.6%<br>結帳或付款不順暢 13.4%</td><td>無法預覽餘額<br>切換需退出重新操作</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section class="hmw">
   <small>HOW MIGHT WE</small>
-  <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">、</span><span class="ws">票</span><span class="ws">券</span><span class="ws">使</span><span class="ws">用</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">地</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
-</section>
-<section class="step">
-  <div class="sh nn rv"><h3>把操作和廣告分開</h3></div>
-  <p class="sb rv">我們決定在保留品牌曝光的前提下把任務操作和行銷內容分開。我負責設計改版後的首頁、品牌館、票券和付款碼四個頁面，並在 Figma 做成可以操作的 prototype。</p>
-</section>
-<section class="step">
-  <div class="sh rv"><span class="no">01</span><h3>首頁資訊太亂讓使用者找不到想用的功能</h3></div>
-  <p class="sb rv">對應第一個問題。我把常用功能和會員條碼放到首頁上方，品牌的商品和活動則另外放到品牌館。</p>
-</section>
-<section class="screen">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-home.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-home.mp4" poster="images/op-v-home.jpg" autoplay muted loop playsinline aria-label="首頁叫出會員條碼操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>首頁</h4><h3>重新整理首頁的資訊層級</h3><p>我把 Banner 移到上方保留曝光，點數、集點卡、票券和條碼都集中在會員區。常用功能放大並整合了原本服務頁的功能。原本每個人看到都一樣的廣告改成個人化推薦，希望大家更願意往下看並讓廣告的曝光更有效。</p><div class="pain"><span>解決的痛點</span><em>首頁資訊混亂、廣告干擾操作、折抵條碼藏太深</em></div></div>
-</section>
-<section class="screen r">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館"></div></div><figcaption>新增的品牌館</figcaption></figure></div></div>
-  <div class="rv"><h4>品牌館</h4><h3>新增品牌館</h3><p>我把原本散在首頁的品牌商品和活動集中到新的分頁，讓大家可以完整地逛一個品牌。希望這樣能增加子品牌的瀏覽和曝光，也多一個用點數的機會。</p><div class="pain"><span>解決的痛點</span><em>品牌資訊零碎，混在首頁干擾操作</em></div></div>
-</section>
-<section class="step">
-  <div class="sh rv"><span class="no">02</span><h3>票券入口藏得太深讓使用者不知道要去哪裡使用</h3></div>
-  <p class="sb rv">對應第二個問題。我把票券入口放到首頁，兌換和購買也整合在同一頁。</p>
-</section>
-<section class="screen">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-ticket.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-redeem.mp4" poster="images/op-v-redeem.jpg" autoplay muted loop playsinline aria-label="點數兌換到結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>票券</h4><h3>重新整理票券的兌換流程</h3><p>系統會依照過去的兌換紀錄推薦商品，兌換和購買的入口也統一在同一頁。我的票券放到首頁比較好找，結帳時也可以直接在付款碼頁使用票券。</p><div class="pain"><span>解決的痛點</span><em>票券入口太深，兌換與購買入口分散，推薦內容缺乏個人化</em></div></div>
-</section>
-<section class="step">
-  <div class="sh rv"><span class="no">03</span><h3>付款時需要來回切換而且看不到餘額</h3></div>
-  <p class="sb rv">對應第三個問題。我把付款方式和餘額直接列出來，結帳時就可以直接切換付款方式。</p>
-</section>
-<section class="screen r">
-  <div class="fig dv"><div class="ba"><figure><div class="dev"><div class="scr"><img src="images/op-orig-pay.jpg" alt="改版前"></div></div><figcaption>改版前</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-pay.mp4" poster="images/op-v-pay.jpg" autoplay muted loop playsinline aria-label="付款碼結帳操作"></video></div></div><figcaption>改版後</figcaption></figure></div></div>
-  <div class="rv"><h4>付款碼</h4><h3>在結帳頁直接切換付款方式</h3><p>使用者不用點開就能看到每種支付方式的餘額，也可以在結帳頁直接切換付款方式和用點數折抵。</p><div class="pain"><span>解決的痛點</span><em>看不到餘額，切換要退出重來</em></div></div>
+  <p><span class="ws">我</span><span class="ws">們</span><span class="ws">如</span><span class="ws">何</span><span class="ws">降</span><span class="ws">低</span><span class="ws">資</span><span class="ws">訊</span><span class="ws">密</span><span class="ws">度</span><span class="ws">與</span><span class="ws">操</span><span class="ws">作</span><span class="ws">複</span><span class="ws">雜</span><span class="ws">度</span><span class="ws">，</span><span class="ws">並</span><span class="ws">整</span><span class="ws">合</span><span class="ws">點</span><span class="ws">數</span><span class="ws">機</span><span class="ws">制</span><span class="ws">、</span><span class="ws">票</span><span class="ws">券</span><span class="ws">使</span><span class="ws">用</span><span class="ws">與</span><span class="ws">支</span><span class="ws">付</span><span class="ws">流</span><span class="ws">程</span><span class="ws">，</span><span class="ws">讓</span><span class="ws">使</span><span class="ws">用</span><span class="ws">者</span><span class="ws">能</span><span class="ws">快</span><span class="ws">速</span><span class="ws">且</span><span class="ws">順</span><span class="ws">暢</span><span class="ws">的</span><span class="ws">完</span><span class="ws">成</span><span class="ws">目</span><span class="ws">標</span><span class="ws">任</span><span class="ws">務</span><span class="ws">？</span></p>
 </section>
 
-<section class="step">
-  <div class="sh nn rv"><h3>根據測試結果修改付款碼和品牌館</h3></div>
-  <div class="sb">
-    <p class="rv">做好 prototype 後我們找了 4 位高頻用戶（20–31 歲）用放聲思考的方式完成四個核心任務，最後再填滿意度量表。</p>
-    <div class="tasks">
-      <div class="task rv"><div><h3>任務 1｜現金結帳＋會員條碼</h3><p>條碼放在醒目的會員專區後受測者很快就能出示並折抵點數</p></div><span class="badge ok">已完成</span></div>
-      <div class="task rv"><div><h3>任務 2｜兌換券兌換商品</h3><p>票券入口放大並移到首頁後受測者很快就能找到並完成兌換</p></div><span class="badge ok">已完成</span></div>
-      <div class="task rv"><div><h3>任務 3｜付款碼結帳＋兌換</h3><p>付款流程比較順了，但切換付款方式的區塊不太容易被發現</p></div><span class="badge">△ 需優化</span></div>
-      <div class="task rv"><div><h3>任務 4｜瀏覽品牌館</h3><p>有些受測者不太懂品牌館是做什麼的，用品牌分類反而更難找到商品</p></div><span class="badge">△ 定位不清</span></div>
-    </div>
-    <p class="rv" style="margin-top:28px">任務 3 和 4 沒有順利完成。我們回頭看錄影和放聲思考的紀錄後，發現問題可能是付款方式的切換不夠明顯和品牌館的分類方式不太符合大家的習慣，所以接著修改了這兩頁。</p>
+<!-- 03 設計策略 -->
+<section class="opw" style="padding-top:4vh">
+  <h2 class="rv"><i>03 Strategy</i>設計策略</h2>
+  <p class="opp rv">滿足品牌曝光的同時，重整資訊架構與使用流程，平衡商業目標與使用體驗。</p>
+  <div class="opst">
+    <div class="rv"><span class="lb">01 → 資訊架構混亂</span><h4>重整資訊架構，在提升曝光的同時降低干擾</h4><p>區分「任務操作」與「行銷內容」，讓使用者快速找到功能，並保留品牌曝光效益。</p></div>
+    <div class="rv"><span class="lb">02 → 點數兌換與票券使用</span><h4>建立點數與票券使用邏輯，提升轉換與使用率</h4><p>整合票券兌換、管理與使用流程，讓使用者清楚理解使用時機與入口。</p></div>
+    <div class="rv"><span class="lb">03 → 行動支付流程</span><h4>整合支付與優惠流程，優化結帳效率</h4><p>整合點數折抵、票券使用與付款流程，減少操作步驟與切換成本。</p></div>
   </div>
-</section>
-<section class="screen it">
-  <div class="fig"><div class="ba fix"><figure><div class="dev"><div class="scr"><img src="images/op2-pay-old.png" alt="付款碼測試前"></div></div><figcaption>測試前</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-pay.png" alt="付款碼測試後"></div></div><figcaption>測試後</figcaption></figure></div></div>
-  <div class="rv"><h4>迭代</h4><h3>付款碼</h3><p>切換區塊的標題和內文層級太接近，所以不夠明顯。</p><div class="pain"><span>調整</span><em>把每種付款方式做成獨立的卡片並直接標出餘額，讓資訊層級更清楚</em></div></div>
-</section>
-<section class="screen r it">
-  <div class="fig"><div class="ba fix"><figure><div class="dev"><div class="scr"><img src="images/op2-brand-old.png" alt="品牌館測試前"></div></div><figcaption>測試前</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館測試後"></div></div><figcaption>測試後</figcaption></figure></div></div>
-  <div class="rv"><h4>迭代</h4><h3>品牌館</h3><p>受測者比較習慣照想買的商品來逛，而不是先認識品牌。</p><div class="pain"><span>調整</span><em>新增以商品種類為主的分類，讓使用者比較好逛</em></div></div>
+
+  <span class="opk rv">資訊架構重塑</span>
+  <h3 class="oph rv">原有資訊架構：以兌換「行動隨時取」商品為例</h3>
+  <div class="opsteps rv">
+    <div class="warn"><span class="lb">STEP 1</span>點擊行動隨時取<em>想查看持有票券，卻顯示商品購買頁面</em></div>
+    <div><span class="lb">STEP 2</span>點擊進入持有兌換券頁面</div>
+    <div class="warn"><span class="lb">STEP 3</span>選擇票券分類<em>提貨券、兌換券、預購券、其他券有什麼差別？</em></div>
+    <div class="warn"><span class="lb">STEP 4</span>點擊顯示兌換條碼<em>要點好幾層才能出示條碼</em></div>
+  </div>
+  <h3 class="oph rv" style="margin-top:48px">優先呈現高頻使用功能、重新定義名詞，並將宣傳內容與任務操作適度分離</h3>
+  <div class="opia">
+    <div class="rv"><h4>Before</h4><div class="tabs"><div class="col"><b>首頁</b><i>廣告 banner</i><i>uniopen 專區</i><i class="bad">品牌資訊</i><i>我的條碼</i><i>OPENPOINT 點數</i><i>小 7 集點卡</i><i class="bad">行動隨時取</i><i>商品</i></div><div class="col"><b>點數兌換</b><i>兌換</i><i>累積</i><i>最愛商品</i><i class="bad">票券</i><i class="bad isub">└ 提貨券</i><i class="bad isub">└ 兌換券</i><i class="bad isub">└ 預購券</i><i class="bad isub">└ 其他券</i></div><div class="col"><b>付款碼</b><i>open 錢包</i><i>零錢包</i><i>icash Pay</i><i>開心卡</i><i>數位禮券</i></div><div class="col"><b>服務</b><i>我的常用功能</i><i>ibon 服務</i><i>熱門服務</i><i>金融/保險相關</i><i>愛心公益</i><i>……</i></div><div class="col"><b>會員中心</b></div></div>
+      <p class="legend"><em style="background:rgba(232,60,60,.15)"></em>階層過深、資訊重複出現；名詞模糊、同樣功能出現在不同頁面</p></div>
+    <div class="rv"><h4>After</h4><div class="tabs"><div class="col"><b>首頁</b><i>廣告 banner</i><i>OPENPOINT 點數</i><i>小 7 集點卡</i><i class="new">我的票券</i><i>我的條碼</i><i class="new">我的常用功能 / 更多服務</i><i class="new">推薦商品</i></div><div class="col"><b class=new>品牌館</b><i class="new">品牌 1</i><i class="new">品牌 2</i><i class="new">品牌 3</i><i class="new">品牌 4</i><i class="new">品牌 5</i></div><div class="col"><b>付款碼</b><i>open 錢包</i><i>零錢包</i><i>icash Pay</i><i>開心卡</i><i>數位禮券</i></div><div class="col"><b>點數兌換</b><i>點數兌換</i><i class="new">行動隨時取商品購買</i><i class="new">持有兌換券</i></div><div class="col"><b>會員中心</b></div></div>
+      <p class="legend"><em style="background:var(--blue)"></em>「服務」頁整合至首頁常用功能；品牌資訊集中於品牌館</p></div>
+  </div>
 </section>
 
-<section class="sec res-op">
-  <h2 class="rv"><i>Result</i>改版成果</h2>
-  <div class="body">
-    <p class="rv">調整之後我們再請使用者走一次核心任務，除了品牌館以外的三個核心流程都改善了原本的問題並能順利完成。</p>
-    <div class="finds">
-      <div class="rv"><h3>收藏的商品可以直接兌換</h3><p>首頁多了可以兌換的收藏商品入口，使用者能更快找到想換的商品並完成兌換。</p></div>
-      <div class="rv"><h3>會員條碼更好找</h3><p>原本在右上角不太顯眼的條碼整合到會員專區後，使用者很快就能找到並完成點數折抵。</p></div>
-      <div class="rv"><h3>票券入口放到首頁</h3><p>原本容易被忽略的票券入口移到首頁後，使用者能很快找到並完成兌換。</p></div>
-      <div class="rv"><h3>付款時可以一起用票券</h3><p>票券整合到付款碼頁之後結帳時就可以直接完成兌換，流程變得比較順也讓票券更常被看到。</p></div>
-    </div>
-    <p class="rv" style="margin-top:28px">這些改動讓使用者能更快完成兌換和付款，也讓票券和品牌館更常被看到，希望能讓點數更常被使用並帶動跨通路的消費。</p>
+<!-- 使用流程 -->
+<section class="opw">
+  <span class="opk rv" style="margin-top:0">User Flow</span>
+  <h2 class="rv" style="font-size:var(--fs-2)">OPENPOINT 核心使用旅程：從兌換票券到實際消費</h2>
+  <div class="opjr">
+    <div class="rv"><span class="n">旅程 1</span><h4>兌換票券</h4><p>點數兌換是 OPENPOINT 最重要的核心功能之一，也是使用者累積點數後最直接的回饋行為。</p>
+      <ol><li>首頁看到「你的點數已可兌換 3 項收藏商品」</li><li>進入點數兌換，選擇商品兌換票券</li><li>票券存入首頁「我的票券」</li></ol><span class="pg">→ 首頁、點數兌換</span></div>
+    <div class="rv"><span class="n">旅程 2</span><h4>品牌館購物</h4><p>品牌館能提升子品牌商品曝光與點數使用機會，是平台重要的商業轉換入口。</p>
+      <ol><li>首頁看到推薦的品牌商品</li><li>點擊進入品牌館</li><li>瀏覽限定商品與優惠</li></ol><span class="pg">→ 首頁、品牌館</span></div>
+    <div class="rv"><span class="n">旅程 3</span><h4>結帳與兌換商品</h4><p>結合票券與付款流程，快速讓使用者能夠完成結帳與兌換。</p>
+      <ol><li>首頁開啟付款碼</li><li>切換付款方式、使用點數折抵</li><li>點擊「我的票券」中的商品一併兌換</li></ol><span class="pg">→ 付款碼</span></div>
   </div>
+</section>
+
+<!-- 04 設計亮點 -->
+<section class="opw">
+  <h2 class="rv"><i>04 Design</i>設計亮點</h2>
+
+  <div class="opprob">
+    <span class="tag rv">問題 01｜資訊架構混亂</span>
+    <h3 class="rv">首頁資訊層級混亂、廣告干擾操作，使用者難以找到目標服務</h3>
+    <div class="opsol">
+      <div class="rv"><b>Banner 置頂</b>保留宣傳資訊曝光，不打斷操作動線</div>
+      <div class="rv"><b>會員資訊區</b>點數、集點卡、票券與條碼集中於同一區塊</div>
+      <div class="rv"><b>加大「我的常用功能」</b>整合原本分散在服務 Tab 的功能</div>
+      <div class="rv"><b>個人化推薦</b>取代無差別廣告，提升往下瀏覽意願</div>
+    </div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op-orig-home.jpg" alt="改版前首頁"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-home.mp4" poster="images/op-v-home.jpg" autoplay muted loop playsinline aria-label="首頁叫出會員條碼操作"></video></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+
+  <div class="opprob">
+    <span class="tag rv">問題 01｜資訊架構混亂</span>
+    <h3 class="rv">品牌商品資訊與功能型資訊混合呈現，使用者無法完整接收品牌訊息</h3>
+    <div class="opsol">
+      <div class="rv"><b>建立品牌館專區</b>將品牌資訊集中至獨立 Tab，與功能導向內容分離</div>
+      <div class="rv"><b>整合商品、活動與品牌內容</b>提供更完整的瀏覽體驗，提升品牌傳達效果</div>
+    </div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op-orig-home.jpg" alt="改版前首頁的品牌資訊"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-brand-old.png" alt="品牌館"></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+
+  <div class="opprob">
+    <span class="tag rv">問題 02｜點數兌換與票券使用</span>
+    <h3 class="rv">票券入口層級過深且分類複雜，推薦內容缺乏個人化，降低兌換意願</h3>
+    <div class="opsol">
+      <div class="rv"><b>統一兌換與購買入口</b>集中至相同頁面進入</div>
+      <div class="rv"><b>個人化推薦</b>依據過去使用行為與偏好推薦商品</div>
+      <div class="rv"><b>「我的票券」前移至首頁</b>降低尋找成本，快速進入票券使用流程</div>
+    </div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op-orig-ticket.jpg" alt="改版前票券頁"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-redeem.mp4" poster="images/op-v-redeem.jpg" autoplay muted loop playsinline aria-label="點數兌換到結帳操作"></video></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+
+  <div class="opprob">
+    <span class="tag rv">問題 03｜行動支付流程</span>
+    <h3 class="rv">支付方式眾多卻無法預覽餘額，切換付款方式必須退出重新操作</h3>
+    <div class="opsol">
+      <div class="rv"><b>餘額預覽</b>不用點開即可查看各支付方式餘額</div>
+      <div class="rv"><b>結帳頁直接切換</b>於結帳頁面中直接選擇與調整付款方式</div>
+      <div class="rv"><b>優惠券融入結帳情境</b>付款時一併使用票券與點數折抵</div>
+    </div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op-orig-pay.jpg" alt="改版前付款頁"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><video src="images/op-v-pay.mp4" poster="images/op-v-pay.jpg" autoplay muted loop playsinline aria-label="付款碼結帳操作"></video></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- 05 設計迭代 -->
+<section class="opw">
+  <h2 class="rv"><i>05 Iteration</i>設計迭代</h2>
+  <p class="opp rv">驗證新版設計是否能提升核心功能的可發現性與操作流暢度。</p>
+  <div class="opgoal">
+    <div class="rv"><h4>探索使用者是否理解資訊架構與首頁主要功能</h4><p>能否快速辨識首頁主要功能入口，並理解各功能區塊的用途與關係</p></div>
+    <div class="rv"><h4>驗證使用者是否可以順利完成高頻核心任務</h4><p>點數兌換票券、出示會員條碼、兌換券兌換商品、付款碼結帳並兌換商品</p></div>
+    <div class="rv"><h4>評估新增「品牌館」的理解度與瀏覽意願</h4><p>能否理解品牌館的功能定位，以及品牌內容是否能提升瀏覽與點擊意願</p></div>
+  </div>
+  <div class="opwho rv"><b>受測者</b><span class="pill">4 位高頻用戶</span><span class="pill">20、23、28、31 歲</span><span class="pill">放聲思考</span><span class="pill">易用性測試任務</span><span class="pill">滿意度量表</span></div>
+
+  <span class="opk rv">測試結果</span>
+  <table class="opres rv">
+    <thead><tr><th>任務</th><th>研究問題</th><th>測試結果</th><th>結論</th></tr></thead>
+    <tbody>
+      <tr><td>使用點數兌換票券</td><td>是否能幫助使用者更快速的透過點數兌換商品票券？</td><td>新增可兌換的收藏商品入口後，使用者能更快找到目標商品並完成兌換</td><td class="st ok">✓ 改善</td></tr>
+      <tr><td>出示會員條碼</td><td>是否能幫助使用者更快出示會員條碼與完成點數折抵？</td><td>原於右上的條碼較不顯眼，改版後整合至會員專區，能快速找到並完成折抵</td><td class="st ok">✓ 改善</td></tr>
+      <tr><td>使用票券兌換商品</td><td>是否能改善原本冗長的兌換步驟？</td><td>原本容易忽視較隱密的票券入口，改版後集中於首頁，能快速找到並完成兌換</td><td class="st ok">✓ 改善</td></tr>
+      <tr><td>付款碼結帳並兌換商品</td><td>付款方式切換整合於付款碼頁面，是否能降低切換成本？</td><td>付款的流暢度提升，但不易發現新版支付方式的切換操作</td><td class="st fix">△ 迭代</td></tr>
+      <tr><td>品牌館</td><td>使用者是否能理解品牌館的功能定位？</td><td>使用者更傾向以商品需求進行瀏覽</td><td class="st fix">△ 迭代</td></tr>
+    </tbody>
+  </table>
+
+  <div class="opit">
+    <div class="rv"><span class="opk" style="margin:0 0 8px">迭代 1｜付款碼</span><h3>使用者付款的流暢度提升，但不易發現新版支付方式的切換操作</h3>
+      <dl><dt>測試回饋</dt><dd>付款方式切換區塊不夠明顯，標題與內文層級相近</dd><dt>調整</dt><dd>強化資訊層級與介面區隔，提升辨識度</dd></dl></div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op2-pay-old.png" alt="付款碼迭代前"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-pay.png" alt="付款碼迭代後"></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+  <div class="opit">
+    <div class="rv"><span class="opk" style="margin:0 0 8px">迭代 2｜品牌館</span><h3>使用者更傾向以商品需求進行瀏覽</h3>
+      <dl><dt>測試回饋</dt><dd>部分使用者不太理解品牌館的用途與定位，以品牌分類需先了解品牌才能找到商品，增加搜尋成本</dd><dt>調整</dt><dd>新增以商品種類為主的分類方式，幫助使用者瀏覽與探索商品</dd></dl></div>
+    <div class="opscr rv"><figure><div class="dev"><div class="scr"><img src="images/op2-brand-old.png" alt="品牌館迭代前"></div></div><figcaption>Before</figcaption></figure><figure><div class="dev"><div class="scr"><img src="images/op2-brand.png" alt="品牌館迭代後"></div></div><figcaption class=af>After</figcaption></figure></div>
+  </div>
+</section>
+
+<!-- 06 成效 -->
+<section class="opw">
+  <h2 class="rv"><i>06 Result</i>成果</h2>
+  <table class="opimp rv">
+    <thead><tr><th>設計</th><th></th><th>成效</th></tr></thead>
+    <tbody>
+      <tr><td>票券整合至付款碼頁面</td><td class="ar">→</td><td>付款與兌換一次完成，<b>提升結帳速度</b></td></tr>
+      <tr><td>支付方式餘額預覽、結帳頁直接切換</td><td class="ar">→</td><td>減少切換成本，<b>優化結帳效率</b></td></tr>
+      <tr><td>可兌換的收藏商品入口、個人化推薦</td><td class="ar">→</td><td>更快找到想換的商品，<b>提升點數兌換率與使用頻率</b></td></tr>
+      <tr><td>「我的票券」入口前移至首頁</td><td class="ar">→</td><td>降低尋找成本，<b>提升票券使用率</b></td></tr>
+      <tr><td>品牌館、個人化推薦取代無差別廣告</td><td class="ar">→</td><td>保留品牌曝光並降低干擾，<b>提升瀏覽與點擊意願</b></td></tr>
+    </tbody>
+  </table>
+  <p class="opend rv">OPENPOINT 的重新設計，核心在於整合多元服務，讓商業價值與使用者需求在同一套服務體驗中被看見。</p>
 </section>
 
 <section class="sec">
