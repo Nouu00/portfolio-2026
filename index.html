@@ -600,9 +600,6 @@ animation:gbreath 7s ease-in-out infinite}
     tx.restore();
   }
   function measure(ch, fs, wt){ tx.font=wt+' '+fs+'px "Inter V", "Noto Sans TC", sans-serif'; return tx.measureText(ch).width; }
-  var cpx=-999, cpy=-999, tcx=-999, tcy=-999, cps=0, tcs=0;
-  addEventListener('pointermove', function(e){ if(e.pointerType==='touch') return; tcx=e.clientX; tcy=e.clientY; tcs=1; if(cpx<-900){cpx=tcx;cpy=tcy;} });
-  document.addEventListener('pointerleave', function(){ tcs=0; });
   var lx=-.6, ly=.7;
   function drawGlass(now){
     if(!G) return;
@@ -633,10 +630,6 @@ animation:gbreath 7s ease-in-out infinite}
         x += ws[i]+track;
       });
     });
-    cpx += (tcx-cpx)*.2; cpy += (tcy-cpy)*.2; cps += (tcs-cps)*.08;
-    if(cps>.01){ var R=26*TS*(.4+.6*cps), gx=cpx*TS, gy=cpy*TS;
-      var rg=tx.createRadialGradient(gx,gy,0,gx,gy,R); rg.addColorStop(0,'rgba(0,0,0,1)'); rg.addColorStop(.6,'rgba(0,0,0,1)'); rg.addColorStop(1,'rgba(0,0,0,0)');
-      tx.fillStyle=rg; tx.beginPath(); tx.arc(gx,gy,R,0,7); tx.fill(); var R2=R*2.6, hg=tx.createRadialGradient(gx,gy,R*.6,gx,gy,R2); hg.addColorStop(0,'rgba(0,0,0,.4)'); hg.addColorStop(1,'rgba(0,0,0,0)'); tx.fillStyle=hg; tx.beginPath(); tx.arc(gx,gy,R2,0,7); tx.fill(); }
     g2.bindTexture(g2.TEXTURE_2D,tex);
     g2.texImage2D(g2.TEXTURE_2D,0,g2.RGBA,g2.RGBA,g2.UNSIGNED_BYTE,tc);
     lx += ((-.6 + mx*2.2) - lx)*.06; ly += ((.7 - my*2) - ly)*.06;
