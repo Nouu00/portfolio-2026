@@ -402,19 +402,19 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <h2 class="rv"><i>Overview</i>專案概述</h2>
   <div>
     <p class="lead rv">臺北的垃圾分類規則分得很細，名詞也有點抽象（像是立體類和平面類），就算看得懂中文也<span class="hl">不一定知道手上的東西要怎麼丟</span>。對剛搬到臺北又不太會中文的外籍人士和新住民來說，就更難弄懂了。</p>
-    <p class="body rv" style="margin-top:28px">我們從競賽主題「看不懂｜理解限制」出發，希望幫助剛到臺北的外籍人士和新住民，所以在臺北通裡做了垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，另外三位組員把辨識模型和功能串起來，讓它可以真的在手機上使用。</p>
+    <p class="body rv" style="margin-top:28px">我們從競賽主題「看不懂｜理解限制」出發，為剛到臺北的外籍人士和新住民在臺北通裡做了垃圾分類微服務丟丟。我負責<span class="hl">介面設計與使用流程</span>，另外三位組員則把辨識模型和功能串起來讓它可以真的在手機上使用。</p>
     <div class="cards">
-      <div class="card rv"><h4>拍一件垃圾</h4><h3>拍一下就知道是什麼</h3><p>辨識在手機上進行，答案來自環保局的規則表，而不是由 AI 生成</p></div>
-      <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>依序提醒要準備的袋子和處理方式，再告訴使用者幾點、到哪裡丟</p></div>
+      <div class="card rv"><h4>拍一件垃圾</h4><h3>拍一下就知道是什麼</h3><p>辨識在手機上進行，答案也是來自環保局的規則表而不是 AI 生成</p></div>
+      <div class="card rv"><h4>丟垃圾清單</h4><h3>一步一步帶著做</h3><p>依序提醒要準備的袋子和處理方式，再告訴使用者幾點要去哪裡丟</p></div>
       <div class="card rv"><h4>雙語對照</h4><h3>支援 8 種語言，中文和母語可以同時顯示</h3><p>中文大字下方有母語小字，家人和看護都看得懂</p></div>
-      <div class="card rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>點選常用的句子，直接拿給清潔隊員看</p></div>
+      <div class="card rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>點選常用的句子再直接拿給清潔隊員看</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec">
   <h2 class="rv"><i>My Part</i>我做了什麼</h2>
-  <ol class="list mine rv"><li><span>對剛搬到臺北的人來說，要了解丟垃圾的規則有點難，但他們可能只在意手上這杯飲料要丟到哪裡。所以我希望設計一個打開就能直接問怎麼丟、什麼時候丟的介面。</span></li><li><span>我畫了從第一次設定到勾選要丟的東西再一步步處理的流程，也做了雙語對照和現場溝通卡。元件參考了臺北通的 UI Kit，希望放進臺北通的時候不會太突兀。</span></li><li><span>我們要在兩天內把流程拆成可以實作的畫面和規則，再由三位組員串接辨識模型和功能，最後在決賽現場用實機完整操作了一次。</span></li></ol>
+  <ol class="list mine rv"><li><span>對剛搬到臺北的人來說要了解丟垃圾的規則有點難，但他們可能只在意手上這杯飲料要丟到哪裡。所以我希望設計一個打開就能直接問怎麼丟和什麼時候丟的介面。</span></li><li><span>我畫了從第一次設定到勾選要丟的東西再一步步處理的流程，也做了雙語對照和現場溝通卡。元件參考了臺北通的 UI Kit，希望放進臺北通的時候不會太突兀。</span></li><li><span>我們要在兩天內把流程拆成可以實作的畫面和規則並由三位組員串接辨識模型和功能，最後在決賽現場用實機完整操作了一次。</span></li></ol>
 </section>
 
 <section class="quotes">
@@ -428,39 +428,39 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>不知道手上的東西要怎麼丟</h3></div>
-  <p class="sb rv">分類的名詞很抽象，就算看得懂中文，也不一定知道手上的東西屬於哪一類。所以我們希望使用者打開就能直接問這個東西要怎麼丟。</p>
+  <p class="sb rv">分類的名詞很抽象，就算看得懂中文也不一定知道手上的東西屬於哪一類。所以我們希望使用者打開就能直接問這個東西要怎麼丟。</p>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><img src="images/tt-item.jpg" alt="拍照辨識結果"></div></div>
-  <div class="rv"><h4>拍照辨識</h4><h3>拍一下就知道怎麼丟</h3><p>按下拍一件垃圾後，手機上的模型會辨識拍到的是什麼，再對照環保局的規則表顯示要丟哪一類、丟之前要怎麼處理，最後由使用者確認結果。</p><div class="pain"><span>設計重點</span><em>辨識在手機上進行，答案來自官方的規則表，而不是由 AI 生成</em></div></div>
+  <div class="rv"><h4>拍照辨識</h4><h3>拍一下就知道怎麼丟</h3><p>按下拍一件垃圾後，手機上的模型會辨識拍到的是什麼，再對照環保局的規則表顯示要丟哪一類、丟之前要怎麼處理，最後由使用者確認結果。</p><div class="pain"><span>設計重點</span><em>辨識在手機上進行，答案也是來自官方的規則表而不是 AI 生成</em></div></div>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-list.mp4" poster="images/tt-v-list.jpg" autoplay muted loop playsinline aria-label="勾選品項並產生清單操作"></video></div></div>
-  <div class="rv"><h4>勾選要丟的東西</h4><h3>今天要丟什麼</h3><p>首頁只會問今天要丟什麼，使用者勾好之後，系統會依序排出準備、處理和出門丟的清單。</p></div>
+  <div class="rv"><h4>勾選要丟的東西</h4><h3>今天要丟什麼</h3><p>首頁只會問今天要丟什麼，使用者勾好之後系統就會依序排出準備、處理和出門丟的清單。</p></div>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-item.mp4" poster="images/tt-v-item.jpg" autoplay muted loop playsinline aria-label="品項步驟操作"></video></div></div>
   <div class="rv"><h4>照著步驟處理</h4><h3>丟之前要先做什麼</h3><p>每樣東西會列出丟之前要先做的處理，像是手搖杯要先倒掉飲料、撕膜抽吸管再沖一下。</p></div>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">02</span><h3>不知道垃圾車幾點會來、停在哪裡</h3></div>
-  <p class="sb rv">在臺北要自己等垃圾車，剛搬來的人常常不知道幾點、在哪裡丟，所以我們把時間和地點直接放進流程裡。</p>
+  <div class="sh rv"><span class="no">02</span><h3>不知道垃圾車幾點會來和停在哪裡</h3></div>
+  <p class="sb rv">在臺北要自己等垃圾車，剛搬來的人常常不知道幾點要去哪裡丟，所以我們把時間和地點直接放進流程裡。</p>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tt-v-setup.mp4" poster="images/tt-v-setup.jpg" autoplay muted loop playsinline aria-label="首次設定操作"></video></div></div>
-  <div class="rv"><h4>首次設定</h4><h3>選好家附近的垃圾車</h3><p>第一次打開時會定位一次，使用者選好家附近的垃圾車之後，首頁就會顯示下一班車的時間、地點和還剩多久。</p></div>
+  <div class="rv"><h4>首次設定</h4><h3>選好家附近的垃圾車</h3><p>第一次打開時會定位一次，使用者選好家附近的垃圾車之後首頁就會顯示下一班車的時間、地點和還剩多久。</p></div>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">03</span><h3>看不懂中文，也不太敢開口問人</h3></div>
+  <div class="sh rv"><span class="no">03</span><h3>看不懂中文也不太敢開口問人</h3></div>
   <p class="sb rv">規則和介面如果只有中文，外籍人士和新住民還是會卡住，到了垃圾車旁也可能不知道怎麼問清潔隊員。</p>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><img src="images/tt-vi.jpg" alt="雙語對照畫面"></div></div>
-  <div class="rv"><h4>雙語對照</h4><h3>中文大字搭配母語小字</h3><p>品名、步驟和分類這些關鍵字下方會用小字顯示第二種語言，不會改變原本的版面，總共支援 8 種語言。</p><div class="pain"><span>設計重點</span><em>使用者自己看母語，拿給清潔隊員時看中文，兩邊都看得懂</em></div></div>
+  <div class="rv"><h4>雙語對照</h4><h3>中文大字搭配母語小字</h3><p>品名、步驟和分類這些關鍵字下方會用小字顯示第二種語言而不會改變原本的版面，總共支援 8 種語言。</p><div class="pain"><span>設計重點</span><em>使用者自己看母語而清潔隊員看中文，兩邊都看得懂</em></div></div>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><img src="images/tt-talk.jpg" alt="現場溝通卡畫面"></div></div>
-  <div class="rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>到了垃圾車旁邊，使用者可以點選手上的東西或常用的句子，再直接把畫面拿給清潔隊員看。</p><div class="pain"><span>設計重點</span><em>不用開口也能確認要怎麼丟</em></div></div>
+  <div class="rv"><h4>現場溝通卡</h4><h3>不會說中文也能問</h3><p>到了垃圾車旁邊時，使用者可以點選手上的東西或常用的句子再把畫面拿給清潔隊員看。</p><div class="pain"><span>設計重點</span><em>不用開口也能確認要怎麼丟</em></div></div>
 </section>
 <section class="sec">
   <h2 class="rv"><i>System</i>設計規範</h2>
