@@ -74,7 +74,9 @@ body{background:#000;color:#e9ece6;font-family:"Roboto","Noto Sans TC",sans-seri
 .h2 small{font-size:.62em;opacity:.55;font-weight:400}
 .h2 small:before{content:"|";margin-right:14px;opacity:.6}
 .lead{font-size:clamp(19px,1.6vw,24px);line-height:1.75}
-.meta,.spec{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (max-width:760px){.meta,.spec{grid-template-columns:1fr!important}}
+.lead,.body17,.big{max-width:none!important}
+.meta,.big{max-width:none!important}
+.spec{grid-template-columns:repeat(3,minmax(0,1fr))!important}@media (max-width:760px){.meta,.spec{grid-template-columns:1fr!important}}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;font-size:15px;line-height:1.6}
 .meta dt{opacity:.5;margin-bottom:4px;font-size:13px}
 .split .pic{position:relative;overflow:hidden;background:#050DFF}
@@ -182,7 +184,7 @@ header{mix-blend-mode:normal;color:#14141a}
 /* section heading: blue tag + title */
 .h2{flex-direction:column;align-items:flex-start;gap:16px;border-bottom:0;padding-bottom:0;font-size:clamp(30px,3vw,48px);letter-spacing:-.02em}
 .h2 small{order:-1;opacity:1;font:500 15px/1 "Pixelify Sans",monospace;color:#fff;background:#0009FF;padding:7px 10px 6px;letter-spacing:.02em}
-.h2 small:before{content:"??  ";margin:0;opacity:1;white-space:pre}
+.h2 small:before{content:">  ";margin:0;opacity:1;white-space:pre}
 section.pad{position:relative}
 .lead{color:#14141a}
 .body17{opacity:1;color:#3b3b46;font-size:18px}
@@ -412,8 +414,8 @@ html,body{overflow-x:clip}
 <section class="pad"><div class="wrapw">
   <h2 class="h2 rv">心得與反思<small>Reflection</small></h2>
   <div class="refl" style="margin-top:20px">
-    <div class="rv"><i class="px">01</i><div><h3>不用每張都塞滿。</h3><p>一開始我每張都想放滿元素，後來發現只要細胞、框選、glitch 換不同比例出現，大家一樣認得出來，畫面反而比較乾淨。</p></div></div>
-    <div class="rv"><i class="px">02</i><div><h3>把規則寫清楚大家都會比較輕鬆。</h3><p>把顏色、字體、圖形要怎麼用整理清楚之後，其他夥伴就能自己延伸下去，不用每件事都來問我，合作起來順很多。</p></div></div>
+    <div class="rv"><i class="px">01</i><div><h3>如何將抽象議題轉譯為視覺語言</h3><p>AI 與人類的身份界線是一個抽象的議題，如何不只是做出科技感，也能夠讓每個視覺元素有存在的理由？這是我在製作時一直在思考的問題，我希望可以讓大家一眼就看出來我們的主題，同時也能夠保有視覺效果，這是我在這專案中感覺到比較困難、卻也覺得自己有努力克服成功的難題。</p></div></div>
+    <div class="rv"><i class="px">02</i><div><h3>從設計畫面轉向設計系統</h3><p>過去的視覺設計我都單人作業較多，比較著重於單一畫面的完整性，但在這次長期且多人協作的專案中，我逐漸理解一套好的視覺識別需要具備延展性與可理解性，我在這次的專案中建立視覺規範，讓團隊成員能保有各自的創作空間同時維持整體的一致性。</p></div></div>
   </div>
 </div></section>
 
