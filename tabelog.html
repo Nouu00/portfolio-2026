@@ -131,6 +131,7 @@ i,em{font-style:normal}
 .hmw p .ws.on{opacity:1}
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);padding:4vh var(--pad) 0}
 .step{padding:16vh var(--pad) 0}
+.step .sh.nn{display:block}
 .step .sh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,80px);align-items:end}
 .step .no{font-weight:400;font-size:clamp(44px,4.6vw,80px);line-height:.9;color:var(--blue);letter-spacing:-.04em}
 .step h3{font-size:clamp(28px,2.8vw,48px);font-weight:500;letter-spacing:-.035em;line-height:1.15}
@@ -379,7 +380,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="kicker">UI / UX · 再設計提案</div>
   <h1 class="ctitle"><span class="w"><span>Tabelog</span></span> <span class="w"><span>再設計</span></span></h1>
   <p class="tag rv">希望臺灣旅客可以照著自己的行程更方便地找到想吃的餐廳，也能和旅伴一起討論和訂位。</p>
-  <p class="outcome rv"><b>成果</b>這是我的個人提案，從 Tabelog 的營收結構去找切入點，設計從建立行程找順路的餐廳和旅伴討論，一直到訂位和吃完評價的流程。</p>
+  <p class="outcome rv"><b>成果</b>這是我的個人提案。我先從 Tabelog 的營收結構找切入點，再設計了一整段流程，從建立行程、找順路的餐廳、和旅伴討論，一直到訂位和吃完評價。</p>
   <dl class="meta rv">
     <div><dt>研究方法</dt><dd>網路二手資料、競品分析</dd></div>
     <div><dt>對象</dt><dd>多次赴日、自由行、與家人親族同行的臺灣旅客</dd></div>
@@ -409,13 +410,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Business</i>商業目標與切入點</h2>
   <div>
-    <p class="lead rv">Tabelog 的錢主要是餐廳付的，來自<span class="hl">付費刊登與線上訂位手續費</span>。</p>
+    <p class="lead rv">Tabelog 的收入主要是餐廳付的，包括<span class="hl">付費刊登和線上訂位的手續費</span>。</p>
     <ol class="list rv" style="margin-top:28px">
-      <li>刊登月費，付費方案才能開放線上訂位，方案越貴搜尋排序就越前面</li>
-      <li>訂位手續費，餐廳依人數付費，海外旅客另付每人 440 日圓（也是防放鳥的擔保）</li>
-      <li>2025/3 期營收約 335 億日圓、年增 20.2%，官方寫明成長原因是付費簽約店家數＋線上訂位人數增加</li>
+      <li>刊登月費，餐廳要付費才能開放線上訂位，方案越貴在搜尋結果就排得越前面</li>
+      <li>訂位手續費，餐廳依訂位人數付費，海外旅客每人另外付 440 日圓，也算是防止放鳥的擔保</li>
+      <li>2025/3 期的營收約 335 億日圓，比前一年多了 20.2%，官方說成長主要來自付費店家和線上訂位的人變多</li>
     </ol>
-    <p class="total rv"><span>→</span> 所以切入點是讓旅客更方便找到想吃的餐廳，進而帶動更多線上訂位</p>
+    <p class="total rv"><span>→</span> 所以我想從旅客找餐廳的過程切入，如果旅客更容易找到想吃的店，線上訂位可能也會跟著變多</p>
     <ol class="src rv">
       <li>資料來源 <a href="https://honichi.com/news/2025/05/30/kakakucom/" target="_blank" rel="noopener">訪日ラボ：カカクコム 2025 年 3 月期決算</a>、<a href="https://tabelog.com/tw/help" target="_blank" rel="noopener">Tabelog 常見問題（系統使用費）</a></li>
       <li>訪日人數與消費 <a href="https://www.mlit.go.jp/kankocho/content/001977928.pdf" target="_blank" rel="noopener">觀光廳：2025 年訪日外國人數（JNTO）</a>、<a href="https://www.mlit.go.jp/kankocho/content/001996087.pdf" target="_blank" rel="noopener">觀光廳：2026 年 1–3 月入境消費動向調查</a></li>
@@ -430,9 +431,9 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <div class="body">
     <h3 class="sub rv" style="margin-top:0">從數據看到的三個問題</h3>
     <div class="ev">
-      <div class="ev-row rv"><div class="ev-num"><b>77.4%</b><span>自由行</span><b>42%</b><span>去過日本 6 次以上</span></div><div class="ev-txt"><h3>行程是自己排的，餐廳要配合景點</h3><p>大部分人是自由行，很多人也去過好幾次，行程多半是自己排的。所以常常是先排好景點才找餐廳，還要自己確認順不順路、有沒有營業。</p></div></div>
-      <div class="ev-row rv"><div class="ev-num"><b>47.3%</b><span>與家人親族同行</span></div><div class="ev-txt"><h3>和家人去，要顧到每個人的需求</h3><p>和家人一起去的人很多，兒童椅、推車空間和飲食限制這些資訊常常要自己翻評論才找得到。</p></div></div>
-      <div class="ev-row rv"><div class="ev-num"><b>46.7%</b><span>從 YouTube 找資訊</span><b>44.5%</b><span>從社群找資訊</span></div><div class="ev-txt"><h3>看到就收藏，最後不知道挑哪間</h3><p>資訊大多從影片和社群來，看到喜歡的就先收藏，收藏了很多間之後要一間一間切換頁面比較，很難決定要吃哪間。</p></div></div>
+      <div class="ev-row rv"><div class="ev-num"><b>77.4%</b><span>自由行</span><b>42%</b><span>去過日本 6 次以上</span></div><div class="ev-txt"><h3>旅客大多會先排好行程，再找順路的餐廳</h3><p>大部分的臺灣旅客是自由行，很多人也去過日本好幾次，所以行程多半是自己排的。他們常常是先排好景點才開始找餐廳，還要自己確認順不順路和有沒有營業。</p></div></div>
+      <div class="ev-row rv"><div class="ev-num"><b>47.3%</b><span>與家人親族同行</span></div><div class="ev-txt"><h3>和家人一起去的時候，要顧到每個人的需求</h3><p>很多人是和家人一起去日本，但像兒童椅、推車空間和飲食限制這些資訊，常常要自己翻評論才找得到。</p></div></div>
+      <div class="ev-row rv"><div class="ev-num"><b>46.7%</b><span>從 YouTube 找資訊</span><b>44.5%</b><span>從社群找資訊</span></div><div class="ev-txt"><h3>看到喜歡的店就先收藏，最後反而不知道要挑哪間</h3><p>很多人是從影片和社群看到餐廳的，看到喜歡的就先收藏起來。但收藏太多間之後，要一間一間切換頁面比較，很難決定要吃哪間。</p></div></div>
     </div>
     <ol class="src rv"><li>資料來源 <a href="https://travel.udn.com/travel/story/9650/9536512" target="_blank" rel="noopener">聯合新聞網：台人赴日旅遊趨勢（整理自觀光廳與 JNTO 統計）</a></li></ol>
   </div>
@@ -445,12 +446,12 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="hmw">
   <small>DESIGN DIRECTION</small>
-  <p><span class="ws">從</span><span class="ws">旅</span><span class="ws">客</span><span class="ws">排</span><span class="ws">好</span><span class="ws">的</span><span class="ws">行</span><span class="ws">程</span><span class="ws">出</span><span class="ws">發</span><span class="ws">，</span><span class="ws">幫</span><span class="ws">他</span><span class="ws">們</span><span class="ws">找</span><span class="ws">到</span><span class="ws">順</span><span class="ws">路</span><span class="ws">又</span><span class="ws">適</span><span class="ws">合</span><span class="ws">全</span><span class="ws">家</span><span class="ws">的</span><span class="ws">餐</span><span class="ws">廳</span></p>
+  <p><span class="ws">我</span><span class="ws">想</span><span class="ws">從</span><span class="ws">旅</span><span class="ws">客</span><span class="ws">排</span><span class="ws">好</span><span class="ws">的</span><span class="ws">行</span><span class="ws">程</span><span class="ws">出</span><span class="ws">發</span><span class="ws">，</span><span class="ws">幫</span><span class="ws">他</span><span class="ws">們</span><span class="ws">找</span><span class="ws">到</span><span class="ws">順</span><span class="ws">路</span><span class="ws">又</span><span class="ws">適</span><span class="ws">合</span><span class="ws">全</span><span class="ws">家</span><span class="ws">的</span><span class="ws">餐</span><span class="ws">廳</span></p>
 </section>
 <div class="tri">
-  <div class="card rv"><h4>方向 1</h4><h3>帶入行程推薦順路餐廳</h3><p>依照前後的景點和用餐時間推薦，不用自己確認順不順路</p></div>
-  <div class="card rv"><h4>方向 2</h4><h3>同行需求集中呈現</h3><p>兒童椅、推車和飲食限制分成店家確認、評論提及和需要詢問</p></div>
-  <div class="card rv"><h4>方向 3</h4><h3>並排比較和共編清單</h3><p>候選餐廳可以並排比較，旅伴也能一起投票和留言</p></div>
+  <div class="card rv"><h4>方向 1</h4><h3>帶入行程，推薦順路的餐廳</h3><p>系統依照前後的景點和用餐時間推薦，旅客不用自己確認順不順路</p></div>
+  <div class="card rv"><h4>方向 2</h4><h3>把同行的需求整理在一起</h3><p>兒童椅、推車和飲食限制會標出是店家確認、評論提到，還是需要再問</p></div>
+  <div class="card rv"><h4>方向 3</h4><h3>並排比較，和旅伴一起編清單</h3><p>候選餐廳可以並排比較，旅伴也能一起投票和留言</p></div>
 </div>
 
 <section class="sec">
@@ -468,49 +469,49 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="step">
   <div class="sh rv"><span class="no">01</span><h3>從行程出發，找順路的餐廳</h3></div>
-  <p class="sb rv">對應第一個問題。先把排好的行程帶進來，再依照每一餐前後的景點推薦餐廳，不用自己一間間確認順不順路。</p>
+  <p class="sb rv">對應第一個問題。旅客可以先把排好的行程帶進來，系統再依照每一餐前後的景點推薦餐廳，這樣就不用自己一間間確認順不順路。</p>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-plan.mp4" poster="images/tb-v-plan.jpg" autoplay muted loop playsinline aria-label="建立行程操作"></video></div></div>
-  <div class="rv"><h4>建立行程</h4><h3>先把行程帶進來</h3><p>選好城市、日期和同行的人，再貼上排好的行程文字或匯入 Google Maps 清單，系統會自動拆成每天的景點，每天底下可以加一餐。</p></div>
+  <div class="rv"><h4>建立行程</h4><h3>先把行程帶進來</h3><p>旅客選好城市、日期和同行的人之後，可以貼上排好的行程文字或匯入 Google Maps 清單，系統會自動拆成每天的景點，每一天底下都可以再加一餐。</p></div>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-route.mp4" poster="images/tb-v-route.jpg" autoplay muted loop playsinline aria-label="找順路的餐廳操作"></video></div></div>
-  <div class="rv"><h4>找順路的餐廳</h4><h3>依前後景點推薦</h3><p>在用餐時段裡依照前後的景點和營業時間推薦餐廳，勾選想去的就加入候選。</p></div>
+  <div class="rv"><h4>找順路的餐廳</h4><h3>依照前後的景點推薦餐廳</h3><p>在每個用餐時段，系統會依照前後的景點和營業時間推薦餐廳，旅客勾選想去的就會加入候選。</p></div>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><img src="images/tb-move.jpg" alt="移動時間篩選"></div></div>
-  <div class="rv"><h4>移動時間篩選</h4><h3>用移動時間篩掉太遠的店</h3><p>可以切換步行、電車或計程車，選 5／10／15 分鐘內，也能勾選順路前往下一站。</p></div>
+  <div class="rv"><h4>移動時間篩選</h4><h3>用移動時間篩掉太遠的店</h3><p>旅客可以切換步行、電車或計程車，選擇 5、10 或 15 分鐘內能到的店，也可以只看順路前往下一站的店。</p></div>
 </section>
 <section class="step">
   <div class="sh rv"><span class="no">02</span><h3>和旅伴一起比較和決定</h3></div>
-  <p class="sb rv">對應第二和第三個問題。收藏的候選可以並排比較，兒童椅這類同行需求也標出是店家確認還是評論提到的，旅伴可以一起投票和留言。</p>
+  <p class="sb rv">對應第二和第三個問題。收藏的候選餐廳可以並排比較，兒童椅這類同行的需求也會標出是店家確認還是評論提到的，旅伴也可以一起投票和留言。</p>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-decide.mp4" poster="images/tb-v-decide.jpg" autoplay muted loop playsinline aria-label="比較並決定餐廳操作"></video></div></div>
-  <div class="rv"><h4>並排比較</h4><h3>候選餐廳放在一起比</h3><p>左右滑動就能並排看評分、價位、營業時間和交通，兒童椅等資訊分成店家確認、評論提及和需要詢問，決定好就放回行程裡。</p></div>
+  <div class="rv"><h4>並排比較</h4><h3>把候選餐廳放在一起比較</h3><p>左右滑動就能並排看評分、價位、營業時間和交通。兒童椅這類資訊會分成店家確認、評論提到和需要再問，決定好之後就可以放回行程裡。</p></div>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><img src="images/tb-comment.jpg" alt="和旅伴留言"></div></div>
-  <div class="rv"><h4>和旅伴留言</h4><h3>清單可以一起編輯和討論</h3><p>旅伴可以投我想去、寫共同筆記，也能直接在候選餐廳下面留言和 @ 標記。</p></div>
+  <div class="rv"><h4>和旅伴留言</h4><h3>清單可以一起編輯和討論</h3><p>旅伴可以按「我想去」投票和寫共同筆記，也可以直接在候選餐廳下面留言和 @ 標記。</p></div>
 </section>
 <section class="step">
-  <div class="sh rv"><span class="no">03</span><h3>把需求一路帶到用餐現場</h3></div>
-  <p class="sb rv">訂好之後的提醒和到店也接在同一個行程裡，同行的需求不用再重新說一次。</p>
+  <div class="sh rv"><span class="no">03</span><h3>把同行的需求一路帶到餐廳</h3></div>
+  <p class="sb rv">訂好餐廳之後，出發提醒和到店也都接在同一個行程裡，同行的需求不用再重新說一次。</p>
 </section>
 <section class="screen r">
   <div class="fig ph"><div class="phone"><video class="vio" src="images/tb-v-go.mp4" poster="images/tb-v-go.jpg" autoplay muted loop playsinline aria-label="出發到吃完操作"></video></div></div>
-  <div class="rv"><h4>出發到吃完</h4><h3>提醒、到店和評價</h3><p>快到用餐時間會推播提醒出發，到了店家會顯示給店員看的日文訊息，吃完評價後再推薦順路的下一站。</p></div>
+  <div class="rv"><h4>出發到吃完</h4><h3>提醒、到店和評價</h3><p>快到用餐時間時，App 會推播提醒出發。到了店家會顯示給店員看的日文訊息，吃完評價之後也會推薦順路的下一站。</p></div>
 </section>
 <section class="screen">
   <div class="fig ph"><div class="phone"><img src="images/tb-arrive.jpg" alt="到達店家"></div></div>
-  <div class="rv"><h4>到達店家</h4><h3>給店員看的日文訊息</h3><p>到了店家會顯示預約內容，並自動產生給店員看的日文句子，例如需要一張兒童椅。</p></div>
+  <div class="rv"><h4>到達店家</h4><h3>給店員看的日文訊息</h3><p>到了店家後，畫面會顯示預約內容，也會自動產生給店員看的日文句子，例如需要一張兒童椅。</p></div>
 </section>
 <section class="sec">
   <h2 class="rv"><i>Next</i>成果與下一步</h2>
   <div class="body">
     <h3 class="sub rv" style="margin-top:0">成果</h3>
-    <p class="rv">從 Tabelog 的營收結構推出切入點，把找餐廳這件事接回旅客自己的行程，設計了從建立行程、找順路的餐廳、和旅伴一起決定，到出發提醒和吃完評價的完整流程，希望讓旅客更容易訂到想吃的店，也帶動更多線上訂位。</p>
+    <p class="rv">我從 Tabelog 的營收結構找到切入點，把找餐廳這件事接回旅客自己的行程。我設計了從建立行程、找順路的餐廳、和旅伴一起決定，到出發提醒和吃完評價的流程，希望讓旅客更容易訂到想吃的店，也可能帶動更多線上訂位。</p>
     <h3 class="sub rv">下一步</h3>
     <p class="rv">這個提案目前只有用網路上的二手資料和競品分析去推，還沒有找真的使用者驗證過。之後希望可以訪談幾位常去日本自由行而且會和家人一起去的旅客，確認從行程出發找餐廳是不是大家真的需要的，再用 prototype 測試比較和共編功能是不是真的比較省事。</p>
   </div>
@@ -519,8 +520,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Reflection</i>心得與反思</h2>
   <div class="refl">
-    <div class="rv"><h3>先看懂產品怎麼賺錢</h3><p>這次試著從 Tabelog 的營收結構往回推，因為它的成長主要來自付費店家和線上訂位，所以設計上可以讓旅客更容易找到並訂到餐廳。比起只從使用者的痛點出發，這樣找到的切入點可能對使用者和公司都比較有意義。</p></div>
-    <div class="rv"><h3>把流程想完整</h3><p>我發現找餐廳不只是在看搜尋結果的那一下，所以試著把整段旅程拉長來看，從排行程和旅伴討論到出發提醒和吃完評價，希望每一步都能接回下一餐。</p></div>
+    <div class="rv"><h3>先看懂產品怎麼賺錢</h3><p>這次我試著從 Tabelog 的營收結構往回推。因為它的成長主要來自付費店家和線上訂位，所以我想如果能讓旅客更容易找到並訂到餐廳，對使用者和公司可能都會有幫助。比起只從使用者的痛點出發，我覺得這樣找到的切入點會比較有意義。</p></div>
+    <div class="rv"><h3>把流程想完整</h3><p>我發現找餐廳不只是看搜尋結果的那一下，所以這次試著把整段旅程拉長來看，從排行程、和旅伴討論，到出發提醒和吃完評價，希望每一步都能接到下一餐。</p></div>
   </div>
 </section>
 
