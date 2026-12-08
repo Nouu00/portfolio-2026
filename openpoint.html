@@ -556,11 +556,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .opsum div{display:flex;gap:14px;align-items:center}
 .opsum em{font-style:normal;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;background:rgba(33,80,232,.12);color:var(--blue)}
 .opsum em.r{background:rgba(208,83,61,.12);color:#d0533d}
-.opit3{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;margin-top:24px}
+.opit3{display:grid;grid-template-columns:minmax(0,54%) minmax(0,1fr);gap:40px;align-items:start;margin-top:72px}
+.opit3 h3{margin:0 0 24px!important}
+.opit3 .pic{justify-self:end;padding-top:0}
 .opit3 h5{font-size:16px;font-weight:600;margin-top:24px}
-.opit3 h5:first-child{margin-top:0}
+.opit3 h3+h5{margin-top:0}
 .opit3 h5.r{color:#d0533d}.opit3 h5.b{color:var(--blue)}
-.opit3 img{width:460px;max-width:100%;height:auto}
+.opit3 img{display:block;width:460px;max-width:100%;height:auto}
 .opstate{margin-top:28px;font-size:24px;line-height:1.6}
 .opval{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
 .opval h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
@@ -665,19 +667,19 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <p class="lead rv">招募 4 位使用 OPENPOINT 超過 3 年、每週使用 3–5 次以上的高頻用戶，驗證新版設計是否能提升核心功能的可發現性與操作流暢度，其中有兩條路徑經測試後發現需要調整。</p>
   <div class="opsum rv"><div><em>順利完成</em>使用點數兌換票券、出示會員條碼、使用票券兌換商品</div><div><em class="r">需調整</em>付款碼結帳並兌換、品牌館</div></div>
 
-  <h3 class="rv">付款更流暢但不易發現支付方式的切換</h3>
   <div class="opit3 rv"><div>
+    <h3>付款更流暢但不易發現支付方式的切換</h3>
     <h5>研究問題</h5><p>將付款方式切換功能整合於付款碼頁面中，是否能降低使用者切換付款方式的操作成本？將商品兌換券整合至付款碼頁面中，是否能幫助使用者更流暢地完成「付款＋票券兌換」流程？</p>
     <h5 class="b">測試回饋</h5><p>使用者認為原先付款方式切換區塊不夠明顯，標題與內文層級相近。將票券整合至付款頁面後，使用者可直接完成票券兌換，提升流程流暢度與票券曝光度。</p>
     <h5 class="b">調整</h5><p>透過強化資訊層級與介面區隔，提升支付方式切換的辨識度。</p>
-  </div><img src="images/op3-it-pay.png" alt="付款碼調整前後"></div>
+  </div><div class="pic"><img src="images/op3-it-pay.png" alt="付款碼調整前後"></div></div>
 
-  <h3 class="rv">使用者更傾向以商品需求瀏覽品牌館</h3>
   <div class="opit3 rv"><div>
+    <h3>使用者更傾向以商品需求瀏覽品牌館</h3>
     <h5>研究問題</h5><p>使用者是否能理解品牌館的功能定位，並觀察品牌內容的呈現方式是否能提升瀏覽與點擊意願？</p>
     <h5 class="b">測試回饋</h5><p>部分使用者不太理解品牌館的用途與定位，也較少主動進入瀏覽。目前以品牌分類的架構，讓使用者需先了解品牌才能找到商品，增加了搜尋的成本。</p>
     <h5 class="b">調整</h5><p>新增以商品種類為主的分類方式，幫助使用者更好地瀏覽與探索商品。</p>
-  </div><img src="images/op3-it-brand.png" alt="品牌館調整前後"></div>
+  </div><div class="pic"><img src="images/op3-it-brand.png" alt="品牌館調整前後"></div></div>
 </section>
 
 <section class="opsec op3">
