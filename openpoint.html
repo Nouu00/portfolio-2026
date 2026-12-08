@@ -566,7 +566,13 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .opval h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
 .opval h4 img{width:22px;height:22px;object-fit:contain}
 .opval p{margin-top:6px}
+.chero .ctitle{font-size:clamp(40px,4.2vw,60px)!important;letter-spacing:-.02em;line-height:1.15}
+.chero .tag{margin-top:10px;font-size:clamp(26px,2.8vw,42px);font-weight:600;line-height:1.35}
+.chero .meta{display:flex;gap:0 56px}
+.chero .meta div{flex:1 1 auto}
+.chero .meta dd{white-space:nowrap}
 @media (max-width:900px){
+ .chero .meta{flex-wrap:wrap;gap:22px 24px}.chero .meta dd{white-space:normal}
  .opm,.opf,.opst,.opval,.opit3{grid-template-columns:1fr}
  .optype{grid-template-columns:repeat(3,minmax(0,1fr))}
  .opsw{grid-template-columns:repeat(6,minmax(0,1fr))}.opsw span{grid-column:1/-1}
@@ -575,7 +581,6 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 </style>
 
 <section class="chero" id="top">
-  <div class="kicker">UI / UX · 課程專案</div>
   <h1 class="ctitle"><span class="w"><span>OPENPOINT</span></span> <span class="w"><span>Redesign</span></span></h1>
   <p class="tag rv">讓每一次消費，都能更輕鬆兌換價值！</p>
   <p class="outcome rv"><b>成果</b>重整資訊架構，並整合點數、票券與支付流程，讓使用者更快完成兌換與結帳、提升點數兌換率與票券使用率，同時保留品牌曝光效益</p>
