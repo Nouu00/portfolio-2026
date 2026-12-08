@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+body[data-s=op] #op,body[data-s=tt] #tt,body[data-s=tb] #tb{display:block}
+.ph{position:absolute;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2c2d33,#111216);box-shadow:0 2px 0 1px rgba(255,255,255,.1) inset,0 60px 90px -40px rgba(0,0,0,.45)}
+.ph .s{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#fff;position:relative}
+.ph .s img{position:absolute;left:0;top:0;width:100%}
+/* OP single calm phone */
+#op{background:#e6f1ea}
+#op .orb{position:absolute;left:50%;top:50%;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f7fbf8,#cfe6d7 70%);animation:orb 10s ease-in-out infinite}
+@keyframes orb{50%{transform:scale(1.05)}}
+#op .ph{width:340px;height:736px;left:50%;top:50%;margin:-368px 0 0 -170px;animation:fl 10s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+#op .ph .s img.h{animation:ops 10s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes ops{0%,10%{transform:none}42%,52%{transform:translateY(-49%)}80%,100%{transform:none}}
+#op .ph .s img.p{opacity:0;animation:opx 10s ease-in-out infinite}
+@keyframes opx{0%,82%{opacity:0}88%,96%{opacity:1}100%{opacity:0}}
+/* TT big tilted phone */
+#tt{background:radial-gradient(110% 90% at 70% 30%,#eef8f9,#cfe8ec)}
+#tt .ph{width:470px;height:1018px;left:50%;top:50%;transform:translate(-38%,-34%) rotate(-24deg)}
+#tt .ph .s img{animation:sc 10s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes sc{0%,12%{transform:none}50%,62%{transform:translateY(-57%)}100%{transform:none}}
+#tt .ph2{width:330px;height:715px;left:6%;top:46%;transform:rotate(-24deg);opacity:.95}
+#tt .ph2 .s img{animation:none}
+/* TB crossing pair */
+#tb{background:radial-gradient(120% 100% at 50% 50%,#fff5e8,#f6dfc2)}
+#tb .ph{width:370px;height:805px}
+#tb .a{left:50%;top:50%;transform:translate(-122%,-40%) rotate(26deg);animation:swa 8s ease-in-out infinite}
+#tb .b{left:50%;top:50%;transform:translate(22%,-60%) rotate(-26deg);animation:swb 8s ease-in-out infinite}
+@keyframes swa{50%{transform:translate(-120%,-43%) rotate(24deg)}}
+@keyframes swb{50%{transform:translate(20%,-57%) rotate(-24deg)}}
+#tb .s img.x{opacity:0;animation:xf 8s ease-in-out infinite}
+@keyframes xf{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+</style></head><body>
+<div class="scene" id="op"><div class="orb"></div><div class="ph"><div class="s"><img class="h" src="images/op2-home.png"><img class="p" src="images/op2-pay.png"></div></div></div>
+<div class="scene" id="tt">
+  <div class="ph ph2"><div class="s"><img src="images/tt-home2x.png"></div></div>
+  <div class="ph"><div class="s"><img src="images/tt-item-long.png"></div></div>
+</div>
+<div class="scene" id="tb">
+  <div class="ph a"><div class="s"><img src="images/tb-route.jpg"><img class="x" src="images/tb-paste.jpg"></div></div>
+  <div class="ph b"><div class="s"><img src="images/tb-compare.jpg"><img class="x" src="images/tb-comment.jpg"></div></div>
+</div>
+<script>document.body.dataset.s=location.hash.slice(1)||'op';</script>
+</body></html>
