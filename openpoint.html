@@ -378,7 +378,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <style>
 .opsec{padding:14vh var(--pad) 0;max-width:1180px;margin:0 auto}
-.ophd{display:flex;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ophd{display:flex;align-items:baseline;gap:18px}
 .ophd .no{font-size:clamp(30px,2.8vw,42px);font-weight:500;color:var(--blue);letter-spacing:-.02em;line-height:1}
 .ophd h2{font-size:clamp(28px,2.6vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.2}
 .opsub{margin-top:18px;font-size:var(--fs-b);line-height:1.8}
@@ -509,17 +509,17 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <style>
 .op3 p,.op3 li{font-size:16px;line-height:1.8}
-.op3 .lead{margin-top:20px;font-size:16px;line-height:1.8}
+.op3 .lead{margin-top:32px;font-size:16px;line-height:1.8}
 .op3 h3{font-size:21px;font-weight:600;line-height:1.45;margin:72px 0 10px}
 .op3 h3+p{margin-top:0}
 .op3 .img{margin-top:28px}
 .op3 .img img{display:block;max-width:100%;height:auto}
 .opq{margin-top:28px;padding:22px 26px;border-radius:16px;background:#e8eefd;font-size:19px;line-height:1.7;font-weight:500}
-.opm{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+.opm{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px}
 .opm b{display:block;font-size:36px;font-weight:500;color:var(--blue);line-height:1.2}
 .opm h4{font-size:17px;font-weight:600;margin-top:6px}
 .opm p{margin-top:4px}
-.opf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.opf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:88px}
 .opf h4{font-size:21px;font-weight:600}
 .opf .st{display:flex;align-items:baseline;gap:10px;margin-top:12px;flex-wrap:wrap}
 .opf .st b{font-size:36px;font-weight:500;color:var(--blue);line-height:1.2}
@@ -527,8 +527,8 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .opf .bub:after{content:"";position:absolute;left:22px;bottom:-9px;border:9px solid transparent;border-top-color:#e8eefd;border-bottom:0}
 .opf img{display:block;width:min(240px,80%);height:auto;margin:28px auto 0}
 .ophmw{margin-top:14vh;text-align:center}
-.ophmw small{display:block;color:var(--blue);font-size:16px;font-weight:600}
-.ophmw p{margin:10px auto 0;max-width:30em;font-size:21px;font-weight:600;line-height:1.6}
+.ophmw small{display:block;color:var(--blue);font-size:clamp(18px,1.6vw,22px);font-weight:600}
+.ophmw p{margin:14px auto 0;max-width:none;font-size:clamp(22px,2.4vw,34px);font-weight:600;line-height:1.5}
 .opst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
 .opst > div{background:#fff;border-radius:20px;padding:28px 30px;box-shadow:0 10px 30px rgba(33,80,232,.06)}
 .opst b{color:var(--blue);font-size:21px;font-weight:600;margin-right:10px}
@@ -542,7 +542,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 .opsw{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:12px;align-items:center;margin-top:16px}
 .opsw span{font-weight:500}
 .opsw div i{display:block;height:56px;border-radius:12px;border:1px solid #e5e7ea}
-.opsw div small{display:block;margin-top:6px;font-size:14px}
+.opsw div small{display:block;margin-top:6px;font-size:12px;color:#848484}
 .opds h4{font-size:16px;font-weight:500;margin-top:36px}
 .opds .icons img{width:100%;max-width:954px;height:auto;margin-top:12px}
 .opfont{display:flex;align-items:center;gap:20px;margin-top:36px}
@@ -614,7 +614,7 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
     <div class="rv"><h4>支付流程動線不佳</h4><div class="st"><b>13.4%</b><span>的人覺得結帳或付款不順暢</span></div><div class="bub">「支付方式太多，每次都要切來切去」</div><img src="images/op3-f-pay.png" alt="原本的支付管理"></div>
     <div class="rv"><h4>點數兌換不易</h4><div class="st"><b>10.3%</b><span>的人覺得點數兌換困難</span></div><div class="bub">「希望系統推薦我最常兌換的東西」</div><img src="images/op3-f-points.png" alt="原本的點數兌換"></div>
   </div>
-  <div class="ophmw rv"><small>How might we</small><p>我們如何降低資訊密度與操作複雜度，並整合點數機制、票券使用與支付流程，讓使用者能快速且順暢的完成目標任務？</p></div>
+  <div class="ophmw rv"><small>How might we</small><p>我們如何降低資訊密度與操作複雜度，<br>並整合點數機制、票券使用與支付流程，<br>讓使用者能快速且順暢的完成目標任務？</p></div>
 </section>
 
 <section class="opsec op3">
@@ -666,14 +666,14 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
   <h3 class="rv">付款更流暢但不易發現支付方式的切換</h3>
   <div class="opit3 rv"><div>
     <h5>研究問題</h5><p>將付款方式切換功能整合於付款碼頁面中，是否能降低使用者切換付款方式的操作成本？將商品兌換券整合至付款碼頁面中，是否能幫助使用者更流暢地完成「付款＋票券兌換」流程？</p>
-    <h5 class="r">測試回饋</h5><p>使用者認為原先付款方式切換區塊不夠明顯，標題與內文層級相近。將票券整合至付款頁面後，使用者可直接完成票券兌換，提升流程流暢度與票券曝光度。</p>
+    <h5 class="b">測試回饋</h5><p>使用者認為原先付款方式切換區塊不夠明顯，標題與內文層級相近。將票券整合至付款頁面後，使用者可直接完成票券兌換，提升流程流暢度與票券曝光度。</p>
     <h5 class="b">調整</h5><p>透過強化資訊層級與介面區隔，提升支付方式切換的辨識度。</p>
   </div><img src="images/op3-it-pay.png" alt="付款碼調整前後"></div>
 
   <h3 class="rv">使用者更傾向以商品需求瀏覽品牌館</h3>
   <div class="opit3 rv"><div>
     <h5>研究問題</h5><p>使用者是否能理解品牌館的功能定位，並觀察品牌內容的呈現方式是否能提升瀏覽與點擊意願？</p>
-    <h5 class="r">測試回饋</h5><p>部分使用者不太理解品牌館的用途與定位，也較少主動進入瀏覽。目前以品牌分類的架構，讓使用者需先了解品牌才能找到商品，增加了搜尋的成本。</p>
+    <h5 class="b">測試回饋</h5><p>部分使用者不太理解品牌館的用途與定位，也較少主動進入瀏覽。目前以品牌分類的架構，讓使用者需先了解品牌才能找到商品，增加了搜尋的成本。</p>
     <h5 class="b">調整</h5><p>新增以商品種類為主的分類方式，幫助使用者更好地瀏覽與探索商品。</p>
   </div><img src="images/op3-it-brand.png" alt="品牌館調整前後"></div>
 </section>
