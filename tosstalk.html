@@ -586,11 +586,11 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
  .op3 .img{overflow-x:auto}.op3 .img img{max-width:none;width:900px}
 }
 </style>
-
+<style>.opf.two{grid-template-columns:repeat(2,minmax(0,1fr))}</style>
 <section class="chero" id="top">
   <h1 class="ctitle"><span class="w"><span>丟丟</span></span> <span class="w"><span>TossTalk</span></span></h1>
   <p class="tag rv">和 AI 一起在兩天內做出來的垃圾分類微服務</p>
-  <p class="outcome rv"><b>成果</b>我們在兩天內做出可以在臺北通實機操作的微服務，讓看不懂中文的人也能自己弄懂垃圾要怎麼丟，最後入圍了決賽。</p>
+  <p class="outcome rv"><b>成果</b>我們在兩天內做出可以在臺北通實機操作的微服務，讓剛搬到臺北的新住民也能自己弄懂垃圾要怎麼丟，最後成功入圍決賽！</p>
   <dl class="meta rv">
     <div><dt>執行時間</dt><dd>2026.11.7–11.8</dd></div>
     <div><dt>團隊</dt><dd>4 人</dd></div>
@@ -603,59 +603,67 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 
 <section class="opsec op3">
   <div class="ophd rv"><span class="no">01</span><h2>專案背景</h2></div>
-  <p class="lead rv">臺北的垃圾分類規則分得很細，名詞也有點抽象（像是立體類和平面類），就算看得懂中文也不一定知道手上的東西要怎麼丟。我們從黑客松的競賽主題「看不懂｜理解限制」出發，為剛到臺北的外籍人士和新住民在臺北通裡做了垃圾分類微服務丟丟。</p>
-  <div class="opq rv">這次我們只有兩天的時間，所以介面大多是和 AI 一起實作出來的。我想記錄和 AI 一起做介面時遇到了哪些困難，以及我是怎麼應對的。</div>
+  <p class="lead rv">這次我們從黑客松的競賽主題「看不懂｜理解限制」出發，在發散的討論中我們想到了臺北市的垃圾很難丟，不只垃圾分類規則分得很細，名詞也有點抽象（像是立體類和平面類），就算看得懂中文也不一定知道手上的東西要怎麼丟，於是我們就想到，我們可以為剛到臺北的外籍人士和新住民在臺北通裡做垃圾分類微服務。</p>
+  <div class="opq rv">我該如何利用這兩天與 AI 實作出可以實際操作，並且在競賽中脫穎而出的微服務？</div>
 </section>
 
 <section class="opsec op3">
-  <div class="ophd rv"><span class="no">02</span><h2>和 AI 一起實作</h2></div>
-  <p class="lead rv">AI 可以很快的產出設計系統和一個個介面，加快了許多我們過去實作要花的時間，也讓我們有更多時間可以構思和做決策。但做到後來我也發現 AI 做的介面有一些問題。</p>
-  <div class="opm rv">
-    <div><b>2 天</b><h4>從發想到實機操作</h4><p>設計系統、介面和功能都在黑客松的兩天內完成</p></div>
-    <div><b>5 版</b><h4>和 AI 一起修改的介面</h4><p>在 Figma 裡從第一版一路改到現在的版本</p></div>
-  </div>
+  <div class="ophd rv"><span class="no">02</span><h2>AI 給的第一版</h2></div>
+  <p class="lead rv">AI 可以很快的產出設計系統和許多介面，一下就做出了一個看起來很完整的第一版。不過它假設使用者想要學會整套垃圾分類的規則，所以做了養成、圖鑑和教學，但是我們認為新住民不會想學習怎麼丟垃圾，他們更在意如何將家裡的垃圾清掉，因此我以這個為概念去發想接下來的改動方向。</p>
   <div class="opf">
-    <div class="rv"><h4>標題口語而且字太多</h4><p style="margin-top:10px">AI 做出來的標題常常很口語，說明的字也很多。我覺得它可能沒辦法理解人在介面上看不了這麼多字。</p><img src="images/tt3-f-text.png" alt="AI 做的今天怎麼丟頁面"></div>
-    <div class="rv"><h4>一個教學就有五個頁面</h4><p style="margin-top:10px">第一次倒垃圾的新手教學 AI 做了五個頁面，每一頁只講一件事，使用者要一直按下一步才能看完。</p><img src="images/tt3-f-tutorial.png" alt="AI 做的新手教學"></div>
-    <div class="rv"><h4>流程貼不近真實的生活</h4><p style="margin-top:10px">臺北人倒垃圾不會只想知道一個時段就立刻選定，我們一定會修改或拖延倒垃圾的時間。但 AI 做的流程選好一個垃圾車時段就結束了，我們實作出來的版本也有這個問題。</p><img src="images/tt3-f-time.png" alt="AI 做的推薦時段"></div>
+    <div class="rv"><h4>寵物養成當主角</h4><p style="margin-top:10px">AI 做的第一版以寵物養成為主角，丟垃圾可以拿到果實餵寵物，並且可以在首頁進入圖鑑與每日問答學習倒垃圾的知識。</p><img src="images/tt3-f-pet.png" alt="AI 做的寵物首頁"></div>
+    <div class="rv"><h4>五頁的新手教學</h4><p style="margin-top:10px">第一次倒垃圾的教學有五個頁面，使用者要點五下才能進入首頁，標題和說明也寫得很口語。</p><img src="images/tt3-f-tutorial.png" alt="AI 做的新手教學"></div>
+    <div class="rv"><h4>推薦一個時段就結束</h4><p style="margin-top:10px">臺北人倒垃圾常常會改時間或拖到晚一點，但 AI 預設使用者會選好一個垃圾車時段。</p><img src="images/tt3-f-time.png" alt="AI 做的推薦時段"></div>
   </div>
-  <div class="ophmw rv"><small>How might we</small><p>如何讓 AI 快速做出來的介面，<br>也能貼近使用者真實的使用情境？</p></div>
+  <div class="ophmw rv"><small>How might we</small><p>如何讓剛到臺北的人不用先學會規則，<br>也能處理好手上要丟的東西？</p></div>
 </section>
 
 <section class="opsec op3">
-  <div class="ophd rv"><span class="no">03</span><h2>我的調整</h2></div>
-  <p class="lead rv">我把這三個問題拆開來調整，最後整理成改版說明交給組員開發：</p>
+  <div class="ophd rv"><span class="no">03</span><h2>我們的改動</h2></div>
+  <p class="lead rv">我從 AI 的第一版裡做了三個決定，最後整理成改版說明交給組員開發：</p>
   <div class="opst">
-    <div class="rv"><b>01</b><h4>精簡標題與文字</h4><p>把口語的標題改成一般介面的寫法，說明只留下做決定需要的資訊</p></div>
-    <div class="rv"><b>02</b><h4>把教學縮成兩頁</h4><p>五頁的新手教學整理成專用垃圾袋和回收規則兩頁</p></div>
-    <div class="rv"><b>03</b><h4>讓使用者自己選時間</h4><p>可以換日期和時段，也能收藏常去的地點並提前提醒</p></div>
+    <div class="rv"><b>01</b><h4>從學會規則改成處理垃圾</h4><p>拿掉養成和圖鑑，首頁只問今天要丟什麼，讓使用者勾選自己要丟的東西</p></div>
+    <div class="rv"><b>02</b><h4>把太長的流程縮短</h4><p>教學從五頁縮成兩頁，拍完照也不用先答題才能看怎麼丟</p></div>
+    <div class="rv"><b>03</b><h4>讓丟的時間配合生活</h4><p>可以換日期和時段，也能收藏常去的地點</p></div>
   </div>
 
   <div class="opit3 rv"><div>
-    <h3>把標題和說明改得更精簡</h3>
-    <h5>AI 的做法</h5><p>AI 做的「今天怎麼丟」頁面標題很口語，每一區都有一段說明文字，一次要讀的東西很多。</p>
-    <h5 class="b">我的調整</h5><p>標題改成一般介面的寫法，清單依照平面類和立體類排好，每一樣東西只留下一句處理方式。</p>
-  </div><div class="pic"><img src="images/tt3-it-text.png" alt="今天怎麼丟調整前後"></div></div>
-
+    <h3>從學會規則改成處理手上這件</h3>
+    <h5>AI 的做法</h5><p>AI 的第一版以寵物養成為主角，還有圖鑑、每日問答和五頁教學，假設使用者想學會丟垃圾的規定。</p>
+    <h5 class="b">我的決定</h5><p>我拿掉養成和圖鑑，首頁只問今天要丟什麼，勾好之後依序排出處理方式，標題也改成一般介面的寫法。</p>
+  </div><div class="pic"><img src="images/tt3-it-home.png" alt="首頁調整前後"></div></div>
   <div class="opit3 rv"><div>
     <h3>把五頁教學縮成兩頁</h3>
-    <h5>AI 的做法</h5><p>AI 把新手教學拆成五頁，每一頁只講一件事，但使用者其實只需要知道要買什麼袋子和哪天收什麼。</p>
-    <h5 class="b">我的調整</h5><p>我把教學整理成兩頁，第一頁講專用垃圾袋，第二頁講回收規則和每天收的種類。</p>
+    <h5>AI 的做法</h5><p>AI 把第一次倒垃圾的教學拆成五頁，每一頁只講一件事，使用者要一直按下一步才能看完。</p>
+    <h5 class="b">我的決定</h5><p>我把教學整理成兩頁，第一頁講專用垃圾袋，第二頁講回收規則和每天收的種類。</p>
   </div><div class="pic"><img src="images/tt3-it-tutorial.png" alt="新手教學調整前後"></div></div>
-
   <div class="opit3 rv"><div>
-    <h3>讓使用者自己決定什麼時候丟</h3>
+    <h3>拍完照直接告訴怎麼丟</h3>
+    <h5>AI 的做法</h5><p>AI 在拍照辨識後的結果頁加了小測驗，使用者要先回答杯子要交給誰，答對才拿到獎勵，再按查看怎麼丟到下一頁。</p>
+    <h5 class="b">我的決定</h5><p>我拿掉測驗，結果頁直接告訴使用者要交給哪一台車、丟之前怎麼處理和下一班車的時間。</p>
+  </div><div class="pic"><img src="images/tt3-it-quiz.png" alt="結果頁調整前後"></div></div>
+  <div class="opit3 rv"><div>
+    <h3>讓丟垃圾的時間配合生活</h3>
     <h5>AI 的做法</h5><p>AI 的流程會推薦一個時段讓使用者選好就結束，但我們實際倒垃圾時常常會改時間或拖到晚一點。</p>
-    <h5 class="b">我的調整</h5><p>新增選丟垃圾時間的頁面，可以換日期和時段，也能收藏常去的地點並設定提前幾分鐘提醒。</p>
+    <h5 class="b">我的決定</h5><p>新增選丟垃圾時間的頁面，可以換日期和時段，也能收藏常去的地點並設定提前幾分鐘提醒。</p>
   </div><div class="pic"><img src="images/tt3-it-time.png" alt="選丟垃圾時間調整前後"></div></div>
 </section>
 
 <section class="opsec op3">
-  <div class="ophd rv"><span class="no">04</span><h2>成果</h2></div>
+  <div class="ophd rv"><span class="no">04</span><h2>產品亮點</h2></div>
+  <p class="lead rv">除了這幾個決定，丟丟也有幾個為看不懂中文的人設計的功能：</p>
+  <div class="opf two">
+    <div class="rv"><h4>雙語對照</h4><p style="margin-top:10px">品名、步驟和分類下方會用小字顯示母語，總共支援 8 種語言。使用者自己看母語，清潔隊員看中文。</p><img src="images/tt3-h-vi.png" alt="越南文的分類結果"></div>
+    <div class="rv"><h4>垃圾車的時間與地點</h4><p style="margin-top:10px">地圖上直接顯示附近垃圾車的停靠點和時間，不用再去查清潔隊的路線表。</p><img src="images/tt3-h-map.png" alt="附近垃圾車地圖"></div>
+  </div>
+</section>
+
+<section class="opsec op3">
+  <div class="ophd rv"><span class="no">05</span><h2>成果</h2></div>
   <p class="opstate rv">我們在兩天內做出可以在臺北通實機操作的丟丟，讓看不懂中文的人也能自己弄懂垃圾要怎麼丟，最後入圍了決賽。</p>
   <div class="opval">
     <div class="rv"><h4>8 種語言</h4><p>介面支援 8 種語言，也可以同時顯示中文和母語</p></div>
-    <div class="rv"><h4>84 條規則</h4><p>垃圾分類的規則逐條核對後才上線</p></div>
+    <div class="rv"><h4>84 條規則</h4><p>核對臺北市的垃圾分類規定，依照政府規範來指引使用者</p></div>
     <div class="rv"><h4>0 台伺服器</h4><p>辨識都在手機上進行，斷網也能使用</p></div>
   </div>
 </section>
@@ -663,9 +671,9 @@ main .wrapw,main .wrap{width:auto!important;max-width:none!important;padding-lef
 <section class="sec">
   <h2 class="rv"><i>Reflection</i>心得與反思</h2>
   <div class="refl">
-    <div class="rv"><h3>AI 讓我們有更多時間做決策</h3><p>AI 可以很快的產出設計系統和介面，省下很多過去要自己一個個畫的時間，讓我們可以把時間花在構思和做決策上。</p></div>
+    <div class="rv"><h3>AI 讓我們有更多時間做決策</h3><p>AI 可以很快的產出設計系統和介面，省下很多過去要自己一個個畫的時間，讓我們可以把時間花在構思和做決策上，再反映給 AI 與它來來回回地合作。</p></div>
     <div class="rv"><h3>真實的決策還是要靠人</h3><p>AI 做的介面常常看起來很優秀也很完整，但不一定是我們真的用起來會覺得好用的。畢竟它不是真人，沒辦法跟我們一起使用並感受這一切，所以真實的決策還是要透過有經驗的使用者和有品味的設計師來決定。</p></div>
-    <div class="rv"><h3>小心順其自然的決策</h3><p>以前自己親手設計時，每個地方都會停下來思考和決定。但和 AI 一起做的時候，它就像划水一樣順其自然地把所有決策都做好了，我們很容易忽略掉沒注意到或是不熟悉的問題。</p></div>
+    <div class="rv"><h3>小心順其自然的決策</h3><p>以前自己親手設計時，每個地方都會停下來思考和決定，但和 AI 一起做的時候，它就像划水一樣順其自然地把所有決策都做好了，我們很容易忽略掉沒注意到或是不熟悉的問題，這也是我正在努力克服的，希望自己更能具備設計師該有的細心程度。</p></div>
   </div>
 </section>
 
